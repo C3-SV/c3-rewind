@@ -174,3 +174,25 @@ test("general stage fills wide screens and offers downloadable artwork on demand
   await page.getByRole("link", { name: "Descargar arte" }).click();
   expect((await download).suggestedFilename()).toBe("c3-rewind-2026.png");
 });
+
+
+test("mouse wheel navigates once per gesture and respects horizontal galleries", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/2026");
+  const stage = page.locator(".experience-stage");
+  await page.waitForTimeout(1000);
+  await stage.hover({ position: { x: 40, y: 300 } });
+  await page.mouse.wheel(0, 180);
+  await expect(page.locator(".nav-count")).toHaveText("02 / 13");
+  await page.mouse.wheel(0, 100);
+  await expect(page.locator(".nav-count")).toHaveText("02 / 13");
+  await page.waitForTimeout(800);
+  await page.mouse.wheel(0, -180);
+  await expect(page.locator(".nav-count")).toHaveText("01 / 13");
+  await page.goto("/2026#copa-uni");
+  const gallery = page.locator(".experience-slide.is-active .cu-thumbs");
+  await gallery.hover();
+  await page.waitForTimeout(800);
+  await page.mouse.wheel(0, 180);
+  await expect(page.locator(".nav-count")).toHaveText("06 / 13");
+});

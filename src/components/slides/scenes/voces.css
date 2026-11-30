@@ -85,7 +85,7 @@
 .vo-th__ring .trk { stroke: rgba(255,255,255,.2); }
 .vo-th[aria-current=true] .trk { stroke: rgba(255,255,255,.3); }
 .vo-th__ring .prg { stroke: var(--crea); stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; filter: drop-shadow(0 0 3px var(--crea)); }
-.is-active .vo-th__ring .prg { animation: vo-prog 9s linear backwards; }
+.is-active .vo-th__ring .prg { animation: vo-prog var(--duration) linear backwards; }
 .vo--paused .vo-th__ring .prg, .is-paused .vo-th__ring .prg { animation-play-state: paused; }
 @keyframes vo-prog { from { stroke-dashoffset: 1; } }
 .vo-count { margin-left: .6em; font: 700 max(10px, .85em)/1 var(--font-montserrat, Montserrat), sans-serif; letter-spacing: .14em; color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -142,6 +142,7 @@
   .vo-bg { -webkit-mask-image: radial-gradient(circle at 88% 8%, transparent 0 16cqw, #000 36cqw); mask-image: radial-gradient(circle at 88% 8%, transparent 0 16cqw, #000 36cqw); }
   .vo-h { font-size: 3.2em; }
   .vo-fig { justify-self: start; margin-left: 1em; }
+  .sc-voces:not(.vo--grid) .vo-fig { transform: translateY(10em); }
   .vo-q { font-size: 1.95em; } .vo-q--s { font-size: 2.5em; } .vo-q--l { font-size: 1.7em; }
   .vo-q.is-pend { font-size: 1.5em; }
   .vo-qg { font-size: 12em; top: -.3em; }

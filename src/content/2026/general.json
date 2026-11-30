@@ -359,15 +359,15 @@
       "title": "De parte de todo C3: gracias.",
       "layout": "voices",
       "audience": "both",
-      "status": "pending",
+      "status": "preliminary",
       "background": "conecta",
       "blocks": [
         {
           "type": "quote",
-          "text": "[MENSAJE REAL DE 2–3 LÍNEAS]",
-          "person": "[NOMBRE]",
-          "role": "[ROL]",
-          "status": "pending"
+          "text": "Detrás de cada actividad hay mucho trabajo, planificación y esfuerzo en equipo. Gracias a nuestros aliados y sponsors por estar presentes en cada paso, por creer en C3 y por ayudarnos a hacer realidad cada una de nuestras ideas. Su apoyo ha sido fundamental para que todo esto sea posible.",
+          "person": "Celeste Aparicio",
+          "role": "Líder de Operaciones",
+          "status": "preliminary"
         }
       ],
       "editorialNotes": [
@@ -722,12 +722,114 @@
     },
     "comunidad": {
       "provider": "local",
-      "src": "/photos/hackathon/imagen-auditorio-2.webp",
-      "alt": "Participantes y mentores del hackathon",
+      "src": "/photos/equipo-c3.jpg",
+      "alt": "Equipo C3 en la Copa Salvadoreña de Programación",
       "status": "preliminary",
       "focalPoint": {
         "x": 50,
-        "y": 55
+        "y": 38
+      },
+      "private": false
+    },
+    "htcWin2": {
+      "provider": "local",
+      "src": "/photos/hackathon/ganadores-2.webp",
+      "alt": "Equipos reconocidos en el hackathon, foto 2",
+      "status": "preliminary",
+      "private": false
+    },
+    "htcWin3": {
+      "provider": "local",
+      "src": "/photos/hackathon/ganadores-3.webp",
+      "alt": "Equipos reconocidos en el hackathon, foto 3",
+      "status": "preliminary",
+      "private": false
+    },
+    "htcWin4": {
+      "provider": "local",
+      "src": "/photos/hackathon/ganadores-4.webp",
+      "alt": "Equipos reconocidos en el hackathon, foto 4",
+      "status": "preliminary",
+      "private": false
+    },
+    "htcWin5": {
+      "provider": "local",
+      "src": "/photos/hackathon/ganadores-5.webp",
+      "alt": "Equipos reconocidos en el hackathon, foto 5",
+      "status": "preliminary",
+      "private": false
+    },
+    "htcWin6": {
+      "provider": "local",
+      "src": "/photos/hackathon/ganadores-6.webp",
+      "alt": "Equipos reconocidos en el hackathon, foto 6",
+      "status": "preliminary",
+      "private": false
+    },
+    "htcWin7": {
+      "provider": "local",
+      "src": "/photos/hackathon/ganadores-7.webp",
+      "alt": "Equipos reconocidos en el hackathon, foto 7",
+      "status": "preliminary",
+      "private": false
+    },
+    "htc6": {
+      "provider": "local",
+      "src": "/photos/hackathon/pitch-equipos-1.webp",
+      "alt": "Equipo presenta su propuesta",
+      "status": "preliminary",
+      "private": false
+    },
+    "htc7": {
+      "provider": "local",
+      "src": "/photos/hackathon/ganadores-7.webp",
+      "alt": "Equipos premiados en el hackathon",
+      "status": "preliminary",
+      "private": false
+    },
+    "htc8": {
+      "provider": "local",
+      "src": "/photos/hackathon/jurados-1.webp",
+      "alt": "Jurado del hackathon",
+      "status": "preliminary",
+      "private": false
+    },
+    "htc9": {
+      "provider": "local",
+      "src": "/photos/hackathon/ganadores-2.webp",
+      "alt": "Participantes premiados",
+      "status": "preliminary",
+      "private": false
+    },
+    "copaU6": {
+      "provider": "local",
+      "src": "/photos/copa/universidades-competidores-2.webp",
+      "alt": "Participantes de universidades",
+      "status": "preliminary",
+      "private": false
+    },
+    "copaU7": {
+      "provider": "local",
+      "src": "/photos/copa/universidades-competidores-4.webp",
+      "alt": "Equipo universitario durante la competencia",
+      "status": "preliminary",
+      "private": false
+    },
+    "copaU8": {
+      "provider": "local",
+      "src": "/photos/copa/universidades-primer-lugar.webp",
+      "alt": "Equipo ganador universitario",
+      "status": "preliminary",
+      "private": false
+    },
+    "voz1": {
+      "provider": "local",
+      "src": "/photos/celeste-aparicio.webp",
+      "alt": "Celeste Aparicio, líder de Operaciones de C3",
+      "status": "preliminary",
+      "focalPoint": {
+        "x": 50,
+        "y": 100
       },
       "private": false
     }

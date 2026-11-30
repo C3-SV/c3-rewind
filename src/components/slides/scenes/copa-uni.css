@@ -103,3 +103,11 @@
 .cu-gallery { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: minmax(0, 1fr) 26%; gap: .4em; }
 .cu-gallery-main { grid-column: 1 / -1; }
 .cu-gallery .ph { min-width: 0; min-height: 0; border-radius: 0; }
+
+.cu-gallery { display: flex; flex-direction: column; }
+.cu-gallery-main { flex: 1; }
+.cu-thumbs { flex: 0 0 25%; display: flex; gap: .4em; overflow-x: auto; }
+.cu-thumbs button { position: relative; flex: 0 0 24%; padding: 0; border: .18em solid transparent; background: transparent; cursor: pointer; }
+.cu-thumbs button[aria-pressed="true"] { border-color: var(--crea); }
+.cu-thumbs button:focus-visible { outline: 3px solid white; outline-offset: -3px; }
+.cu-thumbs .ph { position: absolute; inset: 0; }

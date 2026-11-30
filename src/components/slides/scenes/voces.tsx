@@ -45,6 +45,7 @@ export function VocesScene() {
   const grid = staticMode || reducedMotion;
 
   const [idx, setIdx] = useState(0);
+  const duration = Math.max(INTERVAL, (voices[idx]?.text.split(/\s+/).length ?? 0) * 350 + 3000);
   const [prev, setPrev] = useState<number | null>(null);
   const [playing, setPlaying] = useState(true);
   const [cycle, setCycle] = useState(0);
@@ -86,10 +87,10 @@ export function VocesScene() {
       const root = rootRef.current;
       if (!root || document.hidden || root.closest(".is-paused")) return;
       elapsed += 200;
-      if (elapsed >= INTERVAL) { elapsed = 0; goTo(idxRef.current + 1); }
+      if (elapsed >= duration) { elapsed = 0; goTo(idxRef.current + 1); }
     }, 200);
     return () => window.clearInterval(id);
-  }, [active, grid, playing, n, cycle, goTo]);
+  }, [active, grid, playing, n, cycle, goTo, duration]);
 
   // the previous message stays underneath while the new one opens over it
   useEffect(() => {
@@ -101,7 +102,7 @@ export function VocesScene() {
   const title = slide.title;
   const colon = title.indexOf(":");
   const head: [string, string] = colon > 0 ? [title.slice(0, colon + 1), title.slice(colon + 1).trim()] : [title.replace(/\s+\S+$/, ""), title.split(" ").pop() ?? ""];
-  const rootStyle = origin ? ({ "--vx": `${origin.x.toFixed(1)}%`, "--vy": `${origin.y.toFixed(1)}%` } as CSSProperties) : undefined;
+  const rootStyle = { "--duration": `${duration}ms`, ...(origin ? { "--vx": `${origin.x.toFixed(1)}%`, "--vy": `${origin.y.toFixed(1)}%` } : {}) } as CSSProperties;
   const controls = !grid && n > 1;
 
   return (

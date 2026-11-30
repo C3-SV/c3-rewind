@@ -21,6 +21,7 @@ type Props = {
 
 export function RewindPlayer({ slides, edition, photos, imageKitEndpoint, recipient, isDevelopment = false, isReviewPreview = false, pdfHref: pdfHrefProp }: Props) {
   const stageRef = useRef<HTMLDivElement>(null);
+  const wheelTimes = useRef({ event: 0, navigation: 0 });
   const [fullscreen, setFullscreen] = useState(false);
   const p = usePresentation(slides);
   const active = slides[p.activeIndex];
@@ -33,6 +34,29 @@ export function RewindPlayer({ slides, edition, photos, imageKitEndpoint, recipi
     document.addEventListener("fullscreenchange", onChange);
     return () => document.removeEventListener("fullscreenchange", onChange);
   }, []);
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    const onWheel = (event: WheelEvent) => {
+      if (event.ctrlKey || event.defaultPrevented || Math.abs(event.deltaY) <= Math.abs(event.deltaX) || !event.deltaY) return;
+      const now = Date.now();
+      const freshGesture = now - wheelTimes.current.event > 200;
+      wheelTimes.current.event = now;
+      for (let el = event.target instanceof Element ? event.target : null; el && el !== stage; el = el.parentElement) {
+        if (!(el instanceof HTMLElement)) continue;
+        const style = getComputedStyle(el);
+        if (/(auto|scroll)/.test(style.overflowX) && el.scrollWidth > el.clientWidth + 1) return;
+        if (/(auto|scroll)/.test(style.overflowY) && el.scrollHeight > el.clientHeight + 1 &&
+            (event.deltaY < 0 ? el.scrollTop > 0 : el.scrollTop + el.clientHeight < el.scrollHeight - 1)) return;
+      }
+      event.preventDefault();
+      if (!freshGesture || now - wheelTimes.current.navigation < 700) return;
+      wheelTimes.current.navigation = now;
+      go(p.activeIndex + (event.deltaY > 0 ? 1 : -1));
+    };
+    stage.addEventListener("wheel", onWheel, { passive: false });
+    return () => stage.removeEventListener("wheel", onWheel);
+  }, [go, p.activeIndex]);
   const toggleFullscreen = useCallback(async () => {
     if (!document.fullscreenElement) await document.documentElement.requestFullscreen?.();
     else await document.exitFullscreen?.();

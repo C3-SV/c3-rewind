@@ -101,3 +101,11 @@
 }
 
 @container rw (min-aspect-ratio: 1/1) { .is-general .sc-htc-2 .h2-col { left: max(62em, 55%); width: min(33em, 40%); } }
+
+.sc-htc-2 .h2-thumbs { position: absolute; z-index: 6; left: 5em; top: 39em; width: 45em; display: flex; gap: .4em; overflow-x: auto; }
+.sc-htc-2 .h2-thumbs button { position: relative; flex: 0 0 6em; height: 4em; padding: 0; border: .18em solid transparent; border-radius: .45em; overflow: hidden; background: transparent; cursor: pointer; }
+.sc-htc-2 .h2-thumbs button[aria-pressed="true"] { border-color: var(--htc-o); }
+.sc-htc-2 .h2-thumbs button:focus-visible { outline: 3px solid white; outline-offset: -3px; }
+.sc-htc-2 .h2-thumbs .ph { position: absolute; inset: 0; border-radius: 0; }
+.sc-htc-2 .h2-chips { top: 44em; }
+@container rw (max-aspect-ratio: 1/1) { .sc-htc-2 .h2-cluster { height: 29em; } .sc-htc-2 .h2-thumbs { left: 1.6em; top: 22em; width: 33.2em; } .sc-htc-2 .h2-chips { top: auto; } }
