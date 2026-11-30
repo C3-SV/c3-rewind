@@ -458,12 +458,12 @@
     },
     "htc2": {
       "provider": "local",
-      "src": "/photos/htc-vol1-equipos.jpg",
-      "alt": "Equipos en el Hackathon de Turismo Creativo Vol. 1",
+      "src": "/photos/hackathon/trabajando-2.webp",
+      "alt": "Equipo trabajando en su proyecto durante el hackathon",
       "status": "preliminary",
       "focalPoint": {
         "x": 50,
-        "y": 35
+        "y": 45
       },
       "private": false
     },
@@ -564,6 +564,171 @@
       "src": "/photos/copa/universidades-ganador-ade.webp",
       "alt": "Ganador de la categoría AdE",
       "status": "preliminary",
+      "private": false
+    },
+    "htc1": {
+      "provider": "local",
+      "src": "/photos/hackathon/trabajando.webp",
+      "alt": "Participantes trabajan en un reto del Hackathon de Turismo Creativo",
+      "status": "preliminary",
+      "focalPoint": {
+        "x": 50,
+        "y": 45
+      },
+      "private": false
+    },
+    "htc3": {
+      "provider": "local",
+      "src": "/photos/hackathon/pitch-equipos-3.webp",
+      "alt": "Equipo presenta su propuesta en el hackathon",
+      "status": "preliminary",
+      "focalPoint": {
+        "x": 48,
+        "y": 48
+      },
+      "private": false
+    },
+    "htc4": {
+      "provider": "local",
+      "src": "/photos/hackathon/imagen-auditorio-1.webp",
+      "alt": "Participantes reunidos en el auditorio del hackathon",
+      "status": "preliminary",
+      "focalPoint": {
+        "x": 50,
+        "y": 50
+      },
+      "private": false
+    },
+    "htc5": {
+      "provider": "local",
+      "src": "/photos/hackathon/todas-las-menciones-de-honor.webp",
+      "alt": "Participantes reconocidos con menciones de honor",
+      "status": "preliminary",
+      "focalPoint": {
+        "x": 50,
+        "y": 55
+      },
+      "private": false
+    },
+    "htcWin": {
+      "provider": "local",
+      "src": "/photos/hackathon/ganadores.webp",
+      "alt": "Equipo reconocido con el primer lugar en un reto del hackathon",
+      "status": "preliminary",
+      "focalPoint": {
+        "x": 50,
+        "y": 48
+      },
+      "private": false
+    },
+    "cifra1": {
+      "provider": "local",
+      "src": "/photos/copa/colegios-ambiente.webp",
+      "alt": "Equipos de colegios en la Copa",
+      "status": "preliminary",
+      "focalPoint": {
+        "x": 50,
+        "y": 65
+      },
+      "private": false
+    },
+    "cifra2": {
+      "provider": "local",
+      "src": "/photos/hackathon/trabajando-2.webp",
+      "alt": "Equipo trabajando en el hackathon",
+      "status": "preliminary",
+      "focalPoint": {
+        "x": 50,
+        "y": 45
+      },
+      "private": false
+    },
+    "cifra3": {
+      "provider": "local",
+      "src": "/photos/copa/universidades-competidores.webp",
+      "alt": "Equipo universitario en la Copa",
+      "status": "preliminary",
+      "focalPoint": {
+        "x": 50,
+        "y": 45
+      },
+      "private": false
+    },
+    "cifra4": {
+      "provider": "local",
+      "src": "/photos/hackathon/ganadores-2.webp",
+      "alt": "Participantes premiados en el hackathon",
+      "status": "preliminary",
+      "focalPoint": {
+        "x": 50,
+        "y": 45
+      },
+      "private": false
+    },
+    "cifra5": {
+      "provider": "local",
+      "src": "/photos/copa/universidades-primer-lugar-2.webp",
+      "alt": "Ganadores universitarios de la Copa",
+      "status": "preliminary",
+      "focalPoint": {
+        "x": 50,
+        "y": 45
+      },
+      "private": false
+    },
+    "colectiva": {
+      "provider": "local",
+      "src": "/photos/hackathon/imagen-auditorio-2.webp",
+      "alt": "Participantes y mentores del hackathon",
+      "status": "preliminary",
+      "focalPoint": {
+        "x": 50,
+        "y": 55
+      },
+      "private": false
+    },
+    "reel6": {
+      "provider": "local",
+      "src": "/photos/hackathon/trabajando-2.webp",
+      "alt": "Participantes colaboran en el hackathon",
+      "status": "preliminary",
+      "focalPoint": {
+        "x": 50,
+        "y": 45
+      },
+      "private": false
+    },
+    "reel7": {
+      "provider": "local",
+      "src": "/photos/hackathon/imagen-auditorio-2.webp",
+      "alt": "Comunidad del hackathon",
+      "status": "preliminary",
+      "focalPoint": {
+        "x": 50,
+        "y": 55
+      },
+      "private": false
+    },
+    "gracias": {
+      "provider": "local",
+      "src": "/photos/copa/universidades-competidores-2.webp",
+      "alt": "Equipo universitario en la Copa",
+      "status": "preliminary",
+      "focalPoint": {
+        "x": 50,
+        "y": 45
+      },
+      "private": false
+    },
+    "comunidad": {
+      "provider": "local",
+      "src": "/photos/hackathon/imagen-auditorio-2.webp",
+      "alt": "Participantes y mentores del hackathon",
+      "status": "preliminary",
+      "focalPoint": {
+        "x": 50,
+        "y": 55
+      },
       "private": false
     }
   }
