@@ -832,6 +832,61 @@
         "y": 100
       },
       "private": false
+    },
+    "taller3": {
+      "provider": "local",
+      "src": "/photos/instituto-retos.webp",
+      "alt": "Participantes en el taller de Instituto RETOS",
+      "status": "preliminary",
+      "focalPoint": {
+        "x": 50,
+        "y": 85
+      },
+      "private": false
+    },
+    "comu1": {
+      "provider": "local",
+      "src": "/photos/pyloctf-comunidad.webp",
+      "alt": "Comunidad reunida en PyloCTF",
+      "status": "preliminary",
+      "focalPoint": {
+        "x": 50,
+        "y": 65
+      },
+      "private": false
+    },
+    "comu2": {
+      "provider": "local",
+      "src": "/photos/pyloctf-premiacion.webp",
+      "alt": "Premiación en PyloCTF",
+      "status": "preliminary",
+      "focalPoint": {
+        "x": 65,
+        "y": 55
+      },
+      "private": false
+    },
+    "reel3": {
+      "provider": "local",
+      "src": "/photos/instituto-retos.webp",
+      "alt": "Participantes en el taller de Instituto RETOS",
+      "status": "preliminary",
+      "focalPoint": {
+        "x": 50,
+        "y": 85
+      },
+      "private": false
+    },
+    "reel8": {
+      "provider": "local",
+      "src": "/photos/pyloctf-comunidad.webp",
+      "alt": "Comunidad reunida en PyloCTF",
+      "status": "preliminary",
+      "focalPoint": {
+        "x": 50,
+        "y": 65
+      },
+      "private": false
     }
   }
 }

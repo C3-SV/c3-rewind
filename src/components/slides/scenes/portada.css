@@ -57,7 +57,7 @@
 /* ---------- film band ---------- */
 .sc-portada .pt-reel { position: absolute; left: 0; right: 0; bottom: 3.4em; height: 13.6em; z-index: 3; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 80%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 80%, transparent); }
 .sc-portada .pt-track { display: flex; align-items: flex-start; width: max-content; height: 100%; margin-left: 6.5em; --k: 1; }
-.is-active .sc-portada .pt-track { animation: pt-drift 120s linear infinite; }
+.is-active .sc-portada .pt-track { animation: pt-drift 200s linear infinite; }
 .sc-portada .pt-reel:hover .pt-track, .sc-portada .pt-reel.is-held .pt-track, .is-paused .sc-portada .pt-track { animation-play-state: paused; }
 @keyframes pt-drift { to { transform: translateX(-50%); } }
 .sc-portada .pt-fr { position: relative; flex: none; margin: calc(var(--y) * var(--k) * 1em) 1.9em 0 0; width: calc(var(--w) * var(--k) * 1em); height: calc(var(--h) * var(--k) * 1em); }

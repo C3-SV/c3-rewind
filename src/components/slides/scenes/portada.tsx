@@ -17,11 +17,17 @@ const FRAMES: Frame[] = [
   { slot: "reel2", label: "HTC · trabajo en equipo", tone: "htc", w: 16, h: 11.4, y: 0.2, shape: "round" },
   { slot: "reel1", label: "Copa · equipos", tone: "compite", w: 9.4, h: 9.4, y: 3.8, shape: "circle" },
   { slot: "reel5", label: "Copa · premiación", tone: "copa", w: 18.5, h: 10.6, y: 1.2, shape: "round", bite: { line: "compite", x: 94, y: 9, size: 3.6 } },
-  { slot: "reel3", label: "Taller", tone: "crea", w: 10.4, h: 12.8, y: 0, shape: "arch" },
+  { slot: "reel3", label: "Taller · Instituto RETOS", tone: "crea", w: 10.4, h: 12.8, y: 0, shape: "arch" },
   { slot: "reel4", label: "Equipo C3", tone: "navy", w: 13.4, h: 8.8, y: 4.4, shape: "round" },
   { slot: "reel6", label: "HTC · mentoría", tone: "htc", w: 10.6, h: 10.6, y: 1.4, shape: "circle", bite: { line: "crea", x: 84, y: 16, size: 3 } },
   { slot: "reel7", label: "Comunidad", tone: "conecta", w: 16.4, h: 10.4, y: 2.6, shape: "round", bite: { line: "conecta", x: 6, y: 92, size: 3.4 } },
-  { slot: "reel8", label: "Montaje", tone: "navy", w: 11.6, h: 12.2, y: 0.4, shape: "arch-down" },
+  { slot: "reel8", label: "PyloCTF · comunidad", tone: "navy", w: 11.6, h: 12.2, y: 0.4, shape: "arch-down" },
+  { slot: "comu2", label: "PyloCTF · premiación", tone: "compite", w: 17, h: 10.8, y: 1, shape: "round" },
+  { slot: "htcWin", label: "HTC · ganadores", tone: "htc", w: 11, h: 11, y: 2, shape: "circle" },
+  { slot: "copaU3", label: "Copa · universidades", tone: "compite", w: 17, h: 10.8, y: 1.4, shape: "round" },
+  { slot: "htc3", label: "HTC · presentaciones", tone: "crea", w: 11, h: 12, y: 0.5, shape: "arch" },
+  { slot: "copa3", label: "Copa · colegios", tone: "copa", w: 17, h: 10.5, y: 2, shape: "round" },
+  { slot: "htc5", label: "HTC · reconocimientos", tone: "htc", w: 15, h: 10, y: 2, shape: "round" },
 ];
 
 const RADIUS: Record<Frame["shape"], string | undefined> = {
