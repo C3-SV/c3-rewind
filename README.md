@@ -58,6 +58,8 @@ Los comandos de token guardan solo el hash; muestran el secreto una vez en termi
 
 Guía operativa: [estado de implementación](docs/implementation-status.md), [validación editorial](docs/editorial-checklist.md), [arquitectura](docs/architecture.md), [privacidad](docs/privacy.md), [PDF](docs/pdf.md) y [despliegue](docs/deployment-vercel.md).
 
+Destinatarios y alcance editorial: [versiones del Rewind 2026](docs/destinatarios-rewind-2026.md).
+
 ## Referencias
 
 El HTML de referencia se conserva sin cambios en `references/C3 Rewind 2026.html`; los estilos actuales viven en `src/styles/` y en las hojas de cada escena. El guion editorial v3 tuvo prioridad para narrativa y datos, y el HTML más reciente para dirección visual. Los materiales de referencia no se sirven como rutas del sitio.
