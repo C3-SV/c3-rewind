@@ -9,9 +9,9 @@ test("photo selections change the featured image in each gallery", async ({ page
   ]) {
     await page.goto(`/2026#${slide}`);
     const scene = page.locator(`.experience-slide.is-active [data-slide-id="${slide}"]`);
-    const button = scene.locator(`${selector} button`).filter({ has: page.locator(`[data-slot="${slot}"]`) });
+    const button = scene.locator(`${selector} button[data-slot="${slot}"]`);
     await button.click();
     await expect(button).toHaveAttribute("aria-pressed", "true");
-    await expect(scene.locator(featured)).toHaveAttribute("data-slot", slot);
+    await expect(scene.locator(featured).last()).toHaveAttribute("data-slot", slot);
   }
 });

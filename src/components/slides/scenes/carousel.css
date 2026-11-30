@@ -1,0 +1,16 @@
+/* Shared by the photo carousels of copa-uni, htc-1 and htc-2. Motion only under .is-active; reduced-motion/static kill it globally. */
+.cs-line { display: flex; align-items: center; justify-content: center; gap: .55em; --cs-c: #fff; }
+.cs-line button { flex: 1 1 0; max-width: 4.6em; height: 1.8em; padding: 0; border: 0; background: transparent; cursor: pointer; display: grid; align-items: center; }
+.cs-line i { position: relative; display: block; height: .17em; border-radius: 1em; overflow: hidden; background: rgba(255, 255, 255, .26); transition: background .3s, transform .3s var(--out); }
+.cs-line i::after { content: ""; position: absolute; inset: 0; background: var(--cs-c); transform: scaleX(0); transform-origin: left; }
+.cs-line button[aria-pressed="true"] i::after { transform: none; }
+.cs-line button:hover i { background: rgba(255, 255, 255, .48); }
+.cs-line button:focus-visible { outline: 2px solid #fff; outline-offset: 1px; border-radius: .4em; }
+.is-active .cs-line.is-auto button[aria-pressed="true"] i::after { animation: cs-fill var(--ms) linear backwards; }
+@keyframes cs-fill { from { transform: scaleX(0); } }
+
+/* new photo wipes in from the right over the previous one (clip, so it never leaves its frame) */
+.is-active .cs-in { animation: cs-wipe 1.25s var(--ease) backwards; }
+@keyframes cs-wipe { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+.is-active .cs-in > img { animation: cs-settle 1.8s var(--out) backwards; }
+@keyframes cs-settle { from { scale: 1.12; } }

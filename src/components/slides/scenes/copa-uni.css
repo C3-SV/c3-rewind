@@ -1,6 +1,6 @@
 /* ===== COPA · UNIVERSIDADES — the final, framed ===== */
-.sc-copa-uni { --ts: 4.6em; overflow: clip; display: grid; padding: 8.2em 4em 5.6em 0;
-  grid-template-columns: 54em 6em minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto;
+.sc-copa-uni { --ts: 4.6em; overflow: clip; display: grid; padding: 8.2em 4em 5.6em 5em;
+  grid-template-columns: 49em 6em minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto;
   grid-template-areas: "photo . copy" "quote . copy"; }
 
 /* ---- giant scoreboard layer (graphic language, not data) ---- */
@@ -15,7 +15,7 @@
 
 /* ---- protagonist photo: bleeds off the left edge, notched by two nodes ---- */
 .cu-frame { grid-area: photo; position: relative; z-index: 1; }
-.cu-photo { position: absolute; inset: 0; border-radius: 0 1.8em 1.8em 0; overflow: hidden; --bx: 100%; --by: 0%; --bs: 5.2em; --bx2: 100%; --by2: 100%; --bs2: 4.2em; }
+.cu-photo { position: absolute; inset: 0; border-radius: 1.8em; overflow: hidden; --bx: 100%; --by: 0%; --bs: 5.2em; --bx2: 100%; --by2: 100%; --bs2: 4.2em; }
 .cu-iris { position: absolute; inset: 0; clip-path: circle(150% at var(--fx, 70%) var(--fy, 45%)); }
 .cu-ph { position: absolute; inset: 0; --br: 0; border-radius: 0; }
 .cu-ring { position: absolute; left: var(--fx, 70%); top: var(--fy, 45%); width: 12em; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; border: .1em solid var(--compite-l); opacity: 0; pointer-events: none; }
@@ -23,7 +23,7 @@
 .cu-n2 { --nx: 100%; --ny: 100%; --ns: 3.8em; --nc: var(--conecta-l); }
 
 /* ---- testimonial ---- */
-.cu-quote { grid-area: quote; position: relative; z-index: 2; display: flex; align-items: center; gap: 1.5em; padding: 1.7em 2em 0 5em; }
+.cu-quote { grid-area: quote; position: relative; z-index: 2; display: flex; align-items: center; gap: 1.5em; padding: 1.7em 2em 0 0; }
 .cu-avatar { flex: none; width: 6.2em; height: 6.2em; }
 .cu-qi { width: 1.7em; height: 1.7em; color: var(--copa-pl); margin-bottom: .3em; }
 .cu-quote p { font: 500 1.18em/1.4 var(--font-poppins, Poppins), sans-serif; color: #fff; }
@@ -100,14 +100,7 @@
   .cu-ribbon { order: 9; margin-top: 1em; }
 }
 
-.cu-gallery { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: minmax(0, 1fr) 26%; gap: .4em; }
-.cu-gallery-main { grid-column: 1 / -1; }
-.cu-gallery .ph { min-width: 0; min-height: 0; border-radius: 0; }
-
-.cu-gallery { display: flex; flex-direction: column; }
-.cu-gallery-main { flex: 1; }
-.cu-thumbs { flex: 0 0 25%; display: flex; gap: .4em; overflow-x: auto; }
-.cu-thumbs button { position: relative; flex: 0 0 24%; padding: 0; border: .18em solid transparent; background: transparent; cursor: pointer; }
-.cu-thumbs button[aria-pressed="true"] { border-color: var(--crea); }
-.cu-thumbs button:focus-visible { outline: 3px solid white; outline-offset: -3px; }
-.cu-thumbs .ph { position: absolute; inset: 0; }
+.cu-gallery { position: absolute; inset: 0; }
+.cu-gallery .ph { position: absolute; inset: 0; border-radius: 0; }
+.cu-gallery::after { content: ""; position: absolute; inset: auto 0 0; height: 28%; pointer-events: none; background: linear-gradient(0deg, rgba(8, 16, 34, .55), transparent); }
+.cu-thumbs { position: absolute; z-index: 2; left: 50%; bottom: .9em; width: min(26em, 80%); translate: -50% 0; --cs-c: var(--crea); }

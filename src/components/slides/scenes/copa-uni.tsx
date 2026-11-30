@@ -1,9 +1,10 @@
 "use client";
 
 import "./copa-uni.css";
-import { useState, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
 import { FactRow, Icon, LineChip, Pending, Photo, Ribbon, monogram } from "../primitives.tsx";
 import { useScene, visibleStatus } from "../scene-context.tsx";
+import { CarouselLine, useCarousel } from "./carousel.tsx";
 import { CopaStats, CopaTitle, isBracket, supportsCopa } from "./copa-col-kit.tsx";
 
 /* Scoreboard graphic language: problem columns A-H with solved dots. Purely decorative — no teams, no rankings, no results. */
@@ -12,10 +13,10 @@ const LANES = ["11010110", "10111001", "01101011", "11100110", "00111101", "1001
 const DOT_TONE = ["var(--compite-l)", "var(--crea)", "var(--conecta-l)", "var(--copa-pl)"];
 
 export function CopaUniScene() {
-  const { slide, recipient, photos, showDraft, staticMode } = useScene();
-  const [selected, setSelected] = useState("copaU");
+  const { slide, recipient, photos, showDraft } = useScene();
   const options = ["copaU", "copaU2", "copaU3", "copaU4", "copaU5", "copaU6", "copaU7", "copaU8"].filter((slot) => photos[slot] && (showDraft || photos[slot].status === "approved"));
-  const current = options.includes(selected) ? selected : options[0] ?? "copaU";
+  const car = useCarousel(options, "copaU");
+  const { current, prev } = car;
   const ribbon = recipient && supportsCopa(recipient.supportedEvents, "uni");
   const focal = photos[current]?.focalPoint ?? { x: 70, y: 45 };
   const quote = slide.blocks.find((b): b is Extract<typeof b, { type: "quote" }> => b.type === "quote" && visibleStatus(b.status, showDraft));
@@ -40,8 +41,9 @@ export function CopaUniScene() {
         <div className="cu-photo bite2">
           <div className="cu-iris">
             <div className="cu-gallery">
-              <Photo slot={current} label="Copa universitaria" tone="copa" className="cu-gallery-main" />
-              {!staticMode && <div className="cu-thumbs" aria-label="Elegir foto de la Copa">{options.map((slot) => <button type="button" key={slot} aria-label={`Ver: ${photos[slot].alt}`} aria-pressed={current === slot} onClick={() => setSelected(slot)}><Photo slot={slot} tone="copa" /></button>)}</div>}
+              {prev && <Photo key={`o-${prev}`} slot={prev} tone="copa" />}
+              <Photo key={`i-${current}`} slot={current} label="Copa universitaria" tone="copa" className={`cu-gallery-main${prev ? " cs-in" : ""}`} />
+              <CarouselLine className="cu-thumbs" slots={options} car={car} alt={(slot) => photos[slot].alt} label="Elegir foto de la Copa" />
             </div>
           </div>
           <i className="cu-ring" aria-hidden="true" />

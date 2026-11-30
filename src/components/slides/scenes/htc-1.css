@@ -124,12 +124,8 @@
   .sc-htc-1 .h1-extra__photo { height: 9.5em; }
 }
 
-.sc-htc-1 .h1-extra { top: 44em; left: 55em; right: 3em; width: auto; display: flex; gap: .45em; overflow-x: auto; }
-.sc-htc-1 .h1-extra button { position: relative; flex: 0 0 7em; height: 5em; padding: 0; border: .18em solid transparent; border-radius: .5em; overflow: hidden; background: transparent; cursor: pointer; }
-.sc-htc-1 .h1-extra button[aria-pressed="true"] { border-color: var(--htc-o); }
-.sc-htc-1 .h1-extra button:focus-visible { outline: 3px solid white; outline-offset: -3px; }
-.sc-htc-1 .h1-extra button .ph { position: absolute; inset: 0; border-radius: 0; }
-@container rw (max-aspect-ratio: 1/1) { .sc-htc-1 .h1-cluster:has(.h1-extra) { height: 35em; } .sc-htc-1 .h1-extra { top: 27.5em; left: 1.6em; right: 1.6em; } .sc-htc-1 .h1-extra button { flex-basis: 7em; height: 5.5em; } }
+.sc-htc-1 .h1-extra { top: 46.2em; left: 63em; right: auto; width: 24em; display: flex; gap: .55em; }
+@container rw (max-aspect-ratio: 1/1) { .sc-htc-1 .h1-cluster:has(.h1-extra) { height: 33em; } .sc-htc-1 .h1-extra { top: 27.8em; left: 1.6em; right: 1.6em; width: auto; } }
 
 .sc-htc-1 .h1-select { position: absolute; z-index: 5; inset: 0; width: 100%; border: 0; border-radius: inherit; background: transparent; cursor: pointer; }
 .sc-htc-1 .h1-select:focus-visible { outline: 3px solid white; outline-offset: -3px; }

@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
 import "./htc-1-kit.css";
 import "./htc-1.css";
 import { Counter, Icon, Lines, LineChip, Pending, Photo } from "../primitives.tsx";
 import { useFacts, useScene, visibleStatus } from "../scene-context.tsx";
+import { CarouselLine, useCarousel } from "./carousel.tsx";
 import { HtcRibbon, Route } from "./htc-1-kit.tsx";
 
 /* Route in em, 1 unit = 1em. Landscape: 100 × 56.25 (the stage). Portrait: 36.36 × 30 (the cluster). */
@@ -15,9 +16,9 @@ const delay = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
 
 export function Htc1Scene() {
   const { slide, showDraft, photos, staticMode } = useScene();
-  const [selected, setSelected] = useState("htc2");
   const options = ["htc1", "htc2", "htc3", "htc4", "htc5", "htc6", "htc7", "htc8", "htc9"].filter((slot) => photos[slot] && (showDraft || photos[slot].status === "approved"));
-  const current = options.includes(selected) ? selected : options[0] ?? "htc2";
+  const car = useCarousel(options, "htc2");
+  const { current, prev, pick } = car;
   const facts = useFacts();
   const stats = slide.blocks.flatMap((block) => (block.type === "stat" && visibleStatus(block.status, showDraft) ? [block] : []));
   const hoursFact = facts.find((fact) => fact.icon === "clock" && /\d+/.test(fact.text));
@@ -72,23 +73,22 @@ export function Htc1Scene() {
 
       <div className="h1-cluster">
         <figure className="h1-pn h1-pn--2 bite" aria-label="02 · Equipo">
-          <Photo slot={current} label="hackathon" tone="htc" clean className="h1-ph" />
+          {prev && <Photo key={`o-${prev}`} slot={prev} tone="htc" clean className="h1-ph" />}
+          <Photo key={`i-${current}`} slot={current} label="hackathon" tone="htc" clean className={`h1-ph${prev ? " cs-in" : ""}`} />
           <figcaption className="h1-lab"><i>02</i>Hackathon</figcaption>
         </figure>
         <figure className="h1-pn h1-pn--1 bite2" aria-label="01 · Reto">
           <Photo slot="htc1" label="el reto" tone="htc" clean className="h1-ph" />
-          {!staticMode && options.includes("htc1") && <button className="h1-select" type="button" aria-label={`Ver: ${photos.htc1.alt}`} aria-pressed={current === "htc1"} onClick={() => setSelected("htc1")} />}
+          {!staticMode && options.includes("htc1") && <button className="h1-select" type="button" aria-label={`Ver: ${photos.htc1.alt}`} aria-pressed={current === "htc1"} onClick={() => pick("htc1")} />}
           <figcaption className="h1-lab"><i>01</i>Reto</figcaption>
         </figure>
         <figure className="h1-pn h1-pn--3 bite2" aria-label="03 · Propuesta">
           <Photo slot="htc3" label="la propuesta" tone="htc" clean className="h1-ph" />
-          {!staticMode && options.includes("htc3") && <button className="h1-select" type="button" aria-label={`Ver: ${photos.htc3.alt}`} aria-pressed={current === "htc3"} onClick={() => setSelected("htc3")} />}
+          {!staticMode && options.includes("htc3") && <button className="h1-select" type="button" aria-label={`Ver: ${photos.htc3.alt}`} aria-pressed={current === "htc3"} onClick={() => pick("htc3")} />}
           <figcaption className="h1-lab"><i>03</i>Propuesta</figcaption>
         </figure>
 
-        {!staticMode && options.length > 0 && <div className="h1-extra" aria-label="Elegir foto del hackathon">
-          {options.map((slot) => <button type="button" key={slot} aria-label={`Ver: ${photos[slot].alt}`} aria-pressed={current === slot} onClick={() => setSelected(slot)}><Photo slot={slot} tone="htc" /></button>)}
-        </div>}
+        <CarouselLine className="h1-extra" slots={options} car={car} alt={(slot) => photos[slot].alt} label="Elegir foto del hackathon" style={{ "--cs-c": "var(--htc-o)" } as CSSProperties} />
 
         <Route className="h1-route h1-route--l" vb="0 0 100 56.25" d={D_LAND} start={[46, 17.7]} />
         <Route className="h1-route h1-route--p" vb="0 0 36.36 30" d={D_PORT} start={[1.6, 26]} />
