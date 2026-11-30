@@ -444,24 +444,16 @@
     },
     "reel5": {
       "provider": "local",
-      "src": "/photos/copa-2026-trofeo.jpg",
-      "alt": "Copa Salvadoreña de Programación 2026: trofeo y banderas de El Salvador, ESEN y C3",
+      "src": "/photos/copa/universidades-primer-lugar-2.webp",
+      "alt": "Equipo ganador de universidades con el trofeo",
       "status": "preliminary",
-      "focalPoint": {
-        "x": 70,
-        "y": 45
-      },
       "private": false
     },
     "copaU": {
       "provider": "local",
-      "src": "/photos/copa-2026-trofeo.jpg",
-      "alt": "Copa Salvadoreña de Programación 2026: trofeo y banderas de El Salvador, ESEN y C3",
+      "src": "/photos/copa/universidades-primer-lugar-2.webp",
+      "alt": "Equipo ganador universitario con el trofeo",
       "status": "preliminary",
-      "focalPoint": {
-        "x": 70,
-        "y": 45
-      },
       "private": false
     },
     "htc2": {
@@ -495,6 +487,83 @@
         "x": 50,
         "y": 38
       },
+      "private": false
+    },
+    "reel1": {
+      "provider": "local",
+      "src": "/photos/copa/colegios-ambiente.webp",
+      "alt": "Participantes de colegios trabajando en equipos",
+      "status": "preliminary",
+      "private": false
+    },
+    "copa1": {
+      "provider": "local",
+      "src": "/photos/copa/colegios-ambiente.webp",
+      "alt": "Equipos de colegios durante la competencia",
+      "status": "preliminary",
+      "private": false
+    },
+    "copa2": {
+      "provider": "local",
+      "src": "/photos/copa/colegios-auditorio.webp",
+      "alt": "Público en el auditorio durante la Copa de colegios",
+      "status": "preliminary",
+      "private": false
+    },
+    "copa3": {
+      "provider": "local",
+      "src": "/photos/copa/colegios-primer-lugar.webp",
+      "alt": "Primer lugar de la Copa de colegios",
+      "status": "preliminary",
+      "private": false
+    },
+    "copa4": {
+      "provider": "local",
+      "src": "/photos/copa/colegios-segundo-lugar.webp",
+      "alt": "Segundo lugar de la Copa de colegios",
+      "status": "preliminary",
+      "private": false
+    },
+    "copa5": {
+      "provider": "local",
+      "src": "/photos/copa/colegios-auditorio.webp",
+      "alt": "Comunidad reunida en la Copa de colegios",
+      "status": "preliminary",
+      "private": false
+    },
+    "copa6": {
+      "provider": "local",
+      "src": "/photos/copa/colegios-tercer-lugar.webp",
+      "alt": "Tercer lugar de la Copa de colegios",
+      "status": "preliminary",
+      "private": false
+    },
+    "copaU2": {
+      "provider": "local",
+      "src": "/photos/copa/universidades-segundo-lugar.webp",
+      "alt": "Equipo ganador del segundo lugar universitario",
+      "status": "preliminary",
+      "private": false
+    },
+    "copaU3": {
+      "provider": "local",
+      "src": "/photos/copa/universidades-competidores.webp",
+      "alt": "Participantes universitarios trabajando en equipo",
+      "status": "preliminary",
+      "private": false
+    },
+    "copaU4": {
+      "provider": "local",
+      "src": "/photos/copa/universidades-competidores-3.webp",
+      "alt": "Competidores universitarios resolviendo problemas",
+      "status": "preliminary",
+      "private": false
+    },
+    "copaU5": {
+      "provider": "local",
+      "src": "/photos/copa/universidades-ganador-ade.webp",
+      "alt": "Ganador de la categoría AdE",
+      "status": "preliminary",
       "private": false
     }
   }

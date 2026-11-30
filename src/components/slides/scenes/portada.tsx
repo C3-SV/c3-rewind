@@ -12,7 +12,7 @@ type Frame = {
   bite?: { line: "compite" | "crea" | "conecta"; x: number; y: number; size: number };
 };
 
-/* reel2 and reel5 are the two real photos: they sit in the first screenful so they are visible from the first second. */
+/* Featured photos sit in the first screenful. */
 const FRAMES: Frame[] = [
   { slot: "reel2", label: "HTC · trabajo en equipo", tone: "htc", w: 16, h: 11.4, y: 0.2, shape: "round" },
   { slot: "reel1", label: "Copa · equipos", tone: "compite", w: 9.4, h: 9.4, y: 3.8, shape: "circle" },

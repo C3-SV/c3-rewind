@@ -36,7 +36,10 @@ export function CopaUniScene() {
       <div className="cu-frame" style={{ "--fx": `${focal.x}%`, "--fy": `${focal.y}%` } as CSSProperties}>
         <div className="cu-photo bite2">
           <div className="cu-iris">
-            <Photo slot="copaU" label="final universitaria" tone="copa" className="cu-ph" />
+            <div className="cu-gallery">
+              <Photo slot="copaU" label="primer lugar" tone="copa" className="cu-gallery-main" />
+              {["copaU2", "copaU3", "copaU4", "copaU5"].map((slot) => <Photo key={slot} slot={slot} tone="copa" />)}
+            </div>
           </div>
           <i className="cu-ring" aria-hidden="true" />
         </div>

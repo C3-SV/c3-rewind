@@ -99,3 +99,7 @@
   .cu-quote p { font-size: 1.05em; }
   .cu-ribbon { order: 9; margin-top: 1em; }
 }
+
+.cu-gallery { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: minmax(0, 1fr) 26%; gap: .4em; }
+.cu-gallery-main { grid-column: 1 / -1; }
+.cu-gallery .ph { min-width: 0; min-height: 0; border-radius: 0; }
