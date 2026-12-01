@@ -96,3 +96,7 @@
   .sc-copa-uni .ck-podium li:nth-child(-n+3) { grid-column: 1; }
   .sc-copa-uni .ck-podium li:nth-child(4) { grid-column: 2; grid-row: 1; }
 }
+
+@container rw (min-aspect-ratio: 16/9) {
+  .is-general .sc-copa-uni { padding-left: calc(5em + max(0px, (100cqw - 100em) / 2)); padding-right: calc(4em + max(0px, (100cqw - 100em) / 2)); }
+}

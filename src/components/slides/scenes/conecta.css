@@ -135,3 +135,8 @@
 @media (hover: none) { .cn-sp:hover .cn-cap { transform: none; } }
 
 @container rw (max-aspect-ratio: 1/1) { .is-general .cn-tag { top: 12em; } }
+
+@container rw (min-aspect-ratio: 16/9) {
+  .is-general .sc-conecta .cn-head { left: calc(5em + max(0px, (100cqw - 100em) / 2)); }
+  .is-general .sc-conecta .cn-graph { left: calc(38em + max(0px, (100cqw - 100em) / 2)); }
+}
