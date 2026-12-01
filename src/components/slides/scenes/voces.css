@@ -165,11 +165,11 @@
 }
 
 /* Long messages need room in both the player and the static deck. */
-.sc-voces .vo-q--l { font-size: 1.25em; line-height: 1.35; }
-.vo--grid .vo-q--l { font-size: 1em; line-height: 1.25; }
+.sc-voces .vo-q--l { font-size: 1.4em; line-height: 1.35; }
+.vo--grid .vo-q--l { font-size: 1.1em; line-height: 1.25; }
 @container rw (max-aspect-ratio: 3/5) {
-  .sc-voces .vo-q--l { font-size: 1.05em; }
-  .vo--grid .vo-q--l { font-size: .8em; }
+  .sc-voces .vo-q--l { font-size: 1.15em; }
+  .vo--grid .vo-q--l { font-size: .88em; }
 }
 
 .vo-ths { min-width: 0; overflow-x: auto; }

@@ -7,13 +7,6 @@
 .cn-lead { margin-top: 1.5em; max-width: 25em; font: 400 1.05em/1.5 var(--font-poppins, Poppins), sans-serif; color: var(--soft); }
 .cn-tag { margin-top: .55em; max-width: 15.5em; font: 800 1.75em/1.18 var(--font-montserrat, Montserrat), sans-serif; letter-spacing: -.02em; color: #fff; }
 
-/* allies — general view only, draft only */
-.cn-ally { position: absolute; z-index: 3; left: 5em; bottom: 4.6em; width: 30em; }
-.cn-ally__k { display: flex; align-items: center; gap: .6em; margin-bottom: .8em; font: 700 max(10px, .85em)/1 var(--font-montserrat, Montserrat), sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--cl); }
-.cn-ally__g { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6em; }
-.cn-ally__g span { display: grid; place-items: center; height: 3em; border-radius: 99px; border: .1em dashed rgba(255,255,255,.28); font: 500 max(9px, .75em)/1.2 var(--font-poppins, Poppins), sans-serif; color: var(--soft); }
-.cn-ally .pend { border-bottom: 0; }
-
 /* ---- graph ---- */
 .cn-graph { position: absolute; z-index: 2; left: 38em; top: 0; width: 62em; height: 56.25em; }
 .cn-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
@@ -101,7 +94,6 @@
   .cn-h { margin-top: .5em; font-size: 3.05em; }
   .cn-lead { display: none; }
   .cn-tag { position: absolute; left: 0; top: 20.3em; width: 26em; max-width: 100%; margin: 0; font-size: 1.3em; line-height: 1.22; }
-  .cn-ally { display: none; }
   .cn-graph { left: 0; top: 0; width: 100%; height: 100%; }
   .cn-svg { display: none; }
   .cn-hub { left: 22.2em; top: 6.4em; width: 11em; height: 11em; }

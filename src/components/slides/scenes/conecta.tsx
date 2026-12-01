@@ -106,13 +106,12 @@ function Spot({ s, idx, st, setHot }: { s: Spot; idx: number; st: string | undef
 }
 
 export function ConectaScene() {
-  const { slide, showDraft, recipient } = useScene();
+  const { slide } = useScene();
   const uid = useId().replace(/[^a-z0-9]/gi, "");
   const [hot, setHot] = useState<string | null>(null);
   const st = (k: string) => (hot === null ? undefined : hot === k ? "on" : "off");
   const [lead, tail] = slide.body ? slide.body.split(/\s+Porque\s+/i) : ["", ""];
   const punch = tail ? tail.charAt(0).toUpperCase() + tail.slice(1) : "El talento crece cuando las comunidades se encuentran.";
-  const showAllies = showDraft && !recipient;
   const geo = SPOTS.map((s) => ({ s, ...geometry(s) }));
 
   return (
@@ -123,13 +122,6 @@ export function ConectaScene() {
         {lead && <p className="cn-lead rv" style={{ "--d": "1.1s" } as CSSProperties}>{lead}</p>}
         <p className="cn-tag rv" style={{ "--d": "1.35s" } as CSSProperties}>{punch}</p>
       </header>
-
-      {showAllies && (
-        <aside className="cn-ally rv" style={{ "--d": "4.3s" } as CSSProperties} aria-label="Aliados">
-          <p className="cn-ally__k"><Icon name="heart" />Aliados</p>
-          <div className="cn-ally__g">{[0, 1, 2, 3, 4, 5].map((i) => <span key={i}><Pending>logo aliado</Pending></span>)}</div>
-        </aside>
-      )}
 
       <div className="cn-graph" data-hot={hot ?? ""}>
         {/* landscape: ghost rings, ring terminals and connectors */}
