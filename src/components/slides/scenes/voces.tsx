@@ -31,10 +31,10 @@ export function VocesScene() {
   const { slide, showDraft, staticMode, reducedMotion, active } = useScene();
 
   const quotes = slide.blocks.flatMap((b) => (b.type === "quote" && visibleStatus(b.status, showDraft) ? [b] : []));
-  const voices: Voice[] = quotes.slice(0, 4).map((q, i) => ({
+  const voices: Voice[] = quotes.map((q, i) => ({
     text: q.text,
     person: q.person,
-    role: q.role && !isPending(q.role) ? q.role : ROLES[i],
+    role: q.role && !isPending(q.role) ? q.role : ROLES[i] ?? "Colaborador/a",
     pendingText: isPending(q.text),
     pendingName: isPending(q.person),
   }));

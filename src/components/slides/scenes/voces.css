@@ -163,3 +163,13 @@
   .vo--grid[data-n="1"] .vo-q, .vo--grid[data-n="1"] .vo-q--s, .vo--grid[data-n="1"] .vo-q--m, .vo--grid[data-n="1"] .vo-q--l { font-size: 1.8em; }
   .vo--grid[data-n="2"] .vo-stage { grid-template-columns: 1fr; }
 }
+
+/* Long messages need room in both the player and the static deck. */
+.sc-voces .vo-q--l { font-size: 1.25em; line-height: 1.35; }
+.vo--grid .vo-q--l { font-size: 1em; line-height: 1.25; }
+@container rw (max-aspect-ratio: 3/5) {
+  .sc-voces .vo-q--l { font-size: 1.05em; }
+  .vo--grid .vo-q--l { font-size: .8em; }
+}
+
+.vo-ths { min-width: 0; overflow-x: auto; }

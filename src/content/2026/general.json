@@ -368,10 +368,31 @@
           "person": "Celeste Aparicio",
           "role": "Líder de Operaciones",
           "status": "preliminary"
+        },
+        {
+          "type": "quote",
+          "text": "De todas las fotos que tomamos en el C3 este año, hay una que no salió en ninguna galería: la de ustedes creyendo en nosotros desde el principio. Y esa, para nosotros, es la más importante.\n\nGracias por ser parte de cada momento que capturamos, de cada historia que contamos y de cada experiencia que logramos cubrir. Sin ustedes, muchos de esos momentos simplemente no existirían.\n\nEsperamos que el próximo año sigamos capturando más recuerdos juntos y llenando muchos más carretes de eventos y competencias.\n\nCon mucho cariño,",
+          "person": "Fiorella Guzmán",
+          "role": "Líder de Marketing – C3",
+          "status": "preliminary"
+        },
+        {
+          "type": "quote",
+          "text": "Este año no habría sido lo mismo sin ustedes. Desde el área de Tecnología de C3 queremos darles las gracias por hacer posible que más jóvenes se acerquen y se desarrollen en algo que nos encanta. En un país donde no siempre se cuenta con este apoyo, ustedes hacen la diferencia. ¡Gracias por ser parte de esto!",
+          "person": "Rober",
+          "role": "Tecnología – C3",
+          "status": "preliminary"
+        },
+        {
+          "type": "quote",
+          "text": "Su apoyo llega mucho más allá de lo que muchas veces podemos ver. Llega a las aspiraciones de cada niño que vive una nueva experiencia, de cada joven que participa en una hackathon, de cada problema que se resuelve y de cada momento de inspiración en el que alguien descubre que esto es lo que quiere hacer, que quiere aprender más y que es capaz de construir grandes cosas.\n\nEse es un impacto que no podemos medir en números ni en dinero. Es algo que trasciende y que puede cambiar la vida de muchas personas, incluso sin que lleguemos a conocer sus historias. Quiero que se lleven la certeza de que su apoyo realmente hace la diferencia. Hoy, para cientos de jóvenes de El Salvador; mañana, para muchas otras personas que vendrán.\n\nPor animarse a ser parte de este movimiento, por creer en el talento y por confiar en lo que estamos construyendo: gracias totales.",
+          "person": "Christopher Marroquin",
+          "role": "Líder General",
+          "status": "preliminary"
         }
       ],
       "editorialNotes": [
-        "Recopilar 3–4 mensajes autorizados de miembros del equipo."
+        "Completar los siete mensajes y sus retratos."
       ]
     },
     {
@@ -886,6 +907,20 @@
         "x": 50,
         "y": 65
       },
+      "private": false
+    },
+    "voz2": {
+      "provider": "local",
+      "src": "/photos/fiorella-guzman.png",
+      "alt": "Fiorella Guzmán",
+      "status": "preliminary",
+      "private": false
+    },
+    "voz3": {
+      "provider": "local",
+      "src": "/photos/rober.png",
+      "alt": "Rober",
+      "status": "preliminary",
       "private": false
     }
   }
