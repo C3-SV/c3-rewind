@@ -64,7 +64,11 @@ export function Tick({ delay = 0 }: { delay?: number }) {
 }
 
 type StatBlock = Extract<ContentBlock, { type: "stat" }>;
-const STAT_ICON: Record<string, IconName> = { estudiantes: "users", equipos: "team", colegios: "school", universidades: "school" };
+const STAT_ICON: Record<string, IconName> = {
+  "equipos inscritos": "team",
+  "centros y programas educativos": "school",
+  "instituciones de educación superior": "school",
+};
 
 /** Stats from slide.blocks. Pending values are quiet and only exist in review builds. */
 export function CopaStats({ delay = 3, className = "" }: { delay?: number; className?: string }) {
@@ -88,5 +92,25 @@ export function CopaStats({ delay = 3, className = "" }: { delay?: number; class
         );
       })}
     </ul>
+  );
+}
+
+export function CopaPodium() {
+  const { slide, showDraft } = useScene();
+  const awards = slide.blocks.flatMap((block) => block.type === "award" && visibleStatus(block.status, showDraft) ? [block] : []);
+  if (!awards.length) return null;
+
+  return (
+    <div className="ck-podium rv" style={{ "--d": "3.6s" } as CSSProperties}>
+      <h2><Icon name="trophy" />Podio</h2>
+      <ol aria-label="Podio" role="list">
+        {awards.map(({ label, title, detail }) => (
+          <li key={label}>
+            <span className="ck-place">{label}</span>
+            <span><strong>{title}</strong> <span className="ck-school">{detail}</span></span>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }

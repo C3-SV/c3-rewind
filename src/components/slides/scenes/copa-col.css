@@ -1,6 +1,6 @@
 /* ===== COPA · COLEGIOS — the problem board ===== */
 .sc-copa-col { --gp: .8em; --ts: 4.7em; overflow: clip; display: grid; padding-top: 5.4em;
-  grid-template-columns: 5em 36em 4.4em minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) 9.4em;
+  grid-template-columns: 5em 36em 4.4em minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) 12.6em;
   grid-template-areas: ". copy . board" ". copy . foot"; }
 
 /* depth: dot lattice + a giant ghost "A" (problem A) */
@@ -87,7 +87,7 @@
   .cc-body { order: 5; margin: 0 0 1em; max-width: none; font-size: 1.14em; line-height: 1.5; }
   .cc-foot { order: 6; padding: 0 0 1em; }
   .cc-facts { order: 7; margin: 0; font-size: .95em; }
-  .cc-ribbon { order: 8; margin-top: 1em; }
+  .cc-ribbon { order: 9; margin-top: 1em; }
   .ck-stats { gap: .8em 2.2em; }
   .ck-n { font-size: 2.4em; }
   .ck-n.is-pend { font-size: 1.7em; }

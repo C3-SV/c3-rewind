@@ -14,13 +14,13 @@ import { resolveMediaSource } from "../../../lib/media.ts";
 
 type StatBlock = { type: "stat"; value: string; label: string; context: string; status: string };
 
-/** Per-column composition: top offset (em), frame height (em), node on the frame's right edge (% from top), colours, photo hint. */
+/** Per-column composition: frame offsets, node position and colours. */
 const COLS = [
-  { t: 4, h: 18, ny: 0, sc: "var(--compite-l)", nc: "var(--compite)", tone: "compite" as Tone, hint: "participantes" },
-  { t: 0, h: 21, ny: 56, sc: "var(--crea-t)", nc: "var(--crea)", tone: "crea" as Tone, hint: "primera competencia" },
-  { t: 7, h: 16, ny: 10, sc: "var(--conecta-l)", nc: "var(--conecta)", tone: "conecta" as Tone, hint: "delegaciones" },
-  { t: 1, h: 20, ny: 0, sc: "#fff", nc: "var(--compite-l)", tone: "navy" as Tone, hint: "participantes del país" },
-  { t: 5, h: 17, ny: 44, sc: "var(--crea-t)", nc: "var(--crea)", tone: "crea" as Tone, hint: "actividades" },
+  { t: 4, h: 18, ny: 0, sc: "var(--compite-l)", nc: "var(--compite)", tone: "compite" as Tone },
+  { t: 0, h: 21, ny: 56, sc: "var(--crea-t)", nc: "var(--crea)", tone: "crea" as Tone },
+  { t: 7, h: 16, ny: 10, sc: "var(--conecta-l)", nc: "var(--conecta)", tone: "conecta" as Tone },
+  { t: 1, h: 20, ny: 0, sc: "#fff", nc: "var(--compite-l)", tone: "navy" as Tone },
+  { t: 5, h: 17, ny: 44, sc: "var(--crea-t)", nc: "var(--crea)", tone: "crea" as Tone },
 ];
 
 type Parsed =
@@ -147,7 +147,7 @@ export function CifrasScene() {
             return (
               <li className="cf-col" key={i} style={style} data-side={i % 2 ? "r" : "l"}>
                 <div className="cf-fr">
-                  <Photo slot={`cifra${i + 1}`} label={c.hint} tone={c.tone} className="cf-ph bite" />
+                  <Photo slot={`cifra${i + 1}`} label={s.label} tone={c.tone} className="cf-ph bite" />
                   <span className="node cf-node" aria-hidden="true" />
                 </div>
                 <div className="cf-numw">

@@ -55,48 +55,43 @@
       "title": "Esto lo construimos juntos.",
       "layout": "impact",
       "audience": "both",
-      "status": "pending",
+      "status": "preliminary",
       "background": "compite",
-      "body": "Detrás de cada número hay alguien que se animó a dar el siguiente paso.",
+      "body": "Copa, Hackathon, talleres y colaboraciones de C3.",
       "blocks": [
         {
           "type": "stat",
-          "value": "[PERSONAS ÚNICAS]",
-          "label": "Jóvenes participaron en actividades de C3",
-          "context": "Separar de participaciones totales.",
-          "status": "pending"
+          "value": "250",
+          "label": "jóvenes",
+          "context": "Cifra editorial indicada por C3. Los padrones de Copa y Hackathon aportan 232 registros de integrantes. El recuento consolidado de Conecta y la deduplicación están pendientes.",
+          "status": "preliminary"
         },
         {
           "type": "stat",
-          "value": "[PRIMERA VEZ]",
-          "label": "Participaron por primera vez en un evento técnico",
-          "context": "Cifra por validar.",
-          "status": "pending"
+          "value": "82",
+          "label": "equipos inscritos",
+          "context": "65 de Copa II y 17 de Hackathon Vol. 1 en los padrones aprobados.",
+          "status": "approved"
         },
         {
           "type": "stat",
-          "value": "[INSTITUCIONES]",
-          "label": "Colegios y universidades representados",
-          "context": "Definir qué cuenta como institución.",
-          "status": "pending"
+          "value": "20",
+          "label": "centros educativos",
+          "context": "11 centros escolares y 9 de educación superior en los padrones de Copa y Hackathon.",
+          "status": "approved"
         },
         {
           "type": "stat",
-          "value": "[DEPARTAMENTOS]",
-          "label": "Departamentos del país representados",
-          "context": "Cifra por validar.",
-          "status": "pending"
-        },
-        {
-          "type": "stat",
-          "value": "[ACTIVIDADES]",
-          "label": "Competencias, hackathon y talleres",
-          "context": "Definir qué cuenta como actividad.",
-          "status": "pending"
+          "value": "7",
+          "label": "actividades destacadas",
+          "context": "Final de Copa Colegios, final de Copa Universidades, Hackathon Vol. 1, taller del Instituto RETOS, PyloCTF, Del Aula al ICC y Hack@Latam.",
+          "source": "https://c3.com.sv/eventos",
+          "status": "preliminary"
         }
       ],
       "editorialNotes": [
-        "Validar fuente y evitar doble conteo; cifras por evento se muestran en su slide."
+        "Conciliar el recuento de jóvenes de Conecta con los padrones de Copa y Hackathon.",
+        "Las siete actividades son una selección documentada. Copa aporta sus dos jornadas finales."
       ]
     },
     {
@@ -106,34 +101,37 @@
       "title": "Todo empieza con un problema.",
       "layout": "event",
       "audience": "both",
-      "status": "pending",
+      "status": "preliminary",
       "background": "copa",
-      "body": "En la edición de colegios, estudiantes de distintas instituciones pusieron a prueba su lógica, creatividad y capacidad para resolver problemas.",
+      "body": "21 equipos llegaron a la final después de la fase virtual.",
       "blocks": [
         {
           "type": "stat",
-          "value": "[ESTUDIANTES]",
-          "label": "estudiantes",
+          "value": "38",
+          "label": "equipos inscritos",
           "context": "Copa II · Colegios",
-          "status": "pending"
+          "status": "approved"
         },
         {
           "type": "stat",
-          "value": "[EQUIPOS]",
-          "label": "equipos",
+          "value": "103",
+          "label": "integrantes inscritos",
           "context": "Copa II · Colegios",
-          "status": "pending"
+          "status": "approved"
         },
         {
           "type": "stat",
-          "value": "[COLEGIOS]",
-          "label": "colegios",
+          "value": "14",
+          "label": "centros y programas educativos",
           "context": "Copa II · Colegios",
-          "status": "pending"
-        }
+          "status": "approved"
+        },
+        { "type": "award", "label": "1.º", "title": "JClever", "detail": "Colegio Augusto Walte", "status": "approved" },
+        { "type": "award", "label": "2.º", "title": "KarbonTeam", "detail": "Instituto Técnico Ricaldone", "status": "approved" },
+        { "type": "award", "label": "3.º", "title": "Glitch Duo", "detail": "Highlands International School San Salvador", "status": "approved" }
       ],
       "editorialNotes": [
-        "Validar cifras, fotos y testimonio opcional; dato de contexto por definir."
+        "Confirmar permisos de las fotos y recopilar testimonio si se utilizará."
       ],
       "facts": [
         {
@@ -155,40 +153,38 @@
       "title": "El reto nos hace mejores.",
       "layout": "event",
       "audience": "both",
-      "status": "pending",
+      "status": "preliminary",
       "background": "copa",
       "body": "Reunimos a equipos universitarios para poner a prueba su capacidad de resolver problemas, tomar decisiones y trabajar juntos.",
       "blocks": [
         {
           "type": "stat",
-          "value": "[ESTUDIANTES]",
-          "label": "estudiantes",
+          "value": "21",
+          "label": "equipos inscritos",
           "context": "Copa II · Universidades",
-          "status": "pending"
+          "status": "approved"
         },
         {
           "type": "stat",
-          "value": "[EQUIPOS]",
-          "label": "equipos",
+          "value": "59",
+          "label": "integrantes inscritos",
           "context": "Copa II · Universidades",
-          "status": "pending"
+          "status": "approved"
         },
         {
           "type": "stat",
-          "value": "[UNIVERSIDADES]",
-          "label": "universidades",
+          "value": "7",
+          "label": "instituciones de educación superior",
           "context": "Copa II · Universidades",
-          "status": "pending"
+          "status": "approved"
         },
-        {
-          "type": "quote",
-          "text": "[TESTIMONIO REAL DE GANADOR O PARTICIPANTE]",
-          "person": "[NOMBRE]",
-          "status": "pending"
-        }
+        { "type": "award", "label": "1.º", "title": "LosWAussianos", "detail": "UCA", "status": "approved" },
+        { "type": "award", "label": "2.º", "title": "7FQM 2QM 1JM y 1 Kolashampan 3L", "detail": "UCA", "status": "approved" },
+        { "type": "award", "label": "3.º", "title": "MechaBytes", "detail": "Key Institute", "status": "approved" },
+        { "type": "award", "label": "AdE", "title": "Among Us", "detail": "Ganador", "status": "approved" }
       ],
       "editorialNotes": [
-        "Cifras, fotos, testimonio y permisos pendientes; no inventar rankings."
+        "Testimonio de ganador o participante y permisos de fotos pendientes."
       ],
       "facts": [
         {
@@ -264,24 +260,20 @@
       "title": "Lo que construyeron.",
       "layout": "build",
       "audience": "both",
-      "status": "pending",
+      "status": "preliminary",
       "background": "htc",
-      "body": "[PROPUESTAS] propuestas presentadas frente a [JURADO/MENTORES].",
+      "body": "17 propuestas presentadas. Cerca de 26 mentores y un jurado de 12 personas.",
       "blocks": [
-        {
-          "type": "copy",
-          "text": "Ganador: [NOMBRE DEL EQUIPO] — [UNA LÍNEA SOBRE SU PROPUESTA]",
-          "status": "pending"
-        },
-        {
-          "type": "quote",
-          "text": "[TESTIMONIO REAL DEL EQUIPO GANADOR]",
-          "person": "[NOMBRE]",
-          "status": "pending"
-        }
+        { "type": "award", "label": "TouristSV", "title": "CipiTourist", "detail": "Caboverdianos", "status": "approved" },
+        { "type": "award", "label": "CreatorKit", "title": "Creator’s Closet", "detail": "Fables", "status": "approved" },
+        { "type": "award", "label": "AR Cultura", "title": "Pigmeo", "detail": "Gradient Ascent", "status": "approved" },
+        { "type": "award", "label": "EcoTrack", "title": "Parakeet", "detail": "Parakeets", "status": "approved" },
+        { "type": "award", "label": "DataPulse", "title": "Pulgarcito Platform", "detail": "Among Us", "status": "approved" },
+        { "type": "award", "label": "TwinMap", "title": "SpotMe", "detail": "KeyTechs", "status": "approved" }
       ],
       "editorialNotes": [
-        "Si falta material para esta slide, validar editorialmente la alternativa de fusionarla con HTC Vol. 1."
+        "Cotejar el recuento de mentores y jurados y confirmar la grafía de SpotMe.",
+        "Testimonio del equipo ganador pendiente."
       ]
     },
     {
@@ -677,19 +669,8 @@
     },
     "cifra4": {
       "provider": "local",
-      "src": "/photos/hackathon/ganadores-2.webp",
-      "alt": "Participantes premiados en el hackathon",
-      "status": "preliminary",
-      "focalPoint": {
-        "x": 50,
-        "y": 45
-      },
-      "private": false
-    },
-    "cifra5": {
-      "provider": "local",
-      "src": "/photos/copa/universidades-primer-lugar-2.webp",
-      "alt": "Ganadores universitarios de la Copa",
+      "src": "/photos/instituto-retos.webp",
+      "alt": "Participantes en el taller del Instituto RETOS",
       "status": "preliminary",
       "focalPoint": {
         "x": 50,

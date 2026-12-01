@@ -11,14 +11,7 @@
 .sc-htc-2 .h2-title { margin-top: .26em; font: 800 4.5em/1.03 var(--font-montserrat, Montserrat), sans-serif; letter-spacing: -.035em; white-space: nowrap; }
 .sc-htc-2 .h2-body { margin-top: 1em; max-width: 29em; font: 400 1.2em/1.5 var(--font-poppins, Poppins), sans-serif; color: #dfe7f3; }
 .sc-htc-2 .h2-body .pend { white-space: nowrap; }
-.sc-htc-2 .h2-mid { display: none; }
-
-.sc-htc-2 .h2-win { margin-top: auto; }
-.sc-htc-2 .h2-badge { display: inline-flex; align-items: center; gap: .55em; padding: .5em 1.15em .5em .9em; border-radius: 99px; background: var(--htc-o); color: #1b1004; font: 800 max(10px, .85em)/1 var(--font-montserrat, Montserrat), sans-serif; letter-spacing: .16em; text-transform: uppercase; }
-.sc-htc-2 .h2-badge .ic { width: 1.3em; height: 1.3em; }
-.sc-htc-2 .h2-team { margin-top: .5em; font: 800 2.3em/1.08 var(--font-montserrat, Montserrat), sans-serif; letter-spacing: -.03em; }
-.sc-htc-2 .h2-team .pend, .sc-htc-2 .h2-line .pend { border-bottom-width: .06em; }
-.sc-htc-2 .h2-line { margin-top: .45em; font: 400 1.1em/1.45 var(--font-poppins, Poppins), sans-serif; color: #e3eaf5; }
+.sc-htc-2 .hx-ribbon { margin-top: 1.5em; }
 
 .sc-htc-2 .h2-quote { margin: 3.5em 0 0; display: grid; grid-template-columns: auto 1fr; gap: 1.2em; align-items: center; width: 100%; }
 .sc-htc-2 .h2-portrait { width: 5.6em; aspect-ratio: 1; box-shadow: 0 0 0 .14em var(--htc-o), 0 0 0 .38em rgba(11, 36, 71, .9); }
@@ -66,11 +59,13 @@
 .is-active .sc-htc-2 .h2-medal__echo--2 { animation-delay: 5.8s; }
 @keyframes h2-echo { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(1.9); opacity: 0; } }
 
-/* ---- chips + ribbon ---- */
-.sc-htc-2 .h2-chips { position: absolute; z-index: 4; left: 5em; top: 40.8em; display: flex; flex-wrap: wrap; gap: .7em; width: 45em; }
-.sc-htc-2 .h2-chips li { padding: .6em 1.1em; border-radius: 99px; background: rgba(255, 255, 255, .07); border: .08em solid rgba(255, 255, 255, .22); font: 600 max(10px, .85em)/1 var(--font-poppins, Poppins), sans-serif; color: #e9eef7; }
-.sc-htc-2 .h2-chips .pend { border-bottom: 0; opacity: .75; }
-.sc-htc-2 .h2-tail { position: absolute; z-index: 9; left: 5em; top: 46.2em; }
+/* ---- winning proposals ---- */
+.sc-htc-2 .h2-chips { position: absolute; z-index: 4; left: 5em; top: 41.2em; width: 50em; }
+.sc-htc-2 .h2-chips h2 { color: var(--htc-o); font: 700 max(12px, 1em)/1.2 var(--font-montserrat, Montserrat), sans-serif; }
+.sc-htc-2 .h2-chips ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65em 1em; margin-top: .65em; }
+.sc-htc-2 .h2-chips li { display: grid; gap: .2em; align-content: start; border-top: 1px solid rgba(255, 255, 255, .22); padding-top: .45em; }
+.sc-htc-2 .h2-chips strong { font: 700 max(12px, 1.02em)/1.2 var(--font-montserrat, Montserrat), sans-serif; }
+.sc-htc-2 .h2-chips li span { color: #dfe7f3; font: 400 max(11px, .84em)/1.35 var(--font-poppins, Poppins), sans-serif; }
 
 /* ---- PORTRAIT: title, big mosaic with the medal on its edge, winner, quote ---- */
 @container rw (max-aspect-ratio: 1/1) {
@@ -81,14 +76,12 @@
   .sc-htc-2 .h2-title { order: 2; margin-top: 0; font-size: 3.9em; flex: none; }
   .sc-htc-2 .h2-body { order: 3; margin-top: 0; max-width: none; font-size: 1.05em; flex: none; }
   .sc-htc-2 .h2-cluster { order: 4; position: relative; inset: auto; flex: none; height: 26.5em; margin-inline: -1.6em; margin-top: .3em; }
-  .sc-htc-2 .h2-win { order: 5; margin-top: 0; flex: none; }
-  .sc-htc-2 .h2-team { font-size: 2.2em; }
-  .sc-htc-2 .h2-line { font-size: 1.05em; }
+  .sc-htc-2 .h2-chips { order: 5; position: relative; left: auto; top: auto; width: auto; flex: none; }
+  .sc-htc-2 .h2-chips ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sc-htc-2 .h2-quote { order: 6; margin-top: .4em; flex: none; grid-template-columns: auto 1fr; gap: 1em; }
   .sc-htc-2 .h2-portrait { width: 5em; }
   .sc-htc-2 .h2-quote p { font-size: 1.02em; }
-  .sc-htc-2 .h2-chips { order: 7; position: relative; left: auto; top: auto; width: auto; flex: none; gap: .5em; }
-  .sc-htc-2 .h2-tail { order: 8; position: relative; left: auto; top: auto; flex: none; }
+  .sc-htc-2 .hx-ribbon { order: 7; flex: none; }
   .sc-htc-2 .h2-mosaic { left: 1.6em; top: .5em; width: 33.2em; height: 20.5em; }
   .sc-htc-2 .h2-tl--6 { --bs: .001em; }
   .sc-htc-2 .h2-tl--4 { --bx: 3.8em; --by: 100%; --bs: 6em; }
@@ -103,5 +96,4 @@
 @container rw (min-aspect-ratio: 1/1) { .is-general .sc-htc-2 .h2-col { left: max(62em, 55%); width: min(33em, 40%); } }
 
 .sc-htc-2 .h2-thumbs { position: absolute; z-index: 6; left: 17em; top: 39.2em; width: 26em; }
-.sc-htc-2 .h2-chips { top: 44em; }
-@container rw (max-aspect-ratio: 1/1) { .sc-htc-2 .h2-cluster { height: 29em; } .sc-htc-2 .h2-thumbs { left: 1.6em; top: 21.6em; width: 33.2em; } .sc-htc-2 .h2-chips { top: auto; } }
+@container rw (max-aspect-ratio: 1/1) { .sc-htc-2 .h2-cluster { height: 29em; } .sc-htc-2 .h2-thumbs { left: 1.6em; top: 21.6em; width: 33.2em; } }

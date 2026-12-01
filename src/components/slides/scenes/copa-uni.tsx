@@ -5,7 +5,7 @@ import type { CSSProperties } from "react";
 import { FactRow, Icon, LineChip, Pending, Photo, Ribbon, monogram } from "../primitives.tsx";
 import { useScene, visibleStatus } from "../scene-context.tsx";
 import { CarouselLine, useCarousel } from "./carousel.tsx";
-import { CopaStats, CopaTitle, isBracket, supportsCopa } from "./copa-col-kit.tsx";
+import { CopaPodium, CopaStats, CopaTitle, isBracket, supportsCopa } from "./copa-col-kit.tsx";
 
 /* Scoreboard graphic language: problem columns A-H with solved dots. Purely decorative — no teams, no rankings, no results. */
 const COLS = ["A", "B", "C", "D", "E", "F", "G", "H"];
@@ -52,20 +52,6 @@ export function CopaUniScene() {
         <i className="node cu-n2" aria-hidden="true" />
       </div>
 
-      {quote && (
-        <figure className="cu-quote rv" style={{ "--d": "3.1s" } as CSSProperties}>
-          <Photo slot="retrato1" label="retrato" tone="copa" circle small className="cu-avatar" />
-          <blockquote>
-            <Icon name="quote" className="cu-qi" />
-            <p>{isBracket(quote.text) ? <Pending>testimonio real de ganador o participante</Pending> : quote.text}</p>
-            <figcaption>
-              {isBracket(quote.person) ? <Pending>nombre</Pending> : quote.person}
-              {quote.role && <> · {isBracket(quote.role) ? <Pending>rol</Pending> : quote.role}</>}
-            </figcaption>
-          </blockquote>
-        </figure>
-      )}
-
       {/* copy */}
       <div className="cu-copy">
         <div className="cu-eyebrow rv" style={{ "--d": ".25s" } as CSSProperties}><LineChip line="compite">Compite</LineChip></div>
@@ -75,14 +61,25 @@ export function CopaUniScene() {
         <FactRow className="cu-facts rv" style={{ "--d": "1.7s", "--mc": "var(--compite-l)" } as CSSProperties} />
         <div className="cu-row">
           <CopaStats delay={3} />
-          <div className="cu-podium" aria-hidden="true">
-            <div className="cu-steps">
-              <span className="cu-st cu-st2" /><span className="cu-st cu-st1"><i className="cu-pn" /></span><span className="cu-st cu-st3" />
-            </div>
-            <em>Premiación</em>
-          </div>
         </div>
         {ribbon && <div className="cu-ribbon rv" style={{ "--d": "4.2s" } as CSSProperties}><Ribbon name={recipient.commercialName} mono={monogram(recipient.commercialName)} /></div>}
+      </div>
+
+      <div className="cu-results">
+        <CopaPodium />
+        {quote && (
+          <figure className="cu-quote rv" style={{ "--d": "4s" } as CSSProperties}>
+            <Photo slot="retrato1" label="retrato" tone="copa" circle small className="cu-avatar" />
+            <blockquote>
+              <Icon name="quote" className="cu-qi" />
+              <p>{isBracket(quote.text) ? <Pending>testimonio real de ganador o participante</Pending> : quote.text}</p>
+              <figcaption>
+                {isBracket(quote.person) ? <Pending>nombre</Pending> : quote.person}
+                {quote.role && <> · {isBracket(quote.role) ? <Pending>rol</Pending> : quote.role}</>}
+              </figcaption>
+            </blockquote>
+          </figure>
+        )}
       </div>
     </article>
   );

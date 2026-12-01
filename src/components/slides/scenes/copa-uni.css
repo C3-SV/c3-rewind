@@ -1,7 +1,7 @@
 /* ===== COPA · UNIVERSIDADES — the final, framed ===== */
 .sc-copa-uni { --ts: 4.6em; overflow: clip; display: grid; padding: 8.2em 4em 5.6em 5em;
   grid-template-columns: 49em 6em minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto;
-  grid-template-areas: "photo . copy" "quote . copy"; }
+  grid-template-areas: "photo . copy" "results . copy"; }
 
 /* ---- giant scoreboard layer (graphic language, not data) ---- */
 /* calm backdrop: the layer fades out before the copy column so no dot sits behind the text */
@@ -22,8 +22,9 @@
 .cu-n1 { --nx: 100%; --ny: 0%; --ns: 4.7em; --nc: var(--compite-l); }
 .cu-n2 { --nx: 100%; --ny: 100%; --ns: 3.8em; --nc: var(--conecta-l); }
 
-/* ---- testimonial ---- */
-.cu-quote { grid-area: quote; position: relative; z-index: 2; display: flex; align-items: center; gap: 1.5em; padding: 1.7em 2em 0 0; }
+/* ---- results and testimonial ---- */
+.cu-results { grid-area: results; position: relative; z-index: 2; }
+.cu-quote { display: flex; align-items: center; gap: 1.5em; padding: 1.7em 2em 0 0; }
 .cu-avatar { flex: none; width: 6.2em; height: 6.2em; }
 .cu-qi { width: 1.7em; height: 1.7em; color: var(--copa-pl); margin-bottom: .3em; }
 .cu-quote p { font: 500 1.18em/1.4 var(--font-poppins, Poppins), sans-serif; color: #fff; }
@@ -42,14 +43,6 @@
 .cu-row .ck-n.is-pend { font-size: 1.8em; }
 .cu-ribbon { margin-top: 1.8em; }
 
-/* podium silhouette: three abstract steps, no names */
-.cu-podium { flex: none; display: flex; flex-direction: column; align-items: center; gap: .7em; }
-.cu-steps { display: flex; align-items: flex-end; gap: .3em; height: 5.6em; }
-.cu-st { position: relative; display: block; width: 2.1em; border-radius: .5em .5em .12em .12em; background: linear-gradient(180deg, color-mix(in srgb, var(--compite-l) 70%, transparent), color-mix(in srgb, var(--compite) 55%, transparent)); transform-origin: 50% 100%; }
-.cu-st1 { height: 5.2em; } .cu-st2 { height: 3.6em; } .cu-st3 { height: 2.4em; opacity: .8; }
-.cu-pn { position: absolute; left: 50%; top: 0; width: 1.35em; aspect-ratio: 1; translate: -50% -135%; border-radius: 50%; background: var(--crea); box-shadow: 0 0 0 .22em var(--navy-d), 0 0 .8em color-mix(in srgb, var(--crea) 60%, transparent); }
-.cu-podium em { font: 700 max(10px, .74em)/1 var(--font-montserrat, Montserrat), sans-serif; font-style: normal; letter-spacing: .16em; text-transform: uppercase; color: var(--soft); }
-
 /* ---- motion (only while active) ---- */
 .is-active .cu-sbl { animation: rw-fade 1.4s ease var(--cd) backwards; }
 .is-active .cu-d { animation: rw-pop .8s var(--spring) var(--dd) backwards; }
@@ -63,12 +56,6 @@
 @keyframes cu-drift { to { transform: scale(1.07); } }
 .is-active .cu-n1 { animation: rw-pop .9s var(--spring) 1.6s backwards; }
 .is-active .cu-n2 { animation: rw-pop .9s var(--spring) 1.8s backwards; }
-.is-active .cu-st { animation: cu-rise .9s var(--spring) backwards; }
-.is-active .cu-st3 { animation-delay: 3.0s; } .is-active .cu-st2 { animation-delay: 3.18s; } .is-active .cu-st1 { animation-delay: 3.4s; }
-@keyframes cu-rise { from { transform: scaleY(0); } }
-.is-active .cu-pn { animation: cu-drop .9s var(--spring) 4s backwards; }
-@keyframes cu-drop { from { opacity: 0; transform: translateY(-1.6em) scale(.4); } }
-.is-active .cu-podium em { animation: rw-fade 1s ease 3.4s backwards; }
 
 /* ---- portrait ---- */
 @container rw (max-aspect-ratio: 1/1) {
@@ -91,13 +78,12 @@
   .cu-row .ck-stats { gap: .8em 1.5em; flex-wrap: nowrap; }
   .cu-row .ck-l { font-size: max(10px, .84em); }
   .cu-row .ck-l .ic { display: none; }
-  .cu-steps { height: 4.6em; } .cu-st { width: 1.7em; } .cu-st1 { height: 4.2em; } .cu-st2 { height: 2.9em; } .cu-st3 { height: 1.9em; }
-  .cu-pn { width: 1.1em; }
   .cu-facts { order: 7; margin: 0; font-size: .95em; }
-  .cu-quote { order: 8; padding: 1.1em 0 0; gap: 1em; }
+  .cu-results { order: 8; }
+  .cu-quote { padding: 1.1em 0 0; gap: 1em; }
   .cu-avatar { width: 4.8em; height: 4.8em; }
   .cu-quote p { font-size: 1.05em; }
-  .cu-ribbon { order: 9; margin-top: 1em; }
+  .cu-ribbon { order: 10; margin-top: 1em; }
 }
 
 .cu-gallery { position: absolute; inset: 0; }

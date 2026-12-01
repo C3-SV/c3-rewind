@@ -27,3 +27,14 @@
 .ck-n.is-pend { font-size: 1.9em; font-weight: 600; color: var(--soft); letter-spacing: 0; }
 .ck-l { display: inline-flex; align-items: center; gap: .55em; font: 600 max(11px, .95em)/1.2 var(--font-poppins, Poppins), sans-serif; color: var(--soft); }
 .ck-l .ic { color: var(--sc, var(--compite-l)); }
+
+.ck-podium { margin-top: 1.3em; max-width: 100%; }
+.ck-podium h2 { display: flex; align-items: center; gap: .55em; margin-bottom: .55em; color: var(--compite-l); font: 700 max(13px, 1.12em)/1.2 var(--font-montserrat, Montserrat), sans-serif; }
+.ck-podium ol { display: grid; gap: .4em; }
+.ck-podium li { display: grid; grid-template-columns: 2.65em minmax(0, 1fr); gap: .35em; font: 500 max(12px, 1em)/1.35 var(--font-poppins, Poppins), sans-serif; }
+.ck-place { color: var(--compite-l); font-weight: 700; }
+.ck-school { display: block; color: var(--soft); }
+
+@container rw (max-aspect-ratio: 1/1) {
+  .ck-podium { order: 8; margin-bottom: .75em; }
+}

@@ -21,11 +21,9 @@ export function Htc2Scene() {
   const options = ["htcWin", "htcWin2", "htcWin3", "htcWin4", "htcWin5", "htcWin6", "htcWin7"].filter((slot) => photos[slot] && (showDraft || photos[slot].status === "approved"));
   const car = useCarousel(options, "htcWin");
   const { current, prev } = car;
-  const copy = slide.blocks.find((block) => block.type === "copy" && /ganador/i.test(block.text));
+  const projects = slide.blocks.flatMap((block) => block.type === "award" && visibleStatus(block.status, showDraft) ? [block] : []);
   const quote = slide.blocks.find((block) => block.type === "quote");
-  const winVisible = copy?.type === "copy" && visibleStatus(copy.status, showDraft);
   const quoteVisible = quote?.type === "quote" && visibleStatus(quote.status, showDraft);
-  const [team = "", line = ""] = winVisible ? copy.text.replace(/^\s*ganador\s*:\s*/i, "").split(/\s[—–]\s/) : [];
   const bodyShown = !!slide.body && (showDraft || !hasPending(slide.body));
   const realWin = Boolean(photos[current]) && (showDraft || photos[current].status === "approved");
   const [t1, t2 = ""] = slide.title.split(/\s(?=construyeron)/);
@@ -44,15 +42,6 @@ export function Htc2Scene() {
         </h1>
         {bodyShown && <p className="h2-body rv" style={delay(1.2)}><Brackets text={slide.body!} /></p>}
 
-        <div className="h2-mid" aria-hidden="true" />
-
-        {winVisible && (
-          <div className="h2-win">
-            <span className="h2-badge rv-s" style={delay(3.55)}><Icon name="trophy" />Ganador</span>
-            <p className="h2-team"><Lines delay={3.7} lines={[<Brackets key="t" text={team} />]} /></p>
-            {line && <p className="h2-line rv" style={delay(4.1)}><Brackets text={line} /></p>}
-          </div>
-        )}
         {quoteVisible && (
           <figure className="h2-quote rv" style={delay(4.4)}>
             <Photo slot="retrato2" label="retrato" tone="htc" circle small clean className="h2-portrait" />
@@ -63,6 +52,7 @@ export function Htc2Scene() {
             </blockquote>
           </figure>
         )}
+        <HtcRibbon delay={4.4} />
       </div>
 
       <div className="h2-cluster">
@@ -94,12 +84,19 @@ export function Htc2Scene() {
         </div>
 
       </div>
-      {showDraft && (
-        <ul className="h2-chips" aria-label="Propuestas">
-          {[0, 1, 2, 3].map((i) => <li key={i} className="rv-s" style={delay(4.9 + i * 0.12)}><span className="pend">[PROPUESTA]</span></li>)}
-        </ul>
+      {projects.length > 0 && (
+        <div className="h2-chips rv" style={delay(3.8)}>
+          <h2>Propuestas ganadoras</h2>
+          <ul aria-label="Propuestas ganadoras" role="list">
+            {projects.map(({ label, title, detail }) => (
+              <li key={label}>
+                <strong>{title}</strong>
+                <span>{label} · {detail}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
-      <div className="h2-tail"><HtcRibbon delay={5.6} /></div>
     </article>
   );
 }

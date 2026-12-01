@@ -4,7 +4,7 @@ import "./copa-col.css";
 import type { CSSProperties } from "react";
 import { FactRow, LineChip, Photo, Ribbon, monogram, type Tone } from "../primitives.tsx";
 import { useScene } from "../scene-context.tsx";
-import { CopaStats, CopaTitle, Tick, supportsCopa } from "./copa-col-kit.tsx";
+import { CopaPodium, CopaStats, CopaTitle, Tick, supportsCopa } from "./copa-col-kit.tsx";
 
 type Cell =
   | { kind: "code"; letter: string; tone: "blue" | "teal" | "purple" }
@@ -47,6 +47,7 @@ export function CopaColScene() {
         <CopaTitle title={slide.title} max={13} delay={0.45} acDelay={2.1} />
         {slide.body && <p className="para cc-body rv" style={{ "--d": "1.3s" } as CSSProperties}>{slide.body}</p>}
         <FactRow className="cc-facts rv" style={{ "--d": "1.6s", "--mc": "var(--compite-l)" } as CSSProperties} />
+        <CopaPodium />
         {ribbon && <div className="cc-ribbon rv" style={{ "--d": "4s" } as CSSProperties}><Ribbon name={recipient.commercialName} mono={monogram(recipient.commercialName)} /></div>}
       </div>
 

@@ -69,9 +69,9 @@
 @keyframes cf-roll { from { transform: translateY(0); } }
 @keyframes cf-bob { to { transform: translateY(-.5em); } }
 
-/* ---------- portrait: five alternating rows, giant numerals crossing the photo edge ---------- */
+/* ---------- portrait: alternating rows, giant numerals crossing the photo edge ---------- */
 @container rw (max-aspect-ratio: 1/1) {
-  .sc-cifras { --cf-gut: 2.2em; --rn: 5; --rh: calc((100cqh - 77cqw - (var(--rn) - 1) * 1.9cqw) / var(--rn)); }
+  .sc-cifras { --cf-gut: 2.2em; --rn: var(--n); --rh: calc((100cqh - 77cqw - (var(--rn) - 1) * 1.9cqw) / var(--rn)); }
   .sc-cifras .cf-soft { transform: scale(1.25); }
   .sc-cifras .cf-head { top: 5.7em; right: var(--cf-gut); }
   .sc-cifras .cf-h { font-size: 2.7em; line-height: 1.06; }
@@ -84,7 +84,7 @@
   .sc-cifras .cf-node { --ns: 2em; }
   .sc-cifras .cf-col[data-side="r"] .cf-fr .ph { --bx: 0%; }
   .sc-cifras .cf-col[data-side="r"] .cf-node { left: 0%; }
-  .sc-cifras .cf-numw { font-size: calc(var(--k) * .0575 * var(--rh)); margin: 0 0 -.1em -.1em; align-self: end; overflow: visible; height: .92em; position: relative; z-index: 4; }
+  .sc-cifras .cf-numw { font-size: min(5.8em, calc(var(--k) * .0575 * var(--rh))); margin: 0 0 -.1em -.1em; align-self: end; overflow: visible; height: .92em; position: relative; z-index: 4; }
   .sc-cifras .cf-col[data-side="r"] .cf-numw { margin: 0 -.1em -.1em 0; text-align: right; justify-self: stretch; }
   .sc-cifras .cf-numw { margin-left: -2.2em; padding-left: 0; }
   .sc-cifras .cf-col[data-side="r"] .cf-numw { margin-left: 0; margin-right: -2.2em; }
