@@ -101,9 +101,10 @@ export function CierreScene() {
       </p>
 
       <div className="cl-actions rv" style={{ "--d": "3.35s" } as CSSProperties}>
+        {general2026 && !staticMode && <ShareArt />}
         <div className="cl-bar">
           {dest && (
-            <a className="cl-go" href={dest} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+            <a className={recipient ? "cl-go" : "cl-sec cl-site"} href={dest} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
               {recipient ? <span className="cl-go__node" aria-hidden="true" /> : <img className="cl-go__logo" src="/brand/iso-dark.png" alt="" />}
               {label}
               <Icon name={recipient ? "msg" : "arrow"} />
@@ -112,7 +113,6 @@ export function CierreScene() {
           <button type="button" className="cl-sec" onClick={home}><Icon name="restart" />Volver al inicio</button>
           {!hidePdf && <a className="cl-sec" href={pdfHref} download><Icon name="download" />Descargar PDF</a>}
         </div>
-        {general2026 && !staticMode && <ShareArt />}
         <div className="cl-social">
           <a href={SITE} target="_blank" rel="noopener noreferrer"><Icon name="globe" />c3.com.sv</a>
           <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer"><Icon name="insta" />@c3.elsalvador</a>

@@ -28,6 +28,11 @@ const FRAMES: Frame[] = [
   { slot: "htc3", label: "HTC · presentaciones", tone: "crea", w: 11, h: 12, y: 0.5, shape: "arch" },
   { slot: "copa3", label: "Copa · colegios", tone: "copa", w: 17, h: 10.5, y: 2, shape: "round" },
   { slot: "htc5", label: "HTC · reconocimientos", tone: "htc", w: 15, h: 10, y: 2, shape: "round" },
+  { slot: "portadaExtra1", label: "Ceremonia de la Copa universitaria", tone: "navy", w: 16, h: 10.5, y: 1.5, shape: "round" },
+  { slot: "portadaExtra2", label: "Mesa de honor de la Copa universitaria", tone: "navy", w: 16, h: 10.5, y: 1.5, shape: "round" },
+  { slot: "portadaExtra3", label: "Jurado del hackathon", tone: "navy", w: 16, h: 10.5, y: 1.5, shape: "round" },
+  { slot: "portadaExtra4", label: "Mención de honor del hackathon", tone: "navy", w: 16, h: 10.5, y: 1.5, shape: "round" },
+  { slot: "portadaExtra5", label: "Presentación de equipo en el hackathon", tone: "navy", w: 16, h: 10.5, y: 1.5, shape: "round" },
 ];
 
 const RADIUS: Record<Frame["shape"], string | undefined> = {

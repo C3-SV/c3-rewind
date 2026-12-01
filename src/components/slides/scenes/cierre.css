@@ -120,3 +120,6 @@
 .share-art__actions { display: flex; justify-content: center; flex-wrap: wrap; }
 .share-art__error { color: #fff; font-size: 1em; }
 @container rw (max-aspect-ratio: 3/5) { .is-general .sc-cierre { --sym: 17em; padding-top: 5.5em; } .is-general .cl-chips { margin-top: 1em; } .is-general .cl-h { font-size: 3em; } .is-general .cl-msg { margin-top: .4em; } .is-general .cl-social { display: none; } }
+
+.cl-site { order: 3; color: var(--soft); }
+.cl-actions > .share-art { margin: 0 0 .6em; }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState, type CSSProperties, type ReactNode } from "react";
-import { Icon, Lines, LineChip, Pending, Photo, type Tone } from "../primitives.tsx";
+import { Icon, Lines, LineChip, Photo, type Tone } from "../primitives.tsx";
 import { useScene } from "../scene-context.tsx";
 import "./conecta.css";
 
@@ -30,8 +30,8 @@ const RING = 7.6;                     // terminal ring radius
 const HUB_R = 5.1;                    // C mark outer radius
 
 const SPOTS: Spot[] = [
-  { k: "t1", g: "t", slot: "taller1", tone: "conecta", label: "Software Week", shape: "rect", x: 2.5, y: 9.4, w: 15.5, h: 10.2, bx: 100, by: 100, cap: "below", name: "Software Week", plain: "Software Week", sub: <Pending>actividad</Pending>, subPlain: "", d: 0.95 },
-  { k: "t2", g: "t", slot: "taller2", tone: "conecta", label: "Instituto nacional", shape: "circle", x: 21.4, y: 6.2, w: 8.8, h: 8.8, bx: 85.4, by: 85.4, cap: "right", name: <Pending>Instituto nacional</Pending>, plain: "Instituto nacional", sub: "Emprendimientos digitales", subPlain: "Emprendimientos digitales", d: 1.4 },
+  { k: "t1", g: "t", slot: "taller1", tone: "conecta", label: "Software Week", shape: "rect", x: 2.5, y: 9.4, w: 15.5, h: 10.2, bx: 100, by: 100, cap: "below", name: "Software Week", plain: "Software Week", sub: "Taller y apoyo institucional", subPlain: "Taller y apoyo institucional", d: 0.95 },
+  { k: "t2", g: "t", slot: "taller2", tone: "conecta", label: "Instituto Nacional INCAS", shape: "circle", x: 21.4, y: 6.2, w: 8.8, h: 8.8, bx: 85.4, by: 85.4, cap: "right", name: "Instituto Nacional INCAS", plain: "Instituto Nacional INCAS", sub: "Emprendimientos digitales", subPlain: "Emprendimientos digitales", d: 1.4 },
   { k: "t3", g: "t", slot: "taller3", tone: "conecta", label: "Instituto Retos", shape: "rect", x: 45.2, y: 7.4, w: 13.2, h: 8.8, bx: 0, by: 100, cap: "below", name: "Instituto Retos", plain: "Instituto Retos", sub: "Software y Mecatrónica", subPlain: "Software y Mecatrónica", d: 1.85 },
   { k: "e1", g: "e", slot: "comu1", tone: "crea", label: "PyloCTF · comunidad", shape: "rect", x: 2.5, y: 26.6, w: 13.4, h: 10, bx: 100, by: 52, cap: "below", name: "PyloCTF", plain: "PyloCTF", sub: "Ciberseguridad y comunidad", subPlain: "Ciberseguridad y comunidad", d: 2.5 },
   { k: "e2", g: "e", slot: "comu2", tone: "compite", label: "PyloCTF · premiación", shape: "rect", x: 17.4, y: 42.2, w: 11, h: 8, bx: 82, by: 18, cap: "right", name: "PyloCTF", plain: "PyloCTF", sub: "Premiación", subPlain: "Premiación", d: 2.95 },

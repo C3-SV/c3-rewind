@@ -10,13 +10,11 @@
       "title": "C3 2026",
       "layout": "cover",
       "audience": "both",
-      "status": "preliminary",
+      "status": "approved",
       "background": "navy",
       "body": "Un año de competencia, creación y conexión.",
       "blocks": [],
-      "editorialNotes": [
-        "Logos autorizados y selección de fotos pendientes."
-      ]
+      "editorialNotes": []
     },
     {
       "id": "gracias",
@@ -44,9 +42,7 @@
       "background": "navy",
       "body": "Este año ordenamos todo lo que hacemos en tres líneas: Compite, para desarrollar excelencia técnica; Crea, para convertir conocimiento en proyectos reales; Conecta, para acercar el talento a oportunidades. Este es nuestro 2026, línea por línea.",
       "blocks": [],
-      "editorialNotes": [
-        "Recursos oficiales del relanzamiento pendientes."
-      ]
+      "editorialNotes": []
     },
     {
       "id": "cifras",
@@ -61,7 +57,7 @@
       "blocks": [
         {
           "type": "stat",
-          "value": "250",
+          "value": "+250",
           "label": "jóvenes",
           "context": "Cifra editorial indicada por C3. Los padrones de Copa y Hackathon aportan 232 registros de integrantes. El recuento consolidado de Conecta y la deduplicación están pendientes.",
           "status": "preliminary"
@@ -103,7 +99,7 @@
       "audience": "both",
       "status": "preliminary",
       "background": "copa",
-      "body": "21 equipos llegaron a la final después de la fase virtual.",
+      "body": "La Copa Salvadoreña de Programación es una competencia de algoritmos y resolución de problemas. En colegios, 21 equipos clasificaron a la final desde la fase virtual.",
       "blocks": [
         {
           "type": "stat",
@@ -126,12 +122,30 @@
           "context": "Copa II · Colegios",
           "status": "approved"
         },
-        { "type": "award", "label": "1.º", "title": "JClever", "detail": "Colegio Augusto Walte", "status": "approved" },
-        { "type": "award", "label": "2.º", "title": "KarbonTeam", "detail": "Instituto Técnico Ricaldone", "status": "approved" },
-        { "type": "award", "label": "3.º", "title": "Glitch Duo", "detail": "Highlands International School San Salvador", "status": "approved" }
+        {
+          "type": "award",
+          "label": "1.º",
+          "title": "JClever",
+          "detail": "Colegio Augusto Walte",
+          "status": "approved"
+        },
+        {
+          "type": "award",
+          "label": "2.º",
+          "title": "KarbonTeam",
+          "detail": "Instituto Técnico Ricaldone",
+          "status": "approved"
+        },
+        {
+          "type": "award",
+          "label": "3.º",
+          "title": "Glitch Duo",
+          "detail": "Highlands International School San Salvador",
+          "status": "approved"
+        }
       ],
       "editorialNotes": [
-        "Confirmar permisos de las fotos y recopilar testimonio si se utilizará."
+        "Confirmar permisos de las fotos."
       ],
       "facts": [
         {
@@ -178,10 +192,40 @@
           "context": "Copa II · Universidades",
           "status": "approved"
         },
-        { "type": "award", "label": "1.º", "title": "LosWAussianos", "detail": "UCA", "status": "approved" },
-        { "type": "award", "label": "2.º", "title": "7FQM 2QM 1JM y 1 Kolashampan 3L", "detail": "UCA", "status": "approved" },
-        { "type": "award", "label": "3.º", "title": "MechaBytes", "detail": "Key Institute", "status": "approved" },
-        { "type": "award", "label": "AdE", "title": "Among Us", "detail": "Ganador", "status": "approved" }
+        {
+          "type": "award",
+          "label": "1.º",
+          "title": "LosWAussianos",
+          "detail": "UCA",
+          "status": "approved"
+        },
+        {
+          "type": "award",
+          "label": "2.º",
+          "title": "7FQM 2QM 1JM y 1 Kolashampan 3L",
+          "detail": "UCA",
+          "status": "approved"
+        },
+        {
+          "type": "award",
+          "label": "3.º",
+          "title": "MechaBytes",
+          "detail": "Key Institute",
+          "status": "approved"
+        },
+        {
+          "type": "award",
+          "label": "AdE",
+          "title": "Among Us",
+          "detail": "Ganador",
+          "status": "approved"
+        },
+        {
+          "type": "quote",
+          "text": "[TESTIMONIO PENDIENTE]",
+          "person": "[NOMBRE]",
+          "status": "pending"
+        }
       ],
       "editorialNotes": [
         "Testimonio de ganador o participante y permisos de fotos pendientes."
@@ -208,7 +252,7 @@
       "audience": "both",
       "status": "preliminary",
       "background": "htc",
-      "body": "Junto a Poliédrica, reunimos a equipos para desarrollar propuestas frente a retos del turismo creativo.",
+      "body": "Junto a Poliédrica, reunimos a equipos multidisciplinarios en una hackathon colaborativa para crear soluciones a retos reales donde se encuentran el turismo, la tecnología y la cultura.",
       "blocks": [
         {
           "type": "stat",
@@ -232,9 +276,7 @@
           "status": "preliminary"
         }
       ],
-      "editorialNotes": [
-        "Cifras, fotos, recursos del evento y autorización del logo de Poliédrica pendientes de validar."
-      ],
+      "editorialNotes": [],
       "facts": [
         {
           "icon": "cal",
@@ -262,17 +304,52 @@
       "audience": "both",
       "status": "preliminary",
       "background": "htc",
-      "body": "17 propuestas presentadas. Cerca de 26 mentores y un jurado de 12 personas.",
+      "body": "17 propuestas presentadas, con el acompañamiento de 26 mentores y 12 jurados de alto nivel de la industria y otros sectores.",
       "blocks": [
-        { "type": "award", "label": "TouristSV", "title": "CipiTourist", "detail": "Caboverdianos", "status": "approved" },
-        { "type": "award", "label": "CreatorKit", "title": "Creator’s Closet", "detail": "Fables", "status": "approved" },
-        { "type": "award", "label": "AR Cultura", "title": "Pigmeo", "detail": "Gradient Ascent", "status": "approved" },
-        { "type": "award", "label": "EcoTrack", "title": "Parakeet", "detail": "Parakeets", "status": "approved" },
-        { "type": "award", "label": "DataPulse", "title": "Pulgarcito Platform", "detail": "Among Us", "status": "approved" },
-        { "type": "award", "label": "TwinMap", "title": "SpotMe", "detail": "KeyTechs", "status": "approved" }
+        {
+          "type": "award",
+          "label": "TouristSV",
+          "title": "CipiTourist",
+          "detail": "Caboverdianos",
+          "status": "approved"
+        },
+        {
+          "type": "award",
+          "label": "CreatorKit",
+          "title": "Creator’s Closet",
+          "detail": "Fables",
+          "status": "approved"
+        },
+        {
+          "type": "award",
+          "label": "AR Cultura",
+          "title": "Pigmeo",
+          "detail": "Gradient Ascent",
+          "status": "approved"
+        },
+        {
+          "type": "award",
+          "label": "EcoTrack",
+          "title": "Parakeet",
+          "detail": "Parakeets",
+          "status": "approved"
+        },
+        {
+          "type": "award",
+          "label": "DataPulse",
+          "title": "Pulgarcito Platform",
+          "detail": "Among Us",
+          "status": "approved"
+        },
+        {
+          "type": "award",
+          "label": "TwinMap",
+          "title": "SpotMe",
+          "detail": "KeyTechs",
+          "status": "approved"
+        }
       ],
       "editorialNotes": [
-        "Cotejar el recuento de mentores y jurados y confirmar la grafía de SpotMe.",
         "Testimonio del equipo ganador pendiente."
       ]
     },
@@ -289,7 +366,7 @@
       "blocks": [
         {
           "type": "copy",
-          "text": "[ACTIVIDAD DE SOFTWARE WEEK] · [INSTITUTO NACIONAL] · Instituto Retos",
+          "text": "Software Week: taller y apoyo institucional · Instituto Nacional INCAS · Instituto Retos",
           "status": "pending"
         },
         {
@@ -299,7 +376,7 @@
         }
       ],
       "editorialNotes": [
-        "Confirmar actividades, nombre oficial del instituto, rol de C3 y permisos de aliados."
+        "Confirmar permisos de las fotos."
       ]
     },
     {
@@ -340,9 +417,7 @@
       "background": "navy",
       "body": "Somos 36. Personas que compartieron su tiempo, sus conocimientos y sus ganas de construir.",
       "blocks": [],
-      "editorialNotes": [
-        "Confirmar 36, fecha de corte, foto grupal y autorizaciones."
-      ]
+      "editorialNotes": []
     },
     {
       "id": "voces",
@@ -365,14 +440,14 @@
           "type": "quote",
           "text": "De todas las fotos que tomamos en el C3 este año, hay una que no salió en ninguna galería: la de ustedes creyendo en nosotros desde el principio. Y esa, para nosotros, es la más importante.\n\nGracias por ser parte de cada momento que capturamos, de cada historia que contamos y de cada experiencia que logramos cubrir. Sin ustedes, muchos de esos momentos simplemente no existirían.\n\nEsperamos que el próximo año sigamos capturando más recuerdos juntos y llenando muchos más carretes de eventos y competencias.\n\nCon mucho cariño,",
           "person": "Fiorella Guzmán",
-          "role": "Líder de Marketing – C3",
+          "role": "Líder de Marketing",
           "status": "preliminary"
         },
         {
           "type": "quote",
           "text": "Este año no habría sido lo mismo sin ustedes. Desde el área de Tecnología de C3 queremos darles las gracias por hacer posible que más jóvenes se acerquen y se desarrollen en algo que nos encanta. En un país donde no siempre se cuenta con este apoyo, ustedes hacen la diferencia. ¡Gracias por ser parte de esto!",
           "person": "Rober",
-          "role": "Tecnología – C3",
+          "role": "Líder de Tecnología",
           "status": "preliminary"
         },
         {
@@ -381,10 +456,31 @@
           "person": "Christopher Marroquin",
           "role": "Líder General",
           "status": "preliminary"
+        },
+        {
+          "type": "quote",
+          "text": "Este año descubrimos que el crecimiento de C3 no se mide únicamente por la cantidad de iniciativas que realizamos, sino por las personas a las que logramos llegar y las oportunidades que pudimos generar. Detrás de ese crecimiento están ustedes, quienes decidieron confiar en un equipo de jóvenes con grandes aspiraciones para El Salvador. Gracias por abrirnos las puertas, por apostar por nuestras ideas y por compartir nuestra convicción de que el talento de este país merece más oportunidades. Lo que construimos este año es apenas el comienzo de todo lo que podemos lograr juntos.",
+          "person": "Rodrigo López",
+          "role": "Líder de Crecimiento",
+          "status": "preliminary"
+        },
+        {
+          "type": "quote",
+          "text": "[MENSAJE PENDIENTE]",
+          "person": "Pleites",
+          "role": "Cargo pendiente",
+          "status": "pending"
+        },
+        {
+          "type": "quote",
+          "text": "[MENSAJE PENDIENTE]",
+          "person": "Roberto Polanco",
+          "role": "Cargo pendiente",
+          "status": "pending"
         }
       ],
       "editorialNotes": [
-        "Completar los siete mensajes y sus retratos."
+        "Pendientes los mensajes de Pleites y Roberto Polanco; la foto de Roberto y los cargos de Pleites y Roberto."
       ]
     },
     {
@@ -423,9 +519,7 @@
           "status": "pending"
         }
       ],
-      "editorialNotes": [
-        "Confirmar iniciativas anunciables; no agregar nombres ni fechas pendientes."
-      ]
+      "editorialNotes": []
     },
     {
       "id": "cierre",
@@ -438,9 +532,7 @@
       "background": "navy",
       "body": "Gracias por ser parte de este año y por ayudarnos a construir oportunidades para más jóvenes. Les deseamos muchas bendiciones y éxitos en este cierre de año, y un 2027 lleno de nuevos logros, oportunidades y experiencias. Esperamos seguir encontrándonos y construyendo juntos. ¡Nos vemos en 2027!",
       "blocks": [],
-      "editorialNotes": [
-        "Foto final opcional. El contacto visible solo aparece en cierre privado con destino confirmado."
-      ]
+      "editorialNotes": []
     }
   ],
   "photos": {
@@ -928,12 +1020,88 @@
       "src": "/photos/fiorella-guzman.png",
       "alt": "Fiorella Guzmán",
       "status": "preliminary",
-      "private": false
+      "private": false,
+      "focalPoint": {
+        "x": 50,
+        "y": 50
+      }
     },
     "voz3": {
       "provider": "local",
       "src": "/photos/rober.png",
       "alt": "Rober",
+      "status": "preliminary",
+      "private": false,
+      "focalPoint": {
+        "x": 50,
+        "y": 20
+      }
+    },
+    "voz4": {
+      "provider": "local",
+      "src": "/photos/christopher-marroquin.png",
+      "alt": "Christopher Marroquin",
+      "status": "preliminary",
+      "focalPoint": {
+        "x": 50,
+        "y": 55
+      },
+      "private": false
+    },
+    "voz5": {
+      "provider": "local",
+      "src": "/photos/rodrigo-lopez.png",
+      "alt": "Rodrigo López",
+      "status": "preliminary",
+      "focalPoint": {
+        "x": 50,
+        "y": 45
+      },
+      "private": false
+    },
+    "voz6": {
+      "provider": "local",
+      "src": "/photos/pleites.png",
+      "alt": "Pleites",
+      "status": "preliminary",
+      "focalPoint": {
+        "x": 50,
+        "y": 55
+      },
+      "private": false
+    },
+    "portadaExtra1": {
+      "provider": "local",
+      "src": "/photos/copa/universidades-ceremonia.webp",
+      "alt": "Ceremonia de la Copa universitaria",
+      "status": "preliminary",
+      "private": false
+    },
+    "portadaExtra2": {
+      "provider": "local",
+      "src": "/photos/copa/universidades-mesa-de-honor-temprano.webp",
+      "alt": "Mesa de honor de la Copa universitaria",
+      "status": "preliminary",
+      "private": false
+    },
+    "portadaExtra3": {
+      "provider": "local",
+      "src": "/photos/hackathon/jurados-2.webp",
+      "alt": "Jurado del hackathon",
+      "status": "preliminary",
+      "private": false
+    },
+    "portadaExtra4": {
+      "provider": "local",
+      "src": "/photos/hackathon/mencion-de-honor.webp",
+      "alt": "Mención de honor del hackathon",
+      "status": "preliminary",
+      "private": false
+    },
+    "portadaExtra5": {
+      "provider": "local",
+      "src": "/photos/hackathon/pitch-equipos-2.webp",
+      "alt": "Presentación de equipo en el hackathon",
       "status": "preliminary",
       "private": false
     }
