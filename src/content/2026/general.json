@@ -854,6 +854,39 @@
       },
       "private": false
     },
+    "taller1": {
+      "provider": "local",
+      "src": "/photos/software-week.jpeg",
+      "alt": "Participantes de Software Week",
+      "status": "preliminary",
+      "focalPoint": {
+        "x": 50,
+        "y": 55
+      },
+      "private": false
+    },
+    "taller2": {
+      "provider": "local",
+      "src": "/photos/taller-emprendimientos-digitales.jpg",
+      "alt": "Taller virtual de emprendimientos digitales",
+      "status": "preliminary",
+      "focalPoint": {
+        "x": 80,
+        "y": 45
+      },
+      "private": false
+    },
+    "comu3": {
+      "provider": "local",
+      "src": "/photos/hacklatam.jpeg",
+      "alt": "Participantes de Hacklatam trabajando en una sala",
+      "status": "preliminary",
+      "focalPoint": {
+        "x": 50,
+        "y": 75
+      },
+      "private": false
+    },
     "taller3": {
       "provider": "local",
       "src": "/photos/instituto-retos.webp",
