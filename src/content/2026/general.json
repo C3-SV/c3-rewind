@@ -219,16 +219,10 @@
           "title": "Among Us",
           "detail": "Ganador",
           "status": "approved"
-        },
-        {
-          "type": "quote",
-          "text": "[TESTIMONIO PENDIENTE]",
-          "person": "[NOMBRE]",
-          "status": "pending"
         }
       ],
       "editorialNotes": [
-        "Testimonio de ganador o participante y permisos de fotos pendientes."
+        "Confirmar permisos de las fotos."
       ],
       "facts": [
         {

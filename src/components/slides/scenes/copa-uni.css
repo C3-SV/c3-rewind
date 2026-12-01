@@ -90,3 +90,9 @@
 .cu-gallery .ph { position: absolute; inset: 0; border-radius: 0; }
 .cu-gallery::after { content: ""; position: absolute; inset: auto 0 0; height: 28%; pointer-events: none; background: linear-gradient(0deg, rgba(8, 16, 34, .55), transparent); }
 .cu-thumbs { position: absolute; z-index: 2; left: 50%; bottom: .9em; width: min(26em, 80%); translate: -50% 0; --cs-c: var(--crea); }
+
+@container rw (min-aspect-ratio: 1/1) {
+  .sc-copa-uni .ck-podium ol { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); column-gap: 1.5em; }
+  .sc-copa-uni .ck-podium li:nth-child(-n+3) { grid-column: 1; }
+  .sc-copa-uni .ck-podium li:nth-child(4) { grid-column: 2; grid-row: 1; }
+}

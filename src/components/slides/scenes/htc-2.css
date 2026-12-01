@@ -97,3 +97,9 @@
 
 .sc-htc-2 .h2-thumbs { position: absolute; z-index: 6; left: 17em; top: 39.2em; width: 26em; }
 @container rw (max-aspect-ratio: 1/1) { .sc-htc-2 .h2-cluster { height: 29em; } .sc-htc-2 .h2-thumbs { left: 1.6em; top: 21.6em; width: 33.2em; } }
+
+@container rw (min-aspect-ratio: 16/9) {
+  .is-general .sc-htc-2 .h2-cluster { transform: translateX(max(0px, (100cqw - 100em) / 2)); }
+  .is-general .sc-htc-2 .h2-col { left: calc(62em + max(0px, (100cqw - 100em) / 2)); width: 33em; }
+  .is-general .sc-htc-2 .h2-chips { left: calc(5em + max(0px, (100cqw - 100em) / 2)); }
+}

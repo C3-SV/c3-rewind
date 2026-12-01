@@ -92,3 +92,5 @@
   .ck-n { font-size: 2.4em; }
   .ck-n.is-pend { font-size: 1.7em; }
 }
+
+@container rw (min-aspect-ratio: 1/1) { .cc-foot { padding-top: 3.2em; } }
