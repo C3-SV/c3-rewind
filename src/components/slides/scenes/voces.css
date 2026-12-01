@@ -176,7 +176,6 @@
 
 /* Ajustes de encuadre de los retratos, también aplicados a las miniaturas. */
 .sc-voces .ph[data-slot="voz3"] img,
-.sc-voces .ph[data-slot="voz4"] img,
+.sc-voces .ph[data-slot="voz4"] img { transform: translateY(-11%) scale(1.24); }
 .sc-voces .ph[data-slot="voz6"] img { transform: translateY(-7%) scale(1.15); }
 .sc-voces .ph[data-slot="voz5"] img { transform: translateY(4%) scale(1.1); }
-.sc-voces .ph[data-slot="voz2"] img { object-fit: contain !important; object-position: center 70% !important; padding: 5%; background: #06465b; }

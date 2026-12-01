@@ -103,3 +103,8 @@
   .is-general .sc-htc-2 .h2-col { left: calc(62em + max(0px, (100cqw - 100em) / 2)); width: 33em; }
   .is-general .sc-htc-2 .h2-chips { left: calc(5em + max(0px, (100cqw - 100em) / 2)); }
 }
+
+.sc-htc-2 .h2-chips li { position: relative; }
+.sc-htc-2 .h2-chips li:focus-visible { outline: 2px solid var(--htc-o); outline-offset: 4px; }
+.sc-htc-2 .h2-chips li .h2-description { display: none; position: absolute; z-index: 10; left: 0; bottom: calc(100% + .5em); width: min(24em, 70vw); padding: .8em 1em; border: 1px solid rgba(255,255,255,.3); border-radius: .7em; background: #10203e; color: #fff; box-shadow: 0 .6em 1.5em rgba(0,0,0,.35); font: 400 max(12px, .9em)/1.4 var(--font-poppins, Poppins), sans-serif; }
+.sc-htc-2 .h2-chips li:hover .h2-description, .sc-htc-2 .h2-chips li:focus .h2-description { display: block; }

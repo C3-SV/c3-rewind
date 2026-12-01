@@ -88,10 +88,11 @@ export function Htc2Scene() {
         <div className="h2-chips rv" style={delay(3.8)}>
           <h2>Propuestas ganadoras</h2>
           <ul aria-label="Propuestas ganadoras" role="list">
-            {projects.map(({ label, title, detail }) => (
-              <li key={label}>
+            {projects.map(({ label, title, detail, description }) => (
+              <li key={label} tabIndex={description ? 0 : undefined}>
                 <strong>{title}</strong>
                 <span>{label} · {detail}</span>
+                {description && <span className="h2-description">{description}</span>}
               </li>
             ))}
           </ul>

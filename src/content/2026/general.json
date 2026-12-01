@@ -305,42 +305,48 @@
           "label": "TouristSV",
           "title": "CipiTourist",
           "detail": "Caboverdianos",
-          "status": "approved"
+          "status": "approved",
+          "description": "Un Cipitío animado guía al visitante por El Salvador con recomendaciones y un mapa interactivo."
         },
         {
           "type": "award",
           "label": "CreatorKit",
           "title": "Creator’s Closet",
           "detail": "Fables",
-          "status": "approved"
+          "status": "approved",
+          "description": "Un asesor para que pequeños negocios turísticos creen su identidad digital y preparen publicaciones."
         },
         {
           "type": "award",
           "label": "AR Cultura",
           "title": "Pigmeo",
           "detail": "Gradient Ascent",
-          "status": "approved"
+          "status": "approved",
+          "description": "Un guía que reconoce lugares con la cámara y un museo virtual donde se comparten recuerdos de cada sitio."
         },
         {
           "type": "award",
           "label": "EcoTrack",
           "title": "Parakeet",
           "detail": "Parakeets",
-          "status": "approved"
+          "status": "approved",
+          "description": "Un mapa de espacios naturales por recuperar que conecta a comunidades, estudiantes y empresas."
         },
         {
           "type": "award",
           "label": "DataPulse",
           "title": "Pulgarcito Platform",
           "detail": "Among Us",
-          "status": "approved"
+          "status": "approved",
+          "description": "Una API que reúne datos de lugares y eventos turísticos para que otras aplicaciones puedan reutilizarlos."
         },
         {
           "type": "award",
           "label": "TwinMap",
           "title": "SpotMe",
           "detail": "KeyTechs",
-          "status": "approved"
+          "status": "approved",
+          "description": "Un gemelo digital colaborativo para descubrir destinos y comercios locales en un mapa interactivo."
         }
       ],
       "editorialNotes": [

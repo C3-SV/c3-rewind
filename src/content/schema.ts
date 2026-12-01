@@ -53,7 +53,7 @@ const BlockSchema = z.discriminatedUnion("type", [
     status: EditorialStatusSchema,
   }),
   z.object({ type: z.literal("initiative"), title: z.string(), body: z.string(), status: EditorialStatusSchema }),
-  z.object({ type: z.literal("award"), label: z.string(), title: z.string(), detail: z.string(), status: EditorialStatusSchema }),
+  z.object({ type: z.literal("award"), label: z.string(), title: z.string(), detail: z.string(), description: z.string().optional(), status: EditorialStatusSchema }),
 ]);
 
 const FactSchema = z.object({

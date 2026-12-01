@@ -19,3 +19,18 @@ test("the Copa podiums and all six Hackathon winners are readable in the deck", 
     }
   }
 });
+
+
+test("winning project descriptions appear on hover and keyboard focus", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/2026#htc-2");
+  const project = page.locator('.experience-slide.is-active .h2-chips li').first();
+  const description = project.locator('.h2-description');
+  await expect(description).toBeHidden();
+  await project.hover();
+  await expect(description).toContainText('Cipitío');
+  await expect(description).toBeVisible();
+  await page.mouse.move(0, 0);
+  await project.focus();
+  await expect(description).toBeVisible();
+});

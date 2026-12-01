@@ -129,3 +129,8 @@
 
 .sc-htc-1 .h1-select { position: absolute; z-index: 5; inset: 0; width: 100%; border: 0; border-radius: inherit; background: transparent; cursor: pointer; }
 .sc-htc-1 .h1-select:focus-visible { outline: 3px solid white; outline-offset: -3px; }
+
+@container rw (min-aspect-ratio: 16/9) {
+  .is-general .sc-htc-1 .h1-col { left: calc(5em + max(0px, (100cqw - 100em) / 2)); }
+  .is-general .sc-htc-1 .h1-cluster { transform: translateX(max(0px, (100cqw - 100em) / 2)); }
+}
