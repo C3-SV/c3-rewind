@@ -55,6 +55,12 @@ function Symbol() {
 /** "ESEN — Escuela Superior…" → the short brand on top, the long name quietly underneath. */
 const brandName = (full: string) => { const [main, ...rest] = full.split(/\s+—\s+/); return { main, sub: rest.join(" — ") }; };
 
+/** Short brands get a bigger name, long single words a smaller one, so every name fits on its line. */
+const fitOf = (full: string) => {
+  const longest = Math.max(...brandName(full).main.split(/\s+/).map((w) => w.length));
+  return longest <= 5 ? "xs" : longest <= 8 ? "s" : longest <= 11 ? "m" : "l";
+};
+
 function emphasizeYear(title: string): ReactNode[] {
   const words = title.split(" ");
   const first = words.shift() ?? "";
@@ -75,7 +81,7 @@ export function CierreScene() {
   const printContact = recipient ? (dest ? dest.replace(/^mailto:/, "") : null) : "c3.com.sv";
 
   return (
-    <article className="story-scene sc-cierre" data-slide-id={slide.id} aria-label={title}>
+    <article className={`story-scene sc-cierre${recipient ? " cl--co" : ""}`} data-slide-id={slide.id} aria-label={title}>
       {!general2026 && <div className="cl-ghost" aria-hidden="true">2027</div>}
 
       <div className="cl-brand">
@@ -84,7 +90,7 @@ export function CierreScene() {
           <Symbol />
         </div>
         {recipient && (
-          <p className="cl-x rv-r" style={{ "--d": "2.3s" } as CSSProperties} aria-label={`C3 × ${recipient.commercialName}`}>
+          <p className="cl-x rv-r" data-fit={fitOf(recipient.commercialName)} style={{ "--d": "2.3s" } as CSSProperties} aria-label={`C3 × ${recipient.commercialName}`}>
             <span className="cl-x__sign" aria-hidden="true">×</span>
             <strong aria-hidden="true">{brandName(recipient.commercialName).main}</strong>
             {brandName(recipient.commercialName).sub && <small aria-hidden="true">{brandName(recipient.commercialName).sub}</small>}
