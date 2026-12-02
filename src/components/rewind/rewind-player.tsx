@@ -124,7 +124,7 @@ export function RewindPlayer({ slides, edition, photos, imageKitEndpoint, recipi
           showNotes={showDraft}
         />
         {isDevelopment && <p className="dev-ribbon">VISTA DE DESARROLLO · {recipient ? "EMPRESA" : "GENERAL"}</p>}
-        {isReviewPreview && <p className="dev-ribbon review-ribbon" role="status">VISTA PÚBLICA DE REVISIÓN · DATOS PENDIENTES</p>}
+        {isReviewPreview && <p className="dev-ribbon review-ribbon" role="status">VISTA PÚBLICA DE REVISIÓN</p>}
       </div>
       <span className="sr-only" aria-live="polite">{active ? `Slide ${p.activeIndex + 1}: ${active.title}` : ""}</span>
     </main>

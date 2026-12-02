@@ -20,7 +20,7 @@ export function ShareArt({ src = "/rewind-2026.png" }: { src?: string }) {
   }, [open, src]);
 
   return <div className="share-art">
-    <button type="button" className="cl-go" aria-expanded={open} onClick={() => setOpen(!open)}><Icon name="download" />Arte para compartir</button>
+    <button type="button" className="cl-go" aria-expanded={open} onClick={() => setOpen(!open)}><Icon name="share" />Arte para compartir</button>
     {open && <div className="share-art__panel">
       <img src={src} alt="C3 Rewind 2026: gracias por construir este año juntos" />
       <div className="share-art__actions">

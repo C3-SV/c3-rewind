@@ -8,6 +8,7 @@ import { useScene, useFacts } from "./scene-context.tsx";
 /* ---------- icons (stroke, 24px) ---------- */
 const IC = {
   arrow: "M5 12h14M13 6l6 6-6 6", back: "M19 12H5M11 6l-6 6 6 6", pause: "M9 5v14M15 5v14", play: "M8 5l11 7-11 7z",
+  share: "M12 16V3M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5",
   download: "M12 4v11M7 10l5 5 5-5M5 20h14", restart: "M3 12a9 9 0 1 0 3-6.7M3 4v5h5",
   msg: "M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12z",
   globe: "M3 12h18M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18",

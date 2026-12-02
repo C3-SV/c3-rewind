@@ -123,3 +123,10 @@
 
 .cl-site { order: 3; color: var(--soft); }
 .cl-actions > .share-art { margin: 0 0 .6em; }
+
+.cl-bar > .share-art { margin: 0; }
+@container rw (max-aspect-ratio: 3/5) {
+  .cl-bar { flex-wrap: nowrap; }
+  .cl-bar > .share-art { flex: 1 1 auto; min-width: 0; }
+  .cl-bar .cl-go, .cl-bar .cl-sec { width: auto; padding: 0 .55em; font-size: max(9px, .65em); letter-spacing: 0; }
+}

@@ -175,7 +175,7 @@
 .vo-ths { min-width: 0; overflow-x: auto; }
 
 /* Ajustes de encuadre de los retratos, también aplicados a las miniaturas. */
-.sc-voces .ph[data-slot="voz3"] img,
+.sc-voces .ph[data-slot="voz3"] img { transform: translateY(-15%) scale(1.32); }
 .sc-voces .ph[data-slot="voz4"] img { transform: translateY(-11%) scale(1.24); }
 .sc-voces .ph[data-slot="voz6"] img { transform: translateY(-7%) scale(1.15); }
 .sc-voces .ph[data-slot="voz5"] img { transform: translateY(4%) scale(1.1); }

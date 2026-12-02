@@ -27,9 +27,7 @@
       "background": "navy",
       "body": "A quienes compitieron, crearon, compartieron sus conocimientos y confiaron en nosotros: este recorrido también es suyo.",
       "blocks": [],
-      "editorialNotes": [
-        "El mensaje de empresa debe escribirlo la persona de C3 que llevó la relación."
-      ]
+      "editorialNotes": []
     },
     {
       "id": "etapa",
@@ -85,10 +83,7 @@
           "status": "preliminary"
         }
       ],
-      "editorialNotes": [
-        "Conciliar el recuento de jóvenes de Conecta con los padrones de Copa y Hackathon.",
-        "Las siete actividades son una selección documentada. Copa aporta sus dos jornadas finales."
-      ]
+      "editorialNotes": []
     },
     {
       "id": "copa-col",
@@ -144,9 +139,7 @@
           "status": "approved"
         }
       ],
-      "editorialNotes": [
-        "Confirmar permisos de las fotos."
-      ],
+      "editorialNotes": [],
       "facts": [
         {
           "icon": "cal",
@@ -221,9 +214,7 @@
           "status": "approved"
         }
       ],
-      "editorialNotes": [
-        "Confirmar permisos de las fotos."
-      ],
+      "editorialNotes": [],
       "facts": [
         {
           "icon": "cal",
@@ -349,9 +340,7 @@
           "description": "Un gemelo digital colaborativo para descubrir destinos y comercios locales en un mapa interactivo."
         }
       ],
-      "editorialNotes": [
-        "Testimonio del equipo ganador pendiente."
-      ]
+      "editorialNotes": []
     },
     {
       "id": "conecta",
@@ -375,9 +364,7 @@
           "status": "pending"
         }
       ],
-      "editorialNotes": [
-        "Confirmar permisos de las fotos."
-      ]
+      "editorialNotes": []
     },
     {
       "id": "huella",
@@ -402,9 +389,7 @@
           "status": "pending"
         }
       ],
-      "editorialNotes": [
-        "La composición y sus bloques deben derivarse únicamente de la ficha verificada del destinatario."
-      ]
+      "editorialNotes": []
     },
     {
       "id": "somos36",

@@ -101,8 +101,8 @@ export function CierreScene() {
       </p>
 
       <div className="cl-actions rv" style={{ "--d": "3.35s" } as CSSProperties}>
-        {general2026 && !staticMode && <ShareArt />}
         <div className="cl-bar">
+          {general2026 && !staticMode && <ShareArt />}
           {dest && (
             <a className={recipient ? "cl-go" : "cl-sec cl-site"} href={dest} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
               {recipient ? <span className="cl-go__node" aria-hidden="true" /> : <img className="cl-go__logo" src="/brand/iso-dark.png" alt="" />}
