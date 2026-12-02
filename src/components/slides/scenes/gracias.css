@@ -22,35 +22,7 @@
 .sc-gracias .gr-photo__in { position: absolute; inset: 0; }
 .sc-gracias .gr-ph { position: absolute; inset: 0; box-shadow: 0 2em 5em rgba(4,10,24,.45); }
 
-/* ---------- company variant: «Gracias, <Empresa>.» ---------- */
-.sc-gracias.is-company .gr-copy { width: 60em; justify-content: center; }
-.sc-gracias.is-company .gr-hello { font-size: 6em; line-height: 1; margin-left: -.02em; color: #fff; }
-.sc-gracias.is-company .gr-name { display: block; font-size: min(17em, calc(60em / (var(--n) * .64 + .5))); line-height: .9; margin: .02em 0 0 -.04em; text-wrap: balance; max-width: 60em; }
-.sc-gracias.is-company .gr-name__w { display: inline; }
-.sc-gracias.is-company .gr-name__w .gr-l { display: inline-block; }
-.sc-gracias.is-company .gr-dot { display: inline-block; overflow: hidden; padding: .16em .05em .14em; margin: -.16em 0 -.14em; color: var(--crea); }
-.sc-gracias.is-company .gr-dot > i { display: block; font-style: normal; }
-.is-active .sc-gracias.is-company .gr-dot > i { animation: gr-letter 1.05s var(--out) var(--d) backwards; }
-.sc-gracias.is-company .gr-msg { margin-top: 1.8em; max-width: 36em; }
-.sc-gracias.is-company .gr-welcome { font: 400 1.4em/1.55 var(--font-poppins, Poppins), sans-serif; color: #dfe7f3; margin: 0 0 1em; }
-.sc-gracias.is-company .gr-welcome--pending { font-size: 1.1em; color: var(--soft); }
-.sc-gracias.is-company .gr-closing { font: 600 1.7em/1.35 var(--font-montserrat, Montserrat), sans-serif; letter-spacing: -.01em; color: #fff; margin: 0; max-width: 21em; }
-
-/* the pair on the rim (landscape): positions are in the photo's own %, so they follow its size */
-.sc-gracias .gr-link { position: absolute; inset: 0; pointer-events: none; }
-.sc-gracias .gr-link svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.sc-gracias .gr-arc { fill: none; stroke: rgba(255,255,255,.72); stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-linecap: round; }
-.sc-gracias .gr-link__node { position: absolute; left: 115.7%; top: 50%; width: 1.5em; aspect-ratio: 1; border-radius: 50%; translate: -50% -50%; background: var(--crea); box-shadow: 0 0 0 .5em rgba(15,32,62,.9), 0 0 1.6em var(--crea); }
-.sc-gracias .gr-slot { position: absolute; width: 5.4em; aspect-ratio: 1; translate: -50% -50%; left: 92.4%; }
-.sc-gracias .gr-slot--a { top: 23.5%; } .sc-gracias .gr-slot--b { top: 76.5%; }
-.sc-gracias .gr-medal { display: grid; place-items: center; width: 100%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: #fff; box-shadow: 0 .8em 2em rgba(4,10,24,.4); }
-.sc-gracias .gr-medal img { width: 100%; height: 100%; object-fit: cover; }
-.sc-gracias .gr-medal--logo img { object-fit: contain; padding: 18%; }
-.sc-gracias .gr-medal--c3 { background: #0f203e; box-shadow: 0 .8em 2em rgba(4,10,24,.4), 0 0 0 .14em rgba(255,255,255,.55); }
-.sc-gracias .gr-medal--mono b { font: 800 2.3em/1 var(--font-montserrat, Montserrat), sans-serif; letter-spacing: -.03em; color: var(--navy); }
-.sc-gracias .gr-pair { display: none; }
-
-/* ---------- portrait: word fills the width, photo below, the pair as a joined row ---------- */
+/* ---------- portrait: word fills the width, photo below ---------- */
 @container rw (max-aspect-ratio: 1/1) {
   .sc-gracias { --gx: 3.2em; }
   .sc-gracias .gr-copy { left: 0; right: 0; width: auto; top: 5.4em; bottom: 7.6em; padding: 0 var(--gx); justify-content: flex-start; }
@@ -59,19 +31,86 @@
   .sc-gracias .gr-para { font-size: 1.22em; margin-top: .9em; max-width: 29em; }
   /* the photo sits on the same centre as the orbit field (pose gracias, portrait: 84% / 78%) */
   .sc-gracias .gr-photo { left: 76%; top: 80%; translate: -50% -50%; width: 44cqw; }
-  /* company */
-  .sc-gracias.is-company .gr-copy { width: auto; }
-  .sc-gracias.is-company .gr-hello { font-size: 4.3em; }
-  .sc-gracias.is-company .gr-name { font-size: min(14em, calc(33em / (var(--n) * .64 + .5))); max-width: none; }
-  .sc-gracias.is-company .gr-link { display: none; }
-  .sc-gracias.is-company .gr-pair { display: flex; align-items: center; gap: 0; margin-top: 1.1em; width: 21em; }
-  .sc-gracias.is-company .gr-pair .gr-medal { width: 4.6em; flex: none; }
-  .sc-gracias.is-company .gr-pair__line { position: relative; flex: 1; height: 1px; }
-  .sc-gracias.is-company .gr-pair__line i { position: absolute; inset: 0; background: rgba(255,255,255,.7); transform-origin: left; }
-  .is-active .sc-gracias.is-company .gr-pair__line i { animation: gr-line 1.2s var(--ease) 1.6s backwards; }
-  .sc-gracias.is-company .gr-pair__node { position: absolute; left: 50%; top: 50%; width: 1.2em; aspect-ratio: 1; border-radius: 50%; translate: -50% -50%; background: var(--crea); box-shadow: 0 0 1.2em var(--crea); }
-  .sc-gracias.is-company .gr-msg { margin-top: 1.1em; max-width: 21em; }
-  .sc-gracias.is-company .gr-welcome { font-size: 1.1em; margin-bottom: .6em; }
-  .sc-gracias.is-company .gr-closing { font-size: 1.28em; max-width: 18em; }
 }
-@keyframes gr-line { from { transform: scaleX(0); } }
+
+/* Keep the visual in its own column, clear of the copy and navigation. */
+.sc-gracias.is-company {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  padding: 6em max(5em, calc((100cqw - 90em) / 2));
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 5em;
+}
+.gr-recipient-copy { min-width: 0; max-width: 60em; }
+.gr-recipient-title {
+  margin: 0;
+  color: white;
+  font: 800 clamp(28px, 6.5em, 6rem)/1.04 var(--font-montserrat, Montserrat), sans-serif;
+  letter-spacing: -.035em;
+}
+.gr-recipient-title strong { display: block; font-size: .74em; color: var(--crea); overflow-wrap: anywhere; text-wrap: balance; }
+.gr-recipient-message {
+  max-width: 48ch;
+  margin: .9em 0 0;
+  color: #dfe7f3;
+  font: 400 clamp(14px, 1.65em, 24px)/1.48 var(--font-poppins, Poppins), sans-serif;
+}
+.gr-recipient-logo { display: block; margin-top: 1.3em; width: 8em; height: 3.6em; padding: .45em; background: white; border-radius: .45em; object-fit: contain; }
+.gr-recipient-portrait { width: 100%; margin: 0; }
+.gr-recipient-portrait img { display: block; width: 100%; max-height: 50cqh; border-radius: .8em; object-fit: contain; }
+.is-active .gr-recipient-portrait { animation: gr-photo-arrive 1.3s var(--out) .4s backwards; }
+.is-active .gr-recipient-portrait img { animation: gr-photo-drift 7s ease-in-out 1.7s infinite alternate; }
+@keyframes gr-photo-arrive {
+  from { opacity: 0; clip-path: inset(13% 9% round .8em); transform: translate(2em, 1em) scale(.92); }
+  to { opacity: 1; clip-path: inset(0 round .8em); }
+}
+@keyframes gr-photo-drift { to { transform: translateY(-.65em) scale(1.025); } }
+
+.gr-event-orbit {
+  --ring: 19em;
+  --thumb: 9.4em;
+  position: relative;
+  justify-self: center;
+  width: calc(var(--ring) + var(--thumb));
+  aspect-ratio: 1;
+}
+.gr-event-track {
+  position: absolute;
+  inset: calc(var(--thumb) / 2);
+  border: 1px solid rgba(201, 217, 245, .26);
+  border-radius: 50%;
+}
+.gr-event-position {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--thumb);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  transform: rotate(var(--angle)) translateX(calc(var(--ring) / 2)) rotate(calc(-1 * var(--angle)));
+}
+.gr-event-position img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: .18em solid #b1c6e8;
+  border-radius: 50%;
+  box-shadow: 0 .6em 1.6em rgba(4, 10, 24, .35);
+}
+.is-active .gr-event-track, .is-active .gr-event-position img { animation: rw-spin 32s linear infinite; }
+.is-active .gr-event-position img { animation-direction: reverse; }
+
+@container rw (max-aspect-ratio: 1/1) {
+  .sc-gracias.is-company {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.8em;
+    padding: 7em 2.7em 7.2em;
+  }
+  .gr-recipient-title { font-size: clamp(32px, 5.1em, 60px); }
+  .gr-recipient-message { font-size: clamp(14px, 1.36em, 19px); }
+  .gr-recipient-portrait img { max-height: min(29cqh, 45cqw); object-position: left center; }
+  .gr-event-orbit { --ring: min(10em, 17cqh); --thumb: min(5.6em, 10cqh); }
+}

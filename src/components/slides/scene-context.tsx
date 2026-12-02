@@ -6,6 +6,7 @@ import type { Edition, Fact, Slide } from "../../content/schema.ts";
 export type RecipientPresentation = {
   id: string;
   commercialName: string;
+  thanksPhoto?: { file: string; alt: string };
   logo: string | null;
   welcomeMessage: string | null;
   closingMessage: string | null;

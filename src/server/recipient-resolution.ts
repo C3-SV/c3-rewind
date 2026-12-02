@@ -1,5 +1,6 @@
 import { matchesAccessToken } from "./tokens.ts";
 import type { RecipientRecord } from "./recipient-schema.ts";
+import { thanksPhotos } from "./thanks-photos.ts";
 
 export type AccessControlledRecord = {
   id: string;
@@ -59,6 +60,7 @@ export function recipientPresentation(record: RecipientRecord) {
   return {
     id: record.id,
     commercialName: record.commercialName,
+    thanksPhoto: record.edition === 2026 ? thanksPhotos[record.id] : undefined,
     logo: record.logo,
     welcomeMessage: record.welcomeMessage,
     closingMessage: record.closingMessage,

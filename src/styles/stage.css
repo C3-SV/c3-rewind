@@ -117,11 +117,11 @@
   .rw-page * { backdrop-filter: none !important; }
 }
 
-/* The general experience fills the screen; the artwork keeps its intended scale. */
-.is-general .experience-stage { width: 100vw; height: 100dvh; aspect-ratio: auto; }
+/* Live presentations fill the screen while keeping the intended artwork scale. */
+.is-live .experience-stage { width: 100vw; height: 100dvh; aspect-ratio: auto; }
 @container rw (min-aspect-ratio: 1/1) {
-  .is-general .experience-slide { --u: min(1cqw, 1.7778cqh); }
-  .is-general .rw-hud, .is-general .rw-nav, .is-general .rw-notes-btn, .is-general .dev-ribbon, .is-general .editorial-notes { --hud-u: min(1cqw, 1.7778cqh); }
-  .is-general .oc__sys { width: calc(var(--sd) * min(1cqw, 1.7778cqh)); }
-  .is-general .oc[data-slide="portada"] .oc__sys { --sd: 44; }
+  .is-live .experience-slide { --u: min(1cqw, 1.7778cqh); }
+  .is-live .rw-hud, .is-live .rw-nav, .is-live .rw-notes-btn, .is-live .dev-ribbon, .is-live .editorial-notes { --hud-u: min(1cqw, 1.7778cqh); }
+  .is-live .oc__sys { width: calc(var(--sd) * min(1cqw, 1.7778cqh)); }
+  .is-live .oc[data-slide="portada"] .oc__sys { --sd: 44; }
 }

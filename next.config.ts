@@ -18,7 +18,7 @@ const nextConfig: NextConfig = {
     "/[edition]/p/[token]": [recipientTrace],
     "/[edition]/pdf": ["./private/pdfs/**/*"],
     "/[edition]/p/[token]/pdf": ["./private/pdfs/**/*", recipientTrace],
-    "/[edition]/p/[token]/media/[asset]": ["./private/media/**/*", recipientTrace],
+    "/[edition]/p/[token]/media/[asset]": ["./private/media/**/*", "./src/server/private/thanks/*", recipientTrace],
   },
   async headers() {
     return [
