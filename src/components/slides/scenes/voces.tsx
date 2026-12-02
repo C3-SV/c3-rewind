@@ -4,6 +4,7 @@ import "./voces.css";
 import { Fragment, useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { Icon, Lines, Photo, type Tone } from "../primitives.tsx";
 import { useScene, visibleStatus } from "../scene-context.tsx";
+import { teamLetter } from "../../../content/2026/team-letter.ts";
 
 type LineKey = "crea" | "compite" | "conecta";
 type Voice = { text: string; person: string; role: string; pendingText: boolean; pendingName: boolean };
@@ -14,7 +15,7 @@ const TONES: Tone[] = ["crea", "compite", "conecta", "crea"];
 const ROLES = ["Fundador/a", "Líder de área", "Colaborador/a", "Colaborador/a"];
 const GUIDE = "[MENSAJE BREVE: qué aprendió, qué momento lo marcó o a quién agradece]";
 const isPending = (s: string) => /\[|\]/.test(s);
-const lenClass = (t: string) => (t.length <= 80 ? "vo-q--s" : t.length <= 150 ? "vo-q--m" : "vo-q--l");
+const lenClass = (t: string) => (t.length > 700 ? "vo-q--xl" : t.length <= 80 ? "vo-q--s" : t.length <= 150 ? "vo-q--m" : "vo-q--l");
 
 /** Voice → words, each one a span so the message can type itself in. */
 function Words({ text }: { text: string }) {
@@ -40,11 +41,13 @@ export function VocesScene() {
 }
 
 function RecipientVoices() {
-  const { slide, showDraft, staticMode, reducedMotion, active } = useScene();
+  const { slide, recipient, showDraft, staticMode, reducedMotion, active } = useScene();
+  const team = recipient?.id === "equipo-c3";
 
   const quotes = slide.blocks.flatMap((b) => (b.type === "quote" && visibleStatus(b.status, showDraft) ? [b] : []));
   const voices: Voice[] = quotes.map((q, i) => ({
-    text: q.text,
+    // Equipo C3 gets Christopher's own letter; every other link keeps the general thank-you
+    text: team && q.person === teamLetter.author ? teamLetter.paragraphs.join(" ") : q.text,
     person: q.person,
     role: q.role && !isPending(q.role) ? q.role : ROLES[i] ?? "Colaborador/a",
     pendingText: isPending(q.text),

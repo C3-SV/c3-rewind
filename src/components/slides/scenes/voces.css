@@ -185,3 +185,5 @@
   .sc-voces .vo-rail { gap: .45em; }
   .sc-voces .vo-ths { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.35) transparent; }
 }
+.sc-voces .vo-q--xl { font-size: 1.2em; line-height: 1.38; }
+.vo--grid .vo-q--xl { font-size: .98em; line-height: 1.25; }
