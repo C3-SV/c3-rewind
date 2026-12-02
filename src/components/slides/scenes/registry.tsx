@@ -15,6 +15,7 @@ import { Somos36Scene } from "./somos36.tsx";
 import { VocesScene } from "./voces.tsx";
 import { Dos7Scene } from "./dos7.tsx";
 import { CierreScene } from "./cierre.tsx";
+import "../../../styles/mobile-refinements.css";
 
 export type SceneDef = { Scene: ComponentType; theme: string };
 /** Slide id → bespoke scene. Backgrounds/themes are CSS ([data-theme]); scenes may also draw their own backdrop inside .story-scene. */

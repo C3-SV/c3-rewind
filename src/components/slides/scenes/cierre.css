@@ -59,7 +59,7 @@
 
 /* ---------- message ---------- */
 .cl-h { margin-top: .2em; font: 800 5.2em/1.04 var(--font-montserrat, Montserrat), sans-serif; letter-spacing: -.03em; }
-.cl-h .ln.cl-ln { display: inline-block; margin: 0 .13em; }
+.cl-h .ln.cl-ln { display: inline-block; margin: 0 .05em; padding: .12em .08em .18em; }
 .cl-em { font-style: normal; color: var(--crea); }
 .cl-msg { margin-top: .85em; max-width: 56em; font: 400 1.3em/1.5 var(--font-poppins, Poppins), sans-serif; color: #e3eaf5; text-wrap: balance; }
 .cl-sign { font: 800 1.1em var(--font-montserrat, Montserrat), sans-serif; letter-spacing: -.01em; color: var(--crea-t); white-space: nowrap; }
@@ -104,7 +104,7 @@
   .sc-cierre { --sym: 24em; padding-top: 6em; }
   .cl-chips { margin-top: 2.2em; gap: .5em; }
   .cl-h { font-size: 3.6em; margin-top: .2em; }
-  .cl-h .ln.cl-ln { display: block; margin: 0; }
+  .cl-h .ln.cl-ln { display: block; margin: 0; padding: 0 0 .14em; }
   .cl-msg { font-size: 1.28em; max-width: 25em; margin-top: .8em; }
   .cl-actions { width: 100%; padding: 0 2.6em; margin-top: 1.4em; }
   .cl-bar { width: 100%; flex-wrap: wrap; justify-content: center; border-radius: 2em; padding: .4em; }
