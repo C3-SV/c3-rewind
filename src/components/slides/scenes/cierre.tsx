@@ -64,7 +64,7 @@ export function CierreScene() {
   const { slide, edition, recipient, partnerLogo, pdfHref, hidePdf, home, staticMode } = useScene();
   const general2026 = !recipient && edition === "2026";
   const mit = recipient?.id === "mit";
-  const { body, sign } = mit ? { body: mitCopy.closing, sign: "Imagine what we could build together next." } : splitClosingMessage(recipient?.closingMessage?.trim() || slide.body || "");
+  const { body, sign } = mit ? { body: mitCopy.closing, sign: "We would love to hear from you." } : splitClosingMessage(recipient?.closingMessage?.trim() || slide.body || "");
   const title = mit ? "Let's build the next chapter together." : general2026 ? "Gracias por ser parte." : slide.title;
   const dest = recipient ? (recipient.contactDestination && SAFE_DEST.test(recipient.contactDestination) ? recipient.contactDestination : null) : SITE;
   const label = mit ? "Let's talk" : recipient ? "Conversemos" : "Visitar c3.com.sv";

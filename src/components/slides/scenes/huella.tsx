@@ -127,8 +127,8 @@ export function HuellaScene() {
       </div>
 
       <header className="hu-head">
-        <div className="rv" style={D(0.2)}><LineChip line="conecta">{mit ? "The next chapter" : team ? "Nuestro equipo" : "Tu huella"}</LineChip></div>
-        <h1 className="hu-h"><Lines lines={mit ? ["Imagine", "what's next."] : team ? ["Nuestra huella", "en 2026."] : ["Tu huella", "en 2026."]} delay={0.35} step={0.16} /></h1>
+        <div className="rv" style={D(0.2)}><LineChip line="conecta">{mit ? "What we do, and why" : team ? "Nuestro equipo" : "Tu huella"}</LineChip></div>
+        <h1 className="hu-h"><Lines lines={mit ? ["What we do,", "and why."] : team ? ["Nuestra huella", "en 2026."] : ["Tu huella", "en 2026."]} delay={0.35} step={0.16} /></h1>
       </header>
 
       <div className="hu-evs">
@@ -181,7 +181,7 @@ export function HuellaScene() {
         )}
 
         {!draftEmpty && blocks.length === 0 && (
-          <p className="hu-thanks">{mit ? "Imagine what C3, MIT and ESEN could build together." : team ? "Gracias, equipo, por construir este año juntos." : `Gracias, ${name}, por ser parte de este año.`}</p>
+          <p className="hu-thanks">{mit ? "We believe in talent. We want to drive it and help shape Latin America's new technical generation." : team ? "Gracias, equipo, por construir este año juntos." : `Gracias, ${name}, por ser parte de este año.`}</p>
         )}
       </div>
     </article>
