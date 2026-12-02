@@ -3,11 +3,11 @@ import test from "node:test";
 import { EditionSchema } from "../../src/content/schema.ts";
 import { getEdition, getGeneralExperienceMode, isEditionPublishable, presentationContent } from "../../src/content/editions.ts";
 
-test("the unreviewed 2026 content is not considered publishable", () => {
+test("the approved 2026 general edition is publishable", () => {
   const edition = getEdition("2026");
 
-  assert.equal(edition.publicationStatus, "draft");
-  assert.equal(isEditionPublishable(edition), false);
+  assert.equal(edition.publicationStatus, "approved");
+  assert.equal(isEditionPublishable(edition), true);
 });
 
 test("production can show unapproved general content only in explicit review mode", () => {

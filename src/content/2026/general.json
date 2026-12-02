@@ -1,7 +1,7 @@
 {
   "year": 2026,
   "title": "C3 Rewind 2026",
-  "publicationStatus": "draft",
+  "publicationStatus": "approved",
   "slides": [
     {
       "id": "portada",
@@ -23,7 +23,7 @@
       "title": "Gracias por ser parte de nuestro 2026.",
       "layout": "thanks",
       "audience": "both",
-      "status": "preliminary",
+      "status": "approved",
       "background": "navy",
       "body": "A quienes compitieron, crearon, compartieron sus conocimientos y confiaron en nosotros: este recorrido también es suyo.",
       "blocks": [],
@@ -36,7 +36,7 @@
       "title": "C3 entró en una nueva etapa.",
       "layout": "axes",
       "audience": "both",
-      "status": "preliminary",
+      "status": "approved",
       "background": "navy",
       "body": "Este año ordenamos todo lo que hacemos en tres líneas: Compite, para desarrollar excelencia técnica; Crea, para convertir conocimiento en proyectos reales; Conecta, para acercar el talento a oportunidades. Este es nuestro 2026, línea por línea.",
       "blocks": [],
@@ -49,7 +49,7 @@
       "title": "Esto lo construimos juntos.",
       "layout": "impact",
       "audience": "both",
-      "status": "preliminary",
+      "status": "approved",
       "background": "compite",
       "body": "Copa, Hackathon, talleres y colaboraciones de C3.",
       "blocks": [
@@ -58,7 +58,7 @@
           "value": "+250",
           "label": "jóvenes",
           "context": "Cifra editorial indicada por C3. Los padrones de Copa y Hackathon aportan 232 registros de integrantes. El recuento consolidado de Conecta y la deduplicación están pendientes.",
-          "status": "preliminary"
+          "status": "approved"
         },
         {
           "type": "stat",
@@ -80,7 +80,7 @@
           "label": "actividades destacadas",
           "context": "Final de Copa Colegios, final de Copa Universidades, Hackathon Vol. 1, taller del Instituto RETOS, PyloCTF, Del Aula al ICC y Hack@Latam.",
           "source": "https://c3.com.sv/eventos",
-          "status": "preliminary"
+          "status": "approved"
         }
       ],
       "editorialNotes": []
@@ -92,7 +92,7 @@
       "title": "Todo empieza con un problema.",
       "layout": "event",
       "audience": "both",
-      "status": "preliminary",
+      "status": "approved",
       "background": "copa",
       "body": "La Copa Salvadoreña de Programación es una competencia de algoritmos y resolución de problemas. En colegios, 21 equipos clasificaron a la final desde la fase virtual.",
       "blocks": [
@@ -144,12 +144,12 @@
         {
           "icon": "cal",
           "text": "15 ago 2026",
-          "status": "preliminary"
+          "status": "approved"
         },
         {
           "icon": "pin",
           "text": "ESEN",
-          "status": "preliminary"
+          "status": "approved"
         }
       ]
     },
@@ -160,7 +160,7 @@
       "title": "El reto nos hace mejores.",
       "layout": "event",
       "audience": "both",
-      "status": "preliminary",
+      "status": "approved",
       "background": "copa",
       "body": "Reunimos a equipos universitarios para poner a prueba su capacidad de resolver problemas, tomar decisiones y trabajar juntos.",
       "blocks": [
@@ -219,12 +219,12 @@
         {
           "icon": "cal",
           "text": "5 sep 2026",
-          "status": "preliminary"
+          "status": "approved"
         },
         {
           "icon": "pin",
           "text": "ESEN",
-          "status": "preliminary"
+          "status": "approved"
         }
       ]
     },
@@ -235,7 +235,7 @@
       "title": "De una idea a una solución.",
       "layout": "build",
       "audience": "both",
-      "status": "preliminary",
+      "status": "approved",
       "background": "htc",
       "body": "Junto a Poliédrica, reunimos a equipos multidisciplinarios en una hackathon colaborativa para crear soluciones a retos reales donde se encuentran el turismo, la tecnología y la cultura.",
       "blocks": [
@@ -244,21 +244,21 @@
           "value": "17",
           "label": "equipos",
           "context": "Hackathon de Turismo Creativo Vol. 1",
-          "status": "preliminary"
+          "status": "approved"
         },
         {
           "type": "stat",
           "value": "55",
           "label": "participantes",
           "context": "Hackathon de Turismo Creativo Vol. 1",
-          "status": "preliminary"
+          "status": "approved"
         },
         {
           "type": "stat",
           "value": "6",
           "label": "retos",
           "context": "Hackathon de Turismo Creativo Vol. 1",
-          "status": "preliminary"
+          "status": "approved"
         }
       ],
       "editorialNotes": [],
@@ -266,17 +266,17 @@
         {
           "icon": "cal",
           "text": "11–12 jul 2026",
-          "status": "preliminary"
+          "status": "approved"
         },
         {
           "icon": "pin",
           "text": "Key Institute",
-          "status": "preliminary"
+          "status": "approved"
         },
         {
           "icon": "clock",
           "text": "36 horas",
-          "status": "preliminary"
+          "status": "approved"
         }
       ]
     },
@@ -287,7 +287,7 @@
       "title": "Lo que construyeron.",
       "layout": "build",
       "audience": "both",
-      "status": "preliminary",
+      "status": "approved",
       "background": "htc",
       "body": "17 propuestas presentadas, con el acompañamiento de 26 mentores y 12 jurados de alto nivel de la industria y otros sectores.",
       "blocks": [
@@ -349,19 +349,19 @@
       "title": "Llevamos C3 a más espacios.",
       "layout": "connect",
       "audience": "both",
-      "status": "pending",
+      "status": "approved",
       "background": "conecta",
       "body": "Compartimos conocimiento y nos sumamos al ecosistema. Porque el talento crece cuando las comunidades se encuentran.",
       "blocks": [
         {
           "type": "copy",
           "text": "Software Week: taller y apoyo institucional · Instituto Nacional INCAS · Instituto Retos",
-          "status": "pending"
+          "status": "approved"
         },
         {
           "type": "copy",
           "text": "Taller de ciberseguridad con David Díaz · PyloCTF · Hacklatam 2026",
-          "status": "pending"
+          "status": "approved"
         }
       ],
       "editorialNotes": []
@@ -398,7 +398,7 @@
       "title": "Detrás de cada actividad hay un equipo.",
       "layout": "team",
       "audience": "both",
-      "status": "preliminary",
+      "status": "approved",
       "background": "navy",
       "body": "Somos 36. Personas que compartieron su tiempo, sus conocimientos y sus ganas de construir.",
       "blocks": [],
@@ -411,7 +411,7 @@
       "title": "De parte de todo C3: gracias.",
       "layout": "voices",
       "audience": "both",
-      "status": "preliminary",
+      "status": "approved",
       "background": "conecta",
       "blocks": [
         {
@@ -419,54 +419,52 @@
           "text": "Detrás de cada actividad hay mucho trabajo, planificación y esfuerzo en equipo. Gracias a nuestros aliados y sponsors por estar presentes en cada paso, por creer en C3 y por ayudarnos a hacer realidad cada una de nuestras ideas. Su apoyo ha sido fundamental para que todo esto sea posible.",
           "person": "Celeste Aparicio",
           "role": "Líder de Operaciones",
-          "status": "preliminary"
+          "status": "approved"
         },
         {
           "type": "quote",
           "text": "De todas las fotos que tomamos en el C3 este año, hay una que no salió en ninguna galería: la de ustedes creyendo en nosotros desde el principio. Y esa, para nosotros, es la más importante.\n\nGracias por ser parte de cada momento que capturamos, de cada historia que contamos y de cada experiencia que logramos cubrir. Sin ustedes, muchos de esos momentos simplemente no existirían.\n\nEsperamos que el próximo año sigamos capturando más recuerdos juntos y llenando muchos más carretes de eventos y competencias.\n\nCon mucho cariño,",
           "person": "Fiorella Guzmán",
           "role": "Líder de Marketing",
-          "status": "preliminary"
+          "status": "approved"
         },
         {
           "type": "quote",
           "text": "Este año no habría sido lo mismo sin ustedes. Desde el área de Tecnología de C3 queremos darles las gracias por hacer posible que más jóvenes se acerquen y se desarrollen en algo que nos encanta. En un país donde no siempre se cuenta con este apoyo, ustedes hacen la diferencia. ¡Gracias por ser parte de esto!",
-          "person": "Rober",
+          "person": "Roberto Morán",
           "role": "Líder de Tecnología",
-          "status": "preliminary"
+          "status": "approved"
         },
         {
           "type": "quote",
           "text": "Su apoyo llega mucho más allá de lo que muchas veces podemos ver. Está presente en cada joven que descubre su talento, en cada problema que se resuelve y en cada momento de inspiración que puede cambiar el rumbo de una vida.\n\nEs un impacto que no se puede medir en números ni en dinero. Es algo que trasciende y quiero que se lleven la certeza de que su apoyo realmente hace la diferencia. Hoy, para muchos jóvenes de El Salvador; mañana, para muchas otras personas que vendrán.\n\nPor animarse a ser parte de este movimiento y por confiar en lo que estamos construyendo: gracias totales.",
-          "person": "Christopher Marroquin",
+          "person": "Christopher Marroquín",
           "role": "Líder General",
-          "status": "preliminary"
+          "status": "approved"
         },
         {
           "type": "quote",
           "text": "Este año descubrimos que el crecimiento de C3 no se mide únicamente por la cantidad de iniciativas que realizamos, sino por las personas a las que logramos llegar y las oportunidades que pudimos generar. Detrás de ese crecimiento están ustedes, quienes decidieron confiar en un equipo de jóvenes con grandes aspiraciones para El Salvador. Gracias por abrirnos las puertas, por apostar por nuestras ideas y por compartir nuestra convicción de que el talento de este país merece más oportunidades. Lo que construimos este año es apenas el comienzo de todo lo que podemos lograr juntos.",
           "person": "Rodrigo López",
           "role": "Líder de Crecimiento",
-          "status": "preliminary"
+          "status": "approved"
         },
         {
           "type": "quote",
-          "text": "[MENSAJE PENDIENTE]",
-          "person": "Pleites",
-          "role": "Cargo pendiente",
-          "status": "pending"
+          "text": "Este año llegamos a muchas más personas, guiados por un propósito claro: generar más y mejores oportunidades para el talento. Bajo este principio, elevamos la calidad de cada uno de nuestros eventos, asumimos nuevos retos y fuimos cada vez más ambiciosos con lo que queríamos lograr. Por ello, nos alegra contar con personas que comparten nuestra visión y que, con su confianza, respaldo y compromiso, nos permiten llevarla cada vez más lejos. ¡Gracias por ser parte de nuestro esfuerzo por impulsar el talento de nuestro país y región!",
+          "person": "Óscar Pleités",
+          "role": "Líder de Producto",
+          "status": "approved"
         },
         {
           "type": "quote",
-          "text": "[MENSAJE PENDIENTE]",
+          "text": "Cada problema escrito, cada reto diseñado, cada charla brindada y cada espacio que hemos compartido con nuestra comunidad han sido posibles gracias a la confianza y el acompañamiento que ustedes nos han brindado. Su apoyo nos ha permitido abrir puertas, generar nuevas oportunidades y crear espacios donde los jóvenes pueden competir, crear y conectar. Esperamos que Dios prospere sus vidas y que podamos seguir trabajando de la mano con ustedes el próximo año. Gracias por creer en C3 y, sobre todo, por creer en el talento de los jóvenes.",
           "person": "Roberto Polanco",
-          "role": "Cargo pendiente",
-          "status": "pending"
+          "role": "Líder de Contenido",
+          "status": "approved"
         }
       ],
-      "editorialNotes": [
-        "Pendientes los mensajes de Pleites y Roberto Polanco; la foto de Roberto y los cargos de Pleites y Roberto."
-      ]
+      "editorialNotes": []
     },
     {
       "id": "dos7",
@@ -475,7 +473,7 @@
       "title": "2027 ya tiene forma.",
       "layout": "future",
       "audience": "both",
-      "status": "preliminary",
+      "status": "approved",
       "background": "navy",
       "body": "Se viene una nueva edición del Hackathon de Turismo Creativo. Se viene la Copa Salvadoreña de Programación III. Y dos nuevas oportunidades para que las empresas conozcan y trabajen con el talento joven de El Salvador.",
       "blocks": [
@@ -483,25 +481,25 @@
           "type": "initiative",
           "title": "Copa Salvadoreña de Programación III",
           "body": "Compite",
-          "status": "preliminary"
+          "status": "approved"
         },
         {
           "type": "initiative",
           "title": "Nueva edición del Hackathon de Turismo Creativo",
           "body": "Crea",
-          "status": "preliminary"
+          "status": "approved"
         },
         {
           "type": "initiative",
           "title": "Próximamente",
           "body": "Oportunidad para empresas",
-          "status": "pending"
+          "status": "approved"
         },
         {
           "type": "initiative",
           "title": "Próximamente",
           "body": "Oportunidad para empresas",
-          "status": "pending"
+          "status": "approved"
         }
       ],
       "editorialNotes": []
@@ -513,7 +511,7 @@
       "title": "Construyamos 2027 juntos.",
       "layout": "close",
       "audience": "both",
-      "status": "preliminary",
+      "status": "approved",
       "background": "navy",
       "body": "Gracias por ser parte de este año y por ayudarnos a construir oportunidades para más jóvenes. Les deseamos muchas bendiciones y éxitos en este cierre de año, y un 2027 lleno de nuevos logros, oportunidades y experiencias. Esperamos seguir encontrándonos y construyendo juntos. ¡Nos vemos en 2027!",
       "blocks": [],
@@ -525,7 +523,7 @@
       "provider": "local",
       "src": "/photos/htc-vol1-equipos.jpg",
       "alt": "Equipos en el Hackathon de Turismo Creativo Vol. 1",
-      "status": "preliminary",
+      "status": "approved",
       "focalPoint": {
         "x": 50,
         "y": 35
@@ -536,21 +534,21 @@
       "provider": "local",
       "src": "/photos/copa/universidades-primer-lugar-2.webp",
       "alt": "Equipo ganador de universidades con el trofeo",
-      "status": "preliminary",
+      "status": "approved",
       "private": false
     },
     "copaU": {
       "provider": "local",
       "src": "/photos/copa/universidades-primer-lugar-2.webp",
       "alt": "Equipo ganador universitario con el trofeo",
-      "status": "preliminary",
+      "status": "approved",
       "private": false
     },
     "htc2": {
       "provider": "local",
       "src": "/photos/hackathon/trabajando-2.webp",
       "alt": "Equipo trabajando en su proyecto durante el hackathon",
-      "status": "preliminary",
+      "status": "approved",
       "focalPoint": {
         "x": 50,
         "y": 45
@@ -561,7 +559,7 @@
       "provider": "local",
       "src": "/photos/equipo-c3.jpg",
       "alt": "Equipo C3 en la Copa Salvadoreña de Programación 2026",
-      "status": "preliminary",
+      "status": "approved",
       "focalPoint": {
         "x": 50,
         "y": 38
@@ -572,7 +570,7 @@
       "provider": "local",
       "src": "/photos/equipo-c3.jpg",
       "alt": "Equipo C3 en la Copa Salvadoreña de Programación 2026",
-      "status": "preliminary",
+      "status": "approved",
       "focalPoint": {
         "x": 50,
         "y": 38
@@ -583,84 +581,84 @@
       "provider": "local",
       "src": "/photos/copa/colegios-ambiente.webp",
       "alt": "Participantes de colegios trabajando en equipos",
-      "status": "preliminary",
+      "status": "approved",
       "private": false
     },
     "copa1": {
       "provider": "local",
       "src": "/photos/copa/colegios-ambiente.webp",
       "alt": "Equipos de colegios durante la competencia",
-      "status": "preliminary",
+      "status": "approved",
       "private": false
     },
     "copa2": {
       "provider": "local",
       "src": "/photos/copa/colegios-auditorio.webp",
       "alt": "Público en el auditorio durante la Copa de colegios",
-      "status": "preliminary",
+      "status": "approved",
       "private": false
     },
     "copa3": {
       "provider": "local",
       "src": "/photos/copa/colegios-primer-lugar.webp",
       "alt": "Primer lugar de la Copa de colegios",
-      "status": "preliminary",
+      "status": "approved",
       "private": false
     },
     "copa4": {
       "provider": "local",
       "src": "/photos/copa/colegios-segundo-lugar.webp",
       "alt": "Segundo lugar de la Copa de colegios",
-      "status": "preliminary",
+      "status": "approved",
       "private": false
     },
     "copa5": {
       "provider": "local",
       "src": "/photos/copa/colegios-auditorio.webp",
       "alt": "Comunidad reunida en la Copa de colegios",
-      "status": "preliminary",
+      "status": "approved",
       "private": false
     },
     "copa6": {
       "provider": "local",
       "src": "/photos/copa/colegios-tercer-lugar.webp",
       "alt": "Tercer lugar de la Copa de colegios",
-      "status": "preliminary",
+      "status": "approved",
       "private": false
     },
     "copaU2": {
       "provider": "local",
       "src": "/photos/copa/universidades-segundo-lugar.webp",
       "alt": "Equipo ganador del segundo lugar universitario",
-      "status": "preliminary",
+      "status": "approved",
       "private": false
     },
     "copaU3": {
       "provider": "local",
       "src": "/photos/copa/universidades-competidores.webp",
       "alt": "Participantes universitarios trabajando en equipo",
-      "status": "preliminary",
+      "status": "approved",
       "private": false
     },
     "copaU4": {
       "provider": "local",
       "src": "/photos/copa/universidades-competidores-3.webp",
       "alt": "Competidores universitarios resolviendo problemas",
-      "status": "preliminary",
+      "status": "approved",
       "private": false
     },
     "copaU5": {
       "provider": "local",
       "src": "/photos/copa/universidades-ganador-ade.webp",
       "alt": "Ganador de la categoría AdE",
-      "status": "preliminary",
+      "status": "approved",
       "private": false
     },
     "htc1": {
       "provider": "local",
       "src": "/photos/hackathon/trabajando.webp",
       "alt": "Participantes trabajan en un reto del Hackathon de Turismo Creativo",
-      "status": "preliminary",
+      "status": "approved",
       "focalPoint": {
         "x": 50,
         "y": 45
@@ -671,7 +669,7 @@
       "provider": "local",
       "src": "/photos/hackathon/pitch-equipos-3.webp",
       "alt": "Equipo presenta su propuesta en el hackathon",
-      "status": "preliminary",
+      "status": "approved",
       "focalPoint": {
         "x": 48,
         "y": 48
@@ -682,7 +680,7 @@
       "provider": "local",
       "src": "/photos/hackathon/imagen-auditorio-1.webp",
       "alt": "Participantes reunidos en el auditorio del hackathon",
-      "status": "preliminary",
+      "status": "approved",
       "focalPoint": {
         "x": 50,
         "y": 50
@@ -693,7 +691,7 @@
       "provider": "local",
       "src": "/photos/hackathon/todas-las-menciones-de-honor.webp",
       "alt": "Participantes reconocidos con menciones de honor",
-      "status": "preliminary",
+      "status": "approved",
       "focalPoint": {
         "x": 50,
         "y": 55
@@ -704,7 +702,7 @@
       "provider": "local",
       "src": "/photos/hackathon/ganadores.webp",
       "alt": "Equipo reconocido con el primer lugar en un reto del hackathon",
-      "status": "preliminary",
+      "status": "approved",
       "focalPoint": {
         "x": 50,
         "y": 48
@@ -715,7 +713,7 @@
       "provider": "local",
       "src": "/photos/copa/colegios-ambiente.webp",
       "alt": "Equipos de colegios en la Copa",
-      "status": "preliminary",
+      "status": "approved",
       "focalPoint": {
         "x": 50,
         "y": 65
@@ -726,7 +724,7 @@
       "provider": "local",
       "src": "/photos/hackathon/trabajando-2.webp",
       "alt": "Equipo trabajando en el hackathon",
-      "status": "preliminary",
+      "status": "approved",
       "focalPoint": {
         "x": 50,
         "y": 45
@@ -737,7 +735,7 @@
       "provider": "local",
       "src": "/photos/copa/universidades-competidores.webp",
       "alt": "Equipo universitario en la Copa",
-      "status": "preliminary",
+      "status": "approved",
       "focalPoint": {
         "x": 50,
         "y": 45
@@ -748,7 +746,7 @@
       "provider": "local",
       "src": "/photos/instituto-retos.webp",
       "alt": "Participantes en el taller del Instituto RETOS",
-      "status": "preliminary",
+      "status": "approved",
       "focalPoint": {
         "x": 50,
         "y": 45
@@ -759,7 +757,7 @@
       "provider": "local",
       "src": "/photos/hackathon/imagen-auditorio-2.webp",
       "alt": "Participantes y mentores del hackathon",
-      "status": "preliminary",
+      "status": "approved",
       "focalPoint": {
         "x": 50,
         "y": 55
@@ -770,7 +768,7 @@
       "provider": "local",
       "src": "/photos/hackathon/trabajando-2.webp",
       "alt": "Participantes colaboran en el hackathon",
-      "status": "preliminary",
+      "status": "approved",
       "focalPoint": {
         "x": 50,
         "y": 45
@@ -781,7 +779,7 @@
       "provider": "local",
       "src": "/photos/hackathon/imagen-auditorio-2.webp",
       "alt": "Comunidad del hackathon",
-      "status": "preliminary",
+      "status": "approved",
       "focalPoint": {
         "x": 50,
         "y": 55
@@ -792,7 +790,7 @@
       "provider": "local",
       "src": "/photos/copa/universidades-competidores-2.webp",
       "alt": "Equipo universitario en la Copa",
-      "status": "preliminary",
+      "status": "approved",
       "focalPoint": {
         "x": 50,
         "y": 45
@@ -803,7 +801,7 @@
       "provider": "local",
       "src": "/photos/equipo-c3.jpg",
       "alt": "Equipo C3 en la Copa Salvadoreña de Programación",
-      "status": "preliminary",
+      "status": "approved",
       "focalPoint": {
         "x": 50,
         "y": 38
@@ -814,98 +812,98 @@
       "provider": "local",
       "src": "/photos/hackathon/ganadores-2.webp",
       "alt": "Equipos reconocidos en el hackathon, foto 2",
-      "status": "preliminary",
+      "status": "approved",
       "private": false
     },
     "htcWin3": {
       "provider": "local",
       "src": "/photos/hackathon/ganadores-3.webp",
       "alt": "Equipos reconocidos en el hackathon, foto 3",
-      "status": "preliminary",
+      "status": "approved",
       "private": false
     },
     "htcWin4": {
       "provider": "local",
       "src": "/photos/hackathon/ganadores-4.webp",
       "alt": "Equipos reconocidos en el hackathon, foto 4",
-      "status": "preliminary",
+      "status": "approved",
       "private": false
     },
     "htcWin5": {
       "provider": "local",
       "src": "/photos/hackathon/ganadores-5.webp",
       "alt": "Equipos reconocidos en el hackathon, foto 5",
-      "status": "preliminary",
+      "status": "approved",
       "private": false
     },
     "htcWin6": {
       "provider": "local",
       "src": "/photos/hackathon/ganadores-6.webp",
       "alt": "Equipos reconocidos en el hackathon, foto 6",
-      "status": "preliminary",
+      "status": "approved",
       "private": false
     },
     "htcWin7": {
       "provider": "local",
       "src": "/photos/hackathon/ganadores-7.webp",
       "alt": "Equipos reconocidos en el hackathon, foto 7",
-      "status": "preliminary",
+      "status": "approved",
       "private": false
     },
     "htc6": {
       "provider": "local",
       "src": "/photos/hackathon/pitch-equipos-1.webp",
       "alt": "Equipo presenta su propuesta",
-      "status": "preliminary",
+      "status": "approved",
       "private": false
     },
     "htc7": {
       "provider": "local",
       "src": "/photos/hackathon/ganadores-7.webp",
       "alt": "Equipos premiados en el hackathon",
-      "status": "preliminary",
+      "status": "approved",
       "private": false
     },
     "htc8": {
       "provider": "local",
       "src": "/photos/hackathon/jurados-1.webp",
       "alt": "Jurado del hackathon",
-      "status": "preliminary",
+      "status": "approved",
       "private": false
     },
     "htc9": {
       "provider": "local",
       "src": "/photos/hackathon/ganadores-2.webp",
       "alt": "Participantes premiados",
-      "status": "preliminary",
+      "status": "approved",
       "private": false
     },
     "copaU6": {
       "provider": "local",
       "src": "/photos/copa/universidades-competidores-2.webp",
       "alt": "Participantes de universidades",
-      "status": "preliminary",
+      "status": "approved",
       "private": false
     },
     "copaU7": {
       "provider": "local",
       "src": "/photos/copa/universidades-competidores-4.webp",
       "alt": "Equipo universitario durante la competencia",
-      "status": "preliminary",
+      "status": "approved",
       "private": false
     },
     "copaU8": {
       "provider": "local",
       "src": "/photos/copa/universidades-primer-lugar.webp",
       "alt": "Equipo ganador universitario",
-      "status": "preliminary",
+      "status": "approved",
       "private": false
     },
     "voz1": {
       "provider": "local",
       "src": "/photos/celeste-aparicio.webp",
       "alt": "Celeste Aparicio, líder de Operaciones de C3",
-      "status": "preliminary",
+      "status": "approved",
       "focalPoint": {
         "x": 50,
         "y": 100
@@ -916,7 +914,7 @@
       "provider": "local",
       "src": "/photos/software-week.jpeg",
       "alt": "Participantes de Software Week",
-      "status": "preliminary",
+      "status": "approved",
       "focalPoint": {
         "x": 50,
         "y": 55
@@ -927,7 +925,7 @@
       "provider": "local",
       "src": "/photos/taller-emprendimientos-digitales.jpg",
       "alt": "Taller virtual de emprendimientos digitales",
-      "status": "preliminary",
+      "status": "approved",
       "focalPoint": {
         "x": 80,
         "y": 45
@@ -938,7 +936,7 @@
       "provider": "local",
       "src": "/photos/hacklatam.jpeg",
       "alt": "Participantes de Hacklatam trabajando en una sala",
-      "status": "preliminary",
+      "status": "approved",
       "focalPoint": {
         "x": 50,
         "y": 75
@@ -949,7 +947,7 @@
       "provider": "local",
       "src": "/photos/instituto-retos.webp",
       "alt": "Participantes en el taller de Instituto RETOS",
-      "status": "preliminary",
+      "status": "approved",
       "focalPoint": {
         "x": 50,
         "y": 85
@@ -960,7 +958,7 @@
       "provider": "local",
       "src": "/photos/pyloctf-comunidad.webp",
       "alt": "Comunidad reunida en PyloCTF",
-      "status": "preliminary",
+      "status": "approved",
       "focalPoint": {
         "x": 50,
         "y": 65
@@ -971,7 +969,7 @@
       "provider": "local",
       "src": "/photos/pyloctf-premiacion.webp",
       "alt": "Premiación en PyloCTF",
-      "status": "preliminary",
+      "status": "approved",
       "focalPoint": {
         "x": 65,
         "y": 55
@@ -982,7 +980,7 @@
       "provider": "local",
       "src": "/photos/instituto-retos.webp",
       "alt": "Participantes en el taller de Instituto RETOS",
-      "status": "preliminary",
+      "status": "approved",
       "focalPoint": {
         "x": 50,
         "y": 85
@@ -993,7 +991,7 @@
       "provider": "local",
       "src": "/photos/pyloctf-comunidad.webp",
       "alt": "Comunidad reunida en PyloCTF",
-      "status": "preliminary",
+      "status": "approved",
       "focalPoint": {
         "x": 50,
         "y": 65
@@ -1004,7 +1002,7 @@
       "provider": "local",
       "src": "/photos/fiorella-guzman.png",
       "alt": "Fiorella Guzmán",
-      "status": "preliminary",
+      "status": "approved",
       "private": false,
       "focalPoint": {
         "x": 50,
@@ -1014,8 +1012,8 @@
     "voz3": {
       "provider": "local",
       "src": "/photos/rober.png",
-      "alt": "Rober",
-      "status": "preliminary",
+      "alt": "Roberto Morán",
+      "status": "approved",
       "private": false,
       "focalPoint": {
         "x": 50,
@@ -1025,8 +1023,8 @@
     "voz4": {
       "provider": "local",
       "src": "/photos/christopher-marroquin.png",
-      "alt": "Christopher Marroquin",
-      "status": "preliminary",
+      "alt": "Christopher Marroquín",
+      "status": "approved",
       "focalPoint": {
         "x": 50,
         "y": 55
@@ -1037,7 +1035,7 @@
       "provider": "local",
       "src": "/photos/rodrigo-lopez.png",
       "alt": "Rodrigo López",
-      "status": "preliminary",
+      "status": "approved",
       "focalPoint": {
         "x": 50,
         "y": 45
@@ -1047,11 +1045,22 @@
     "voz6": {
       "provider": "local",
       "src": "/photos/pleites.png",
-      "alt": "Pleites",
-      "status": "preliminary",
+      "alt": "Óscar Pleités",
+      "status": "approved",
       "focalPoint": {
         "x": 50,
         "y": 55
+      },
+      "private": false
+    },
+    "voz7": {
+      "provider": "local",
+      "src": "/photos/roberto-polanco.webp",
+      "alt": "Roberto Polanco",
+      "status": "approved",
+      "focalPoint": {
+        "x": 50,
+        "y": 40
       },
       "private": false
     },
@@ -1059,35 +1068,35 @@
       "provider": "local",
       "src": "/photos/copa/universidades-ceremonia.webp",
       "alt": "Ceremonia de la Copa universitaria",
-      "status": "preliminary",
+      "status": "approved",
       "private": false
     },
     "portadaExtra2": {
       "provider": "local",
       "src": "/photos/copa/universidades-mesa-de-honor-temprano.webp",
       "alt": "Mesa de honor de la Copa universitaria",
-      "status": "preliminary",
+      "status": "approved",
       "private": false
     },
     "portadaExtra3": {
       "provider": "local",
       "src": "/photos/hackathon/jurados-2.webp",
       "alt": "Jurado del hackathon",
-      "status": "preliminary",
+      "status": "approved",
       "private": false
     },
     "portadaExtra4": {
       "provider": "local",
       "src": "/photos/hackathon/mencion-de-honor.webp",
       "alt": "Mención de honor del hackathon",
-      "status": "preliminary",
+      "status": "approved",
       "private": false
     },
     "portadaExtra5": {
       "provider": "local",
       "src": "/photos/hackathon/pitch-equipos-2.webp",
       "alt": "Presentación de equipo en el hackathon",
-      "status": "preliminary",
+      "status": "approved",
       "private": false
     }
   }
