@@ -95,3 +95,6 @@
 .oc--static .oc-turn { animation: none !important; }
 .is-paused .oc-turn { animation-play-state: paused; }
 .reduce-motion .oc__sys { transition: none; }
+
+/* partner name inside a round badge: width-driven so the longest word never breaks */
+.brand-mark { max-width: 90cqw; text-align: center; white-space: normal; overflow-wrap: normal; hyphens: none; font: 800 min(24cqw, calc(80cqw / (var(--n) * .66)))/1.08 var(--font-montserrat, Montserrat), sans-serif; letter-spacing: -.02em; }

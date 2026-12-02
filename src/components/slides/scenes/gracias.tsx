@@ -2,7 +2,7 @@
 
 import "./gracias.css";
 import { useEffect, useMemo, useState, type CSSProperties, type MouseEvent, type PointerEvent } from "react";
-import { Icon, Photo } from "../primitives.tsx";
+import { BrandMark, Icon, Photo } from "../primitives.tsx";
 import { pickMoments } from "./moments.ts";
 import { useScene } from "../scene-context.tsx";
 
@@ -88,7 +88,7 @@ export function GraciasScene() {
 
           <div className="gr-node gr-node--c3 rv-s" style={{ "--d": "1.1s" } as CSSProperties}><img src="/brand/iso.png" alt="C3" width={128} height={128} /></div>
           <div className="gr-node gr-node--co rv-s" style={{ "--d": "1.35s" } as CSSProperties}>
-            {partnerLogo ? <img src={partnerLogo} alt={name} /> : <b className={name.split(/s+—s+/)[0].length > 12 ? "is-long" : undefined}>{name.split(/s+—s+/)[0]}</b>}
+            {partnerLogo ? <img src={partnerLogo} alt={name} /> : <BrandMark name={name} />}
           </div>
 
           {sparks.map((p) => <i key={p.id} className={`gr-spark gr-spark--${p.c}`} style={{ left: `${p.x}%`, top: `${p.y}%`, "--a": `${p.a}deg` } as CSSProperties} aria-hidden="true" />)}

@@ -85,13 +85,11 @@
 .gr-frame__in img.is-on { animation: gr-ken 5.2s ease-out both; }
 
 /* the "bites": C3 and the partner seated on the frame, like the isotipo's nodes */
-.gr-node { z-index: 3; width: 20%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; display: grid; place-items: center; box-shadow: 0 0 0 .5em var(--navy-d), 0 0 0 .6em rgba(255, 255, 255, .22), 0 1.2em 2.8em rgba(5, 12, 28, .45); }
+.gr-node { container-type: inline-size; z-index: 3; width: 20%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; display: grid; place-items: center; box-shadow: 0 0 0 .5em var(--navy-d), 0 0 0 .6em rgba(255, 255, 255, .22), 0 1.2em 2.8em rgba(5, 12, 28, .45); }
 .gr-node--c3 { left: 66%; top: 5%; background: #101830; translate: calc(var(--px) * 1.6em) calc(var(--py) * 1.6em); }
 .gr-node--c3 img { width: 100%; height: 100%; }
 .gr-node--co { left: 11%; top: 66%; background: #fff; color: var(--navy); translate: calc(var(--px) * 1.6em) calc(var(--py) * 1.6em); }
 .gr-node--co img { width: 76%; height: 76%; object-fit: contain; }
-.gr-node--co b { max-width: 82%; text-align: center; overflow-wrap: break-word; font: 800 1.45em/1.1 var(--font-montserrat, Montserrat), sans-serif; letter-spacing: -.02em; }
-.gr-node--co b.is-long { font-size: .85em; }
 
 /* tap burst */
 .gr-spark { z-index: 9; width: .9em; height: .9em; margin: -.45em 0 0 -.45em; border-radius: 50%; pointer-events: none; animation: gr-spark 1.15s var(--out) forwards; }

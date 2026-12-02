@@ -128,3 +128,10 @@ export function LineChip({ line, children }: { line: "compite" | "crea" | "conec
 export function Ribbon({ name }: { name: string }) {
   return <div className="ribbon">Aquí estuvo {name}</div>;
 }
+
+/** Circle badge text for a partner without logo: the short brand ("ESEN — Escuela…" → "ESEN"), sized so its longest word always fits on one line. */
+export function BrandMark({ name }: { name: string }) {
+  const text = name.split(/\s+—\s+/)[0];
+  const n = Math.max(4, ...text.split(/\s+/).map((w) => w.length));
+  return <b className="brand-mark" style={{ "--n": n } as CSSProperties}>{text}</b>;
+}

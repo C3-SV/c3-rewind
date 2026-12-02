@@ -137,7 +137,7 @@
 /* ---------- phone portrait ---------- */
 @container rw (max-aspect-ratio: 3/5) {
   .sc-voces { --pd: min(19em, 24cqh); --th: max(44px, 4.4em);
-    --cols: 2.6em minmax(0, 1fr) 2.6em; --rows: 5.4em auto 1.8em var(--pd) 2.8em minmax(0, 1fr) 4.8em 6.8em;
+    --hh: 11.8em; --cols: 2.6em minmax(0, 1fr) 2.6em; --rows: 5.4em auto 1.8em var(--pd) 2.8em minmax(0, 1fr) 4.8em 6.8em;
     --areas: ". . ." ". head ." ". . ." ". fig ." ". . ." ". body ." ". rail ." ". . ."; }
   .vo-bg { -webkit-mask-image: radial-gradient(circle at 88% 8%, transparent 0 16cqw, #000 36cqw); mask-image: radial-gradient(circle at 88% 8%, transparent 0 16cqw, #000 36cqw); }
   .vo-h { font-size: 3.2em; }
