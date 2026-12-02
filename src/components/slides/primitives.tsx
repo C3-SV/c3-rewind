@@ -125,7 +125,6 @@ export function LineChip({ line, children }: { line: "compite" | "crea" | "conec
   return <span className={`chip c-${line}`}><span className="dot" />{children}</span>;
 }
 
-export function Ribbon({ name, mono }: { name: string; mono: string }) {
-  return <div className="ribbon"><i>{mono}</i>Aquí estuvo {name}</div>;
+export function Ribbon({ name }: { name: string }) {
+  return <div className="ribbon">Aquí estuvo {name}</div>;
 }
-export const monogram = (name: string) => (name.trim() || "E").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();

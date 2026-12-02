@@ -67,8 +67,7 @@
 .legend { display: inline-flex; align-items: center; gap: .5em; font: 500 max(10px, .75em) var(--font-poppins, Poppins), sans-serif; color: var(--soft); }
 .legend::before { content: ""; width: .6em; height: .6em; border-radius: 50%; background: var(--warn); }
 
-.ribbon { display: inline-flex; align-items: center; gap: .8em; padding: .55em 1.3em .55em .55em; border-radius: 999px; background: #fff; color: var(--navy); font: 700 max(11px, .9em) var(--font-poppins, Poppins), sans-serif; }
-.ribbon i { width: 2.2em; height: 2.2em; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; font: 800 .8em var(--font-montserrat, Montserrat), sans-serif; font-style: normal; }
+.ribbon { display: inline-flex; align-items: center; gap: .8em; padding: .65em 1.5em; border-radius: 999px; background: #fff; color: var(--navy); font: 700 max(11px, .9em) var(--font-poppins, Poppins), sans-serif; }
 .ibtn { width: max(44px, 3.2em); height: max(44px, 3.2em); border-radius: 50%; display: grid; place-items: center; background: rgba(15,32,62,.7); border: .12em solid rgba(255,255,255,.4); backdrop-filter: blur(6px); transition: transform .3s var(--out), background .3s; }
 .ibtn:hover { background: rgba(255,255,255,.18); transform: scale(1.08); }
 .ibtn .ic { width: 42%; height: 42%; }

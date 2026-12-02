@@ -2,7 +2,7 @@
 
 import "./copa-uni.css";
 import type { CSSProperties } from "react";
-import { FactRow, LineChip, Photo, Ribbon, monogram } from "../primitives.tsx";
+import { FactRow, LineChip, Photo, Ribbon } from "../primitives.tsx";
 import { useScene } from "../scene-context.tsx";
 import { CarouselLine, useCarousel } from "./carousel.tsx";
 import { CopaPodium, CopaStats, CopaTitle, supportsCopa } from "./copa-col-kit.tsx";
@@ -60,7 +60,7 @@ export function CopaUniScene() {
         <div className="cu-row">
           <CopaStats delay={3} />
         </div>
-        {ribbon && <div className="cu-ribbon rv" style={{ "--d": "4.2s" } as CSSProperties}><Ribbon name={recipient.commercialName} mono={monogram(recipient.commercialName)} /></div>}
+        {ribbon && <div className="cu-ribbon rv" style={{ "--d": "4.2s" } as CSSProperties}><Ribbon name={recipient.commercialName} /></div>}
       </div>
 
       <div className="cu-results">

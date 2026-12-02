@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useMemo, useState, type CSSProperties, type ReactNode } from "react";
-import { Icon, Lines, LineChip, Pending, monogram } from "../primitives.tsx";
+import { Icon, Lines, LineChip, Pending } from "../primitives.tsx";
 import { pickMoments } from "./moments.ts";
 import { useScene } from "../scene-context.tsx";
 import "./huella.css";
@@ -49,7 +49,6 @@ export function HuellaScene() {
   const coorganizer = recipient?.id === "poliedrica";
   const uid = useId().replace(/[^a-z0-9]/gi, "");
   const name = recipient?.commercialName?.trim() || "Tu empresa";
-  const mono = monogram(name);
 
   /* events: only those the recipient supports. enabledByEvent carries the contribution. */
   const ids = mit || team ? [] : Array.from(new Set([...(recipient?.supportedEvents ?? []), ...(recipient?.enabledByEvent ?? []).map((e) => e.eventId)]));
@@ -117,7 +116,7 @@ export function HuellaScene() {
           <img src="/brand/iso.png" alt="C3" width={128} height={128} />
         </div>
         <div className="hu-pair hu-pair--co rv-s" style={{ left: `${(B.x / 400) * 100}%`, top: `${(B.y / 400) * 100}%`, ...D(1.25) }}>
-          {partnerLogo ? <img src={partnerLogo} alt={name} /> : <b aria-label={name}>{mono}</b>}
+          {partnerLogo ? <img src={partnerLogo} alt={name} /> : <b className={name.split(/s+—s+/)[0].length > 12 ? "is-long" : undefined}>{name.split(/s+—s+/)[0]}</b>}
         </div>
         {lead && (
           <button type="button" className="hu-cap rv" style={D(1.8)} onClick={() => setShift((n) => n + 1)}>

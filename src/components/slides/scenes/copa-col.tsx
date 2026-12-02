@@ -2,7 +2,7 @@
 
 import "./copa-col.css";
 import type { CSSProperties } from "react";
-import { FactRow, LineChip, Photo, Ribbon, monogram, type Tone } from "../primitives.tsx";
+import { FactRow, LineChip, Photo, Ribbon, type Tone } from "../primitives.tsx";
 import { useScene } from "../scene-context.tsx";
 import { CopaPodium, CopaStats, CopaTitle, Tick, supportsCopa } from "./copa-col-kit.tsx";
 
@@ -50,7 +50,7 @@ export function CopaColScene() {
           <FactRow className="cc-facts rv" style={{ "--d": "1.6s", "--mc": "var(--compite-l)" } as CSSProperties} />
           <CopaPodium />
         </div>
-        {ribbon && <div className="cc-ribbon rv" style={{ "--d": "4s" } as CSSProperties}><Ribbon name={recipient.commercialName} mono={monogram(recipient.commercialName)} /></div>}
+        {ribbon && <div className="cc-ribbon rv" style={{ "--d": "4s" } as CSSProperties}><Ribbon name={recipient.commercialName} /></div>}
       </div>
 
       <div className="cc-board" aria-hidden="true">

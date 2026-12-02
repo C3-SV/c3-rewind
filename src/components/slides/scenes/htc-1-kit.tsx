@@ -2,7 +2,7 @@
 
 import type { CSSProperties } from "react";
 import "./htc-1-kit.css";
-import { Ribbon, monogram } from "../primitives.tsx";
+import { Ribbon } from "../primitives.tsx";
 import { useScene } from "../scene-context.tsx";
 
 /** Renders copy that may carry editorial placeholders like "[NOMBRE]": placeholders become quiet dashed spans. */
@@ -23,7 +23,7 @@ export function HtcRibbon({ delay = 4.8 }: { delay?: number }) {
   if (!recipient || !recipient.supportedEvents.some((event) => /htc|hackathon|turismo/i.test(event))) return null;
   return (
     <div className="hx-ribbon rv" style={{ "--d": `${delay}s` } as CSSProperties}>
-      <Ribbon name={recipient.commercialName} mono={monogram(recipient.commercialName)} />
+      <Ribbon name={recipient.commercialName} />
     </div>
   );
 }
