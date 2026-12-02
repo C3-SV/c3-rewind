@@ -96,14 +96,14 @@ export function CopaStats({ delay = 3, className = "" }: { delay?: number; class
 }
 
 export function CopaPodium() {
-  const { slide, showDraft } = useScene();
+  const { slide, showDraft, recipient } = useScene();
   const awards = slide.blocks.flatMap((block) => block.type === "award" && visibleStatus(block.status, showDraft) ? [block] : []);
   if (!awards.length) return null;
 
   return (
     <div className="ck-podium rv" style={{ "--d": "3.6s" } as CSSProperties}>
-      <h2><Icon name="trophy" />Podio</h2>
-      <ol aria-label="Podio" role="list">
+      <h2><Icon name="trophy" />{recipient?.id === "mit" ? "Podium" : "Podio"}</h2>
+      <ol aria-label={recipient?.id === "mit" ? "Podium" : "Podio"} role="list">
         {awards.map(({ label, title, detail }) => (
           <li key={label}>
             <span className="ck-place">{label}</span>

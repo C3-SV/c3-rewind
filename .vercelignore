@@ -1,0 +1,10 @@
+.env*
+.gitdata
+.claude
+node_modules
+.next
+.next-check
+/private/
+/assets/
+/test-results/
+/playwright-report/

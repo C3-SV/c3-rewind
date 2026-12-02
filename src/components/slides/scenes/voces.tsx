@@ -28,6 +28,18 @@ function Words({ text }: { text: string }) {
 }
 
 export function VocesScene() {
+  const { recipient, slide } = useScene();
+  if (recipient?.id === "mit") return (
+    <article className="story-scene sc-voces" data-slide-id={slide.id} aria-label="What we are building">
+      <div className="vo-bg" aria-hidden="true"><Photo slot="grupo" label="C3 team" clean /><div className="vo-veil" /></div>
+      <h1 className="vo-h"><Lines lines={["What we have built", <em key="next" className="vo-em">is just the beginning.</em>]} delay={0.25} step={0.2} /></h1>
+      <div className="vo-stage"><div className="voice vo-c--crea on"><div className="vo-body"><p className="vo-q vo-q--m">C3 brings young people together to compete, create and connect in El Salvador. Imagine what we could build together next.</p></div></div></div>
+    </article>
+  );
+  return <RecipientVoices />;
+}
+
+function RecipientVoices() {
   const { slide, showDraft, staticMode, reducedMotion, active } = useScene();
 
   const quotes = slide.blocks.flatMap((b) => (b.type === "quote" && visibleStatus(b.status, showDraft) ? [b] : []));

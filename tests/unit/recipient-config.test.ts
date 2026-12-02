@@ -1,10 +1,31 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { RecipientListSchema, RecipientSchema } from "../../src/server/recipient-schema.ts";
-import { recipientFile } from "../../src/server/recipient-store.ts";
+import { recipientFile, readRecipientRecords } from "../../src/server/recipient-store.ts";
 import recipients from "../../src/server/private/recipients.json" with { type: "json" };
 
 const draft = { ...recipients[0], id: "sample", commercialName: "Sample" };
+
+test("server reads and validates private recipient configuration from environment", () => {
+  const previousJson = process.env.REWIND_RECIPIENTS_JSON;
+  const previousFile = process.env.REWIND_RECIPIENTS_FILE;
+  try {
+    delete process.env.REWIND_RECIPIENTS_FILE;
+    process.env.REWIND_RECIPIENTS_JSON = JSON.stringify([draft]);
+    assert.deepEqual(readRecipientRecords(), [draft]);
+    process.env.REWIND_RECIPIENTS_JSON = "not json";
+    assert.throws(() => readRecipientRecords());
+    process.env.REWIND_RECIPIENTS_JSON = JSON.stringify([draft, draft]);
+    assert.throws(() => readRecipientRecords());
+    process.env.REWIND_RECIPIENTS_FILE = "src/server/private/recipients.local.json";
+    assert.throws(() => readRecipientRecords(), /only one/i);
+  } finally {
+    if (previousJson === undefined) delete process.env.REWIND_RECIPIENTS_JSON;
+    else process.env.REWIND_RECIPIENTS_JSON = previousJson;
+    if (previousFile === undefined) delete process.env.REWIND_RECIPIENTS_FILE;
+    else process.env.REWIND_RECIPIENTS_FILE = previousFile;
+  }
+});
 
 test("recipient configuration rejects duplicate identities and shared active hashes", () => {
   assert.throws(() => RecipientListSchema.parse([draft, draft]));

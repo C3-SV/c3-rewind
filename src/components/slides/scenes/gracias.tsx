@@ -4,6 +4,7 @@ import "./gracias.css";
 import type { CSSProperties } from "react";
 import { Pending, Photo, monogram } from "../primitives.tsx";
 import { useScene } from "../scene-context.tsx";
+import { mitCopy } from "../../../content/2026/mit-copy.ts";
 
 const CLOSING = "Hoy queremos mostrarles lo que construimos en 2026, porque una parte de esto es suya.";
 
@@ -12,7 +13,7 @@ function Letters({ text, delay = 0.2, step = 0.055, className = "" }: { text: st
   return (
     <span className={`gr-word ${className}`} aria-hidden="true">
       {[...text].map((ch, i) => (
-        <span className="gr-l" key={i}><i style={{ "--d": `${(delay + i * step).toFixed(2)}s` } as CSSProperties}>{ch === " " ? " " : ch}</i></span>
+        <span className="gr-l" key={i}><i style={{ "--d": `${(delay + i * step).toFixed(2)}s` } as CSSProperties}>{ch === " " ? "\u00a0" : ch}</i></span>
       ))}
     </span>
   );
@@ -29,18 +30,19 @@ function Medal({ kind, name, logo }: { kind: "c3" | "partner"; name: string; log
 export function GraciasScene() {
   const { slide, recipient, partnerLogo, showDraft } = useScene();
   const name = recipient?.commercialName ?? "";
-  const welcome = recipient?.welcomeMessage?.trim() || null;
-  const longest = Math.max(4, ...name.split(/\s+/).map((w) => w.length));
+  const mit = recipient?.id === "mit";
+  const welcome = mit ? "This is C3: a community creating opportunities in El Salvador. Following our conversation, we would love to explore what we could build with MIT and ESEN." : recipient?.welcomeMessage?.trim() || null;
+  const longest = Math.max(4, name.length);
   const tail = slide.title.replace(/^Gracias\s*/i, "").replace(/\.$/, ""); // «por ser parte de nuestro 2026»
   const year = tail.match(/2026/)?.[0];
   const tailParts = year ? tail.split(year) : [tail];
 
   if (recipient) {
     return (
-      <article className="story-scene sc-gracias is-company" data-slide-id={slide.id} aria-label={slide.title}>
+      <article className={`story-scene sc-gracias is-company${mit ? " is-mit" : ""}`} data-slide-id={slide.id} aria-label={slide.title}>
         <div className="gr-copy">
-          <h1 className="gr-h1" aria-label={`Gracias, ${name}.`}>
-            <span className="gr-hello"><Letters text="Gracias," delay={0.2} step={0.06} /></span>
+          <h1 className="gr-h1" aria-label={mit ? `Hello, ${name}.` : `Gracias, ${name}.`}>
+            <span className="gr-hello"><Letters text={mit ? "Hello," : "Gracias,"} delay={0.2} step={0.06} /></span>
             <span className="gr-name" style={{ "--n": longest } as CSSProperties}>
               <Letters text={name} delay={0.55} step={0.05} className="gr-name__w" /><span className="gr-dot" aria-hidden="true"><i style={{ "--d": `${(0.6 + name.length * 0.05).toFixed(2)}s` } as CSSProperties}>.</i></span>
             </span>
@@ -57,7 +59,7 @@ export function GraciasScene() {
             {welcome
               ? <p className="gr-welcome rv" style={{ "--d": "2.1s" } as CSSProperties}>{welcome}</p>
               : showDraft && <p className="gr-welcome gr-welcome--pending rv" style={{ "--d": "2.1s" } as CSSProperties}><Pending>MENSAJE DE LA PERSONA DE C3 QUE LLEVÓ LA RELACIÓN, 2–3 LÍNEAS</Pending></p>}
-            <p className="gr-closing rv" style={{ "--d": "2.7s" } as CSSProperties}>{CLOSING}</p>
+            <p className="gr-closing rv" style={{ "--d": "2.7s" } as CSSProperties}>{mit ? mitCopy.introduction : CLOSING}</p>
           </div>
         </div>
 

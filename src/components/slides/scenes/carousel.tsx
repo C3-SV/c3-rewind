@@ -36,12 +36,12 @@ export function useCarousel(options: string[], initial: string) {
 export function CarouselLine({ slots, car, alt, label, className = "", style }: {
   slots: string[]; car: ReturnType<typeof useCarousel>; alt: (slot: string) => string; label: string; className?: string; style?: CSSProperties;
 }) {
-  const { staticMode } = useScene();
+  const { staticMode, recipient } = useScene();
   if (staticMode || slots.length < 2) return null;
   return (
     <div className={`cs-line${car.auto ? " is-auto" : ""} ${className}`} role="group" aria-label={label} style={{ "--ms": `${car.ms}ms`, ...style } as CSSProperties} {...car.hold}>
       {slots.map((slot) => (
-        <button type="button" key={slot} data-slot={slot} aria-label={`Ver: ${alt(slot)}`} aria-pressed={car.current === slot} onClick={() => car.pick(slot)}><i /></button>
+        <button type="button" key={slot} data-slot={slot} aria-label={`${recipient?.id === "mit" ? "View" : "Ver"}: ${alt(slot)}`} aria-pressed={car.current === slot} onClick={() => car.pick(slot)}><i /></button>
       ))}
     </div>
   );

@@ -31,7 +31,8 @@ test("protected media includes local logos, denies unlisted files, and shares th
       assert.equal((await call('../logo.png')).status, 404);
       assert.equal((await call('photo.webp', 'x'.repeat(43))).status, 404);
       process.env.NODE_ENV = 'production';
-      assert.equal((await call('photo.webp')).status, 404, 'the unapproved edition blocks media as well as page and PDF');`;
+      assert.equal((await call('photo.webp')).status, 200, 'the approved edition serves authorized media in production');
+      assert.equal((await call('photo.webp', 'x'.repeat(43))).status, 404);`;
     const result = spawnSync(process.execPath, ["--conditions=react-server", "--import", pathToFileURL(resolve("node_modules/tsx/dist/loader.mjs")).href, "--input-type=module", "-e", code], {
       cwd: directory, encoding: "utf8", env: { ...process.env, NODE_ENV: "development", REWIND_RECIPIENTS_FILE: file },
     });

@@ -25,10 +25,12 @@ const B = pt(ORB, NODE_DEG);    // company node
 const M = pt(ORB, 0);           // the link's midpoint
 const HALO = 52;
 
-type Kind = "copa" | "htc" | "other";
-const kindOf = (id: string): Kind => (/copa/i.test(id) ? "copa" : /htc|hackathon|turismo/i.test(id) ? "htc" : "other");
+type Kind = "copa" | "copa-col" | "copa-uni" | "htc" | "other";
+const kindOf = (id: string): Kind => (/copa.*col/i.test(id) ? "copa-col" : /copa.*uni/i.test(id) ? "copa-uni" : /copa/i.test(id) ? "copa" : /htc|hackathon|turismo/i.test(id) ? "htc" : "other");
 const EVENT: Record<Kind, { kicker: string; name: string; a: string }> = {
   copa: { kicker: "Copa II · ESEN", name: "la Copa Salvadoreña de Programación II", a: "copa" },
+  "copa-col": { kicker: "Copa II · Colegios", name: "la Copa Salvadoreña de Programación II para colegios", a: "copa" },
+  "copa-uni": { kicker: "Copa II · Universidades", name: "la Copa Salvadoreña de Programación II para universidades", a: "copa" },
   htc: { kicker: "HTC Vol. 1 · Key Institute", name: "el Hackathon de Turismo Creativo Vol. 1", a: "htc" },
   other: { kicker: "Evento 2026", name: "un evento de C3", a: "other" },
 };
@@ -42,17 +44,20 @@ type EvBlock = { key: string; kind: Kind; contribution: string | null; descripti
 
 export function HuellaScene() {
   const { slide, recipient, partnerLogo, pdfHref, showDraft } = useScene();
+  const mit = recipient?.id === "mit";
+  const team = recipient?.id === "equipo-c3";
+  const coorganizer = recipient?.id === "poliedrica";
   const uid = useId().replace(/[^a-z0-9]/gi, "");
   const name = recipient?.commercialName?.trim() || "Tu empresa";
   const mono = monogram(name);
 
   /* events: only those the recipient supports. enabledByEvent carries the contribution. */
-  const ids = Array.from(new Set([...(recipient?.supportedEvents ?? []), ...(recipient?.enabledByEvent ?? []).map((e) => e.eventId)]));
+  const ids = mit || team ? [] : Array.from(new Set([...(recipient?.supportedEvents ?? []), ...(recipient?.enabledByEvent ?? []).map((e) => e.eventId)]));
   const blocks: EvBlock[] = ids.map((id) => {
     const e = recipient?.enabledByEvent.find((x) => x.eventId === id);
-    return { key: id, kind: kindOf(id), contribution: e ? CONTRIB[e.contribution] ?? CONTRIB.other : null, description: e?.description?.trim() || null };
+    return { key: id, kind: kindOf(id), contribution: e && e.contribution !== "other" ? CONTRIB[e.contribution] ?? null : null, description: e?.description?.trim() || null };
   });
-  const draftEmpty = blocks.length === 0 && showDraft;
+  const draftEmpty = blocks.length === 0 && showDraft && !mit && !team;
 
   /* approved-only sources */
   const mediaBase = pdfHref.replace(/\/pdf$/, "/media");
@@ -91,7 +96,7 @@ export function HuellaScene() {
           {heroMedia ? (
             <div className="ph ph--c ph--clean" data-tone="conecta"><img src={mediaUrl(heroMedia.file)} alt={heroMedia.alt} /></div>
           ) : (
-            <Photo slot="huella" label="foto del evento con su marca" tone="conecta" circle />
+            <Photo slot="comunidad" label={mit ? "C3 community" : "Comunidad C3"} tone="conecta" circle />
           )}
         </div>
 
@@ -122,8 +127,8 @@ export function HuellaScene() {
       </div>
 
       <header className="hu-head">
-        <div className="rv" style={D(0.2)}><LineChip line="conecta">Tu huella</LineChip></div>
-        <h1 className="hu-h"><Lines lines={["Tu huella", "en 2026."]} delay={0.35} step={0.16} /></h1>
+        <div className="rv" style={D(0.2)}><LineChip line="conecta">{mit ? "The next chapter" : team ? "Nuestro equipo" : "Tu huella"}</LineChip></div>
+        <h1 className="hu-h"><Lines lines={mit ? ["Imagine", "what's next."] : team ? ["Nuestra huella", "en 2026."] : ["Tu huella", "en 2026."]} delay={0.35} step={0.16} /></h1>
       </header>
 
       <div className="hu-evs">
@@ -146,10 +151,10 @@ export function HuellaScene() {
               <i className="hu-mk" aria-hidden="true" />
               <p className="hu-ek">{ev.kicker}</p>
               <h2 className="hu-s">
-                {name} apoyó <em>{ev.name}</em>{b.contribution ? <> con <b>{b.contribution}</b></> : null}.
+                {coorganizer ? <>{name} coorganizó <em>{ev.name}</em>.</> : <>{name} apoyó <em>{ev.name}</em>{b.contribution ? <> con <b>{b.contribution}</b></> : null}.</>}
               </h2>
               <dl className="hu-dl">
-                {b.description && <Row k="Eso hizo posible" icon="spark">{b.description}</Row>}
+                {b.description && <Row k="Su participación" icon="spark">{b.description}</Row>}
                 {last && thanks && <Row k="Gracias a" icon="heart">{thanks}</Row>}
               </dl>
               {quote && (
@@ -177,7 +182,7 @@ export function HuellaScene() {
         )}
 
         {!draftEmpty && blocks.length === 0 && (
-          <p className="hu-thanks">Gracias, {name}, por ser parte de este año.</p>
+          <p className="hu-thanks">{mit ? "Imagine what C3, MIT and ESEN could build together." : team ? "Gracias, equipo, por construir este año juntos." : `Gracias, ${name}, por ser parte de este año.`}</p>
         )}
       </div>
     </article>

@@ -33,7 +33,7 @@ test("token commands accept a bare ID, create preserves an existing link, rotate
       cwd: process.cwd(), encoding: "utf8", env: { ...process.env, REWIND_RECIPIENTS_FILE: file },
     });
     assert.notEqual(pdf.status, 0);
-    assert.match(pdf.stderr, /Edition is not approved for publication/, "private PDF generation must reject the unapproved edition before launching a browser");
+    assert.match(pdf.stderr, /Recipient is not publishable/, "private PDF generation must reject revoked access before launching a browser");
   } finally {
     await rm(directory, { recursive: true, force: true });
   }

@@ -68,6 +68,8 @@ function FlipCard({ from, to, i }: { from: string; to: string; i: number }) {
 
 export function Dos7Scene() {
   const { slide, edition, showDraft, recipient } = useScene();
+  const poliedrica = edition === "2026" && recipient?.id === "poliedrica";
+  const mit = edition === "2026" && recipient?.id === "mit";
   const m = slide.title.match(/^(\d{4})\s+(.*)$/);
   const year = m?.[1] ?? "2027";
   const rest = m?.[2] ?? slide.title;
@@ -77,20 +79,20 @@ export function Dos7Scene() {
   const prev = String(Number(year) - 1);
 
   let soonCount = 0;
-  const initiatives = slide.blocks
+  const initiatives = (poliedrica || mit ? [] : slide.blocks)
     .flatMap((b, index) => (b.type === "initiative" && visibleStatus(b.status, showDraft) ? [{ b, index }] : []))
     .map(({ b, index }) => describe(b.title, b.body, b.status, index, b.status === "pending" ? soonCount++ : 0))
     .sort((a, b) => LINE_ORDER[a.line] - LINE_ORDER[b.line] || Number(a.soon) - Number(b.soon));
 
-  const heading: ReactNode[] = first ? [first, <em key="l" className="d7-em">{last}</em>] : [<em key="l" className="d7-em">{last}</em>];
+  const heading: ReactNode[] = mit ? ["Imagine what we can", <em key="l" className="d7-em">build together.</em>] : poliedrica ? ["Sigamos construyendo", <em key="l" className="d7-em">juntos.</em>] : first ? [first, <em key="l" className="d7-em">{last}</em>] : [<em key="l" className="d7-em">{last}</em>];
 
   return (
-    <article className="story-scene sc-dos7" data-slide-id={slide.id} aria-label={slide.title}>
+    <article className="story-scene sc-dos7" data-slide-id={slide.id} aria-label={poliedrica ? "Sigamos construyendo juntos" : slide.title}>
       <div className="d7-ghost" aria-hidden="true">{year}</div>
 
       <div className="d7-bd">
-        <p className="kicker d7-kick rv-f" style={{ "--d": "2s" } as CSSProperties}>Lo que viene</p>
-        <div className="d7-cards" role="img" aria-label={`De ${prev} a ${year}`}>
+        <p className="kicker d7-kick rv-f" style={{ "--d": "2s" } as CSSProperties}>{mit ? "What comes next" : "Lo que viene"}</p>
+        <div className="d7-cards" role="img" aria-label={mit ? `From ${prev} to ${year}` : `De ${prev} a ${year}`}>
           {year.split("").map((d, i) => (i === year.length - 1
             ? <FlipCard key={i} from={prev[prev.length - 1]} to={d} i={i} />
             : <StaticCard key={i} d={d} i={i} />))}
@@ -125,8 +127,8 @@ export function Dos7Scene() {
             </li>
           ))}
         </ul>
-      ) : slide.body ? (
-        <p className="d7-body rv" style={{ "--d": "3s" } as CSSProperties}>{slide.body}</p>
+      ) : poliedrica || slide.body ? (
+        <p className="d7-body rv" style={{ "--d": "3s" } as CSSProperties}>{mit ? "We would love to explore an ambitious initiative with MIT and ESEN, building on our conversation and shared interest." : poliedrica ? "Gracias, Kako y equipo de Poliédrica, por la confianza desde el día cero. Nos entusiasma seguir imaginando propuestas, eventos y oportunidades juntos." : slide.body}</p>
       ) : null}
       {!recipient && edition === "2026" && <aside className="d7-invite rv" style={{ "--d": `${(4.5 + Math.max(0, initiatives.length - 1) * 0.62).toFixed(2)}s` } as CSSProperties}><strong>¿Creamos la próxima experiencia juntos?</strong><span>Estamos abiertos a nuevas ideas, retos, eventos y colaboraciones.</span></aside>}
     </article>

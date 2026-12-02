@@ -15,7 +15,8 @@ const TICKS = Array.from({ length: 36 }, (_, i) => i);
 const delay = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
 
 export function Htc1Scene() {
-  const { slide, showDraft, photos, staticMode } = useScene();
+  const { slide, showDraft, photos, staticMode, recipient } = useScene();
+  const english = recipient?.id === "mit";
   const options = ["htc1", "htc2", "htc3", "htc4", "htc5", "htc6", "htc7", "htc8", "htc9"].filter((slot) => photos[slot] && (showDraft || photos[slot].status === "approved"));
   const car = useCarousel(options, "htc2");
   const { current, prev, pick } = car;
@@ -35,7 +36,7 @@ export function Htc1Scene() {
       <div className="h1-col">
         <div className="h1-eyebrow">
           <span className="rv" style={delay(0.2)}><LineChip line="crea">{slide.chapterLabel}</LineChip></span>
-          <p className="ev-k k-htc rv" style={delay(0.35)}>Hackathon de Turismo Creativo · Vol. 1</p>
+          <p className="ev-k k-htc rv" style={delay(0.35)}>{english ? "Creative Tourism Hackathon" : "Hackathon de Turismo Creativo"} · Vol. 1</p>
         </div>
         <h1 className="h1-title">
           {line2
@@ -64,37 +65,37 @@ export function Htc1Scene() {
         )}
         <div className="h1-tail">
           <div className="h1-coorg rv" style={delay(4.6)}>
-            <span>Coorganiza</span>
-            <i title="Logo de Poliédrica por validar">Poliédrica</i>
+            <span>{english ? "Co-organized by" : "Coorganiza"}</span>
+            <i title={english ? "Poliédrica" : "Logo de Poliédrica por validar"}>Poliédrica</i>
           </div>
           <HtcRibbon delay={5} />
         </div>
       </div>
 
       <div className="h1-cluster">
-        <figure className="h1-pn h1-pn--2 bite" aria-label="02 · Equipo">
+        <figure className="h1-pn h1-pn--2 bite" aria-label={english ? "02 · Team" : "02 · Equipo"}>
           {prev && <Photo key={`o-${prev}`} slot={prev} tone="htc" clean className="h1-ph" />}
           <Photo key={`i-${current}`} slot={current} label="hackathon" tone="htc" clean className={`h1-ph${prev ? " cs-in" : ""}`} />
           <figcaption className="h1-lab"><i>02</i>Hackathon</figcaption>
         </figure>
-        <figure className="h1-pn h1-pn--1 bite2" aria-label="01 · Reto">
+        <figure className="h1-pn h1-pn--1 bite2" aria-label={english ? "01 · Challenge" : "01 · Reto"}>
           <Photo slot="htc1" label="el reto" tone="htc" clean className="h1-ph" />
-          {!staticMode && options.includes("htc1") && <button className="h1-select" type="button" aria-label={`Ver: ${photos.htc1.alt}`} aria-pressed={current === "htc1"} onClick={() => pick("htc1")} />}
-          <figcaption className="h1-lab"><i>01</i>Reto</figcaption>
+          {!staticMode && options.includes("htc1") && <button className="h1-select" type="button" aria-label={`${english ? "View" : "Ver"}: ${photos.htc1.alt}`} aria-pressed={current === "htc1"} onClick={() => pick("htc1")} />}
+          <figcaption className="h1-lab"><i>01</i>{english ? "Challenge" : "Reto"}</figcaption>
         </figure>
-        <figure className="h1-pn h1-pn--3 bite2" aria-label="03 · Propuesta">
+        <figure className="h1-pn h1-pn--3 bite2" aria-label={english ? "03 · Proposal" : "03 · Propuesta"}>
           <Photo slot="htc3" label="la propuesta" tone="htc" clean className="h1-ph" />
-          {!staticMode && options.includes("htc3") && <button className="h1-select" type="button" aria-label={`Ver: ${photos.htc3.alt}`} aria-pressed={current === "htc3"} onClick={() => pick("htc3")} />}
-          <figcaption className="h1-lab"><i>03</i>Propuesta</figcaption>
+          {!staticMode && options.includes("htc3") && <button className="h1-select" type="button" aria-label={`${english ? "View" : "Ver"}: ${photos.htc3.alt}`} aria-pressed={current === "htc3"} onClick={() => pick("htc3")} />}
+          <figcaption className="h1-lab"><i>03</i>{english ? "Proposal" : "Propuesta"}</figcaption>
         </figure>
 
-        <CarouselLine className="h1-extra" slots={options} car={car} alt={(slot) => photos[slot].alt} label="Elegir foto del hackathon" style={{ "--cs-c": "var(--htc-o)" } as CSSProperties} />
+        <CarouselLine className="h1-extra" slots={options} car={car} alt={(slot) => photos[slot].alt} label={english ? "Choose hackathon photo" : "Elegir foto del hackathon"} style={{ "--cs-c": "var(--htc-o)" } as CSSProperties} />
 
         <Route className="h1-route h1-route--l" vb="0 0 100 56.25" d={D_LAND} start={[46, 17.7]} />
         <Route className="h1-route h1-route--p" vb="0 0 36.36 30" d={D_PORT} start={[1.6, 26]} />
 
         {hours > 0 && (
-          <div className="h1-clock" role="img" aria-label={`${hours} horas`}>
+          <div className="h1-clock" role="img" aria-label={`${hours} ${english ? "hours" : "horas"}`}>
             <svg viewBox="-50 -50 100 100" aria-hidden="true" focusable="false">
               <circle className="h1-clock__veil" r="45" />
               <circle className="h1-clock__rim" r="44" />
@@ -107,7 +108,7 @@ export function Htc1Scene() {
               <circle className="h1-clock__arc" r="29" pathLength={1} transform="rotate(-90)" />
               <g className="h1-clock__orb"><circle cx="0" cy="-29" r="2.1" /></g>
             </svg>
-            <div className="h1-clock__txt"><b className="disp"><Counter to={hours} delay={3500} duration={1500} /></b><small>horas</small></div>
+            <div className="h1-clock__txt"><b className="disp"><Counter to={hours} delay={3500} duration={1500} /></b><small>{english ? "hours" : "horas"}</small></div>
           </div>
         )}
       </div>

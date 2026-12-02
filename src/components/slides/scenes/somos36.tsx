@@ -33,17 +33,18 @@ const TILES = Array.from({ length: 36 }, (_, i) => {
 
 export function Somos36Scene() {
   const { slide, photos, imageKitEndpoint, showDraft, staticMode, recipient } = useScene();
+  const english = recipient?.id === "mit";
   const media = photos.grupo;
   const real = media && (showDraft || media.status === "approved") ? media : undefined;
   const src = real ? resolveMediaSource(real, imageKitEndpoint) : null;
   const objectPosition = real?.focalPoint ? `${real.focalPoint.x}% ${real.focalPoint.y}%` : undefined;
 
-  const parts = slide.title.split(/ (?=hay )/);
-  const body = (slide.body ?? "").replace(/^Somos 36\.\s*/, "");
+  const parts = english ? ["Behind every activity", "is a team."] : slide.title.split(/ (?=hay )/);
+  const body = english ? "People who shared their time, knowledge and drive to build." : (slide.body ?? "").replace(/^Somos 36\.\s*/, "");
   const mosStyle = src ? undefined : ({ "--pic-l": PICTURE_L, "--pic-p": PICTURE_P } as CSSProperties);
 
   return (
-    <article className="story-scene sc-somos36" data-slide-id={slide.id} data-real={src ? "" : undefined} aria-label={slide.title}>
+    <article className="story-scene sc-somos36" data-slide-id={slide.id} data-real={src ? "" : undefined} aria-label={english ? "Behind every activity is a team" : slide.title}>
       <div className="sm-back" aria-hidden="true" />
 
       <div className="sm-photo" style={mosStyle} {...(src && real ? { role: "img", "aria-label": real.alt } : { "aria-hidden": true })}>
@@ -66,7 +67,7 @@ export function Somos36Scene() {
 
       <div className="sm-copy">
       <div className="sm-who">
-        <p className="kicker sm-kick"><Icon name="users" />Somos</p>
+        <p className="kicker sm-kick"><Icon name="users" />{english ? "We are" : "Somos"}</p>
         <p className="sm-n"><Counter to={36} delay={1700} duration={900} /></p>
         <i className="sm-ring" aria-hidden="true" />
       </div>

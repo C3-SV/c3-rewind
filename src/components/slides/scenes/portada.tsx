@@ -4,6 +4,7 @@ import "./portada.css";
 import { Fragment, useState, type CSSProperties } from "react";
 import { Icon, Photo, monogram, type Tone } from "../primitives.tsx";
 import { useScene } from "../scene-context.tsx";
+import { mitCopy } from "../../../content/2026/mit-copy.ts";
 
 /** One frame of the film band. w/h in em (landscape), y = vertical offset in the band, shape = crop, bite = node seated in the frame. */
 type Frame = {
@@ -55,8 +56,8 @@ function FilmFrame({ f, i, dup }: { f: Frame; i: number; dup?: boolean }) {
 }
 
 /** Text that sits on a circular path around the orbit field: «Competencia · Creación · Conexión». Decorative. */
-function RingType() {
-  const phrase = "COMPETENCIA  ·  CREACIÓN  ·  CONEXIÓN  ·  ";
+function RingType({ english }: { english: boolean }) {
+  const phrase = english ? "COMPETITION  ·  CREATION  ·  CONNECTION  ·  " : "COMPETENCIA  ·  CREACIÓN  ·  CONEXIÓN  ·  ";
   /* a 250° arc, leaving the left side (where the year sits) clear */
   return (
     <svg className="pt-ringtype" viewBox="-52 -52 104 104" aria-hidden="true" focusable="false">
@@ -71,8 +72,9 @@ export function PortadaScene() {
   const { slide, recipient, partnerLogo, next, staticMode } = useScene();
   const [held, setHeld] = useState(false);
   const name = recipient?.commercialName ?? "";
+  const mit = recipient?.id === "mit";
   const body = slide.body ?? "Un año de competencia, creación y conexión.";
-  const sub = recipient ? "El año que nos ayudaron a construir." : body;
+  const sub = mit ? mitCopy.cover : recipient ? "El año que nos ayudaron a construir." : body;
   const parts = sub.split(/(competencia|creación|conexión)/i);
   const cls = (w: string) => ({ competencia: "compite", creación: "crea", conexión: "conecta" } as Record<string, string>)[w.toLowerCase()];
 
@@ -80,7 +82,7 @@ export function PortadaScene() {
     <article className={`story-scene sc-portada${recipient ? " is-company" : ""}`} data-slide-id={slide.id} aria-label={slide.title}>
       {/* depth: ring typography around the orbit field + light sweep + breathing glow behind the final digit */}
       <div className="pt-depth" aria-hidden="true">
-        <div className="pt-ring rv-f" style={{ "--d": ".35s" } as CSSProperties}><RingType /></div>
+        <div className="pt-ring rv-f" style={{ "--d": ".35s" } as CSSProperties}><RingType english={mit} /></div>
         <i className="pt-glow" />
         <i className="pt-sweep" />
       </div>
@@ -99,7 +101,7 @@ export function PortadaScene() {
 
         <div className="pt-hero">
           <p className="kicker pt-kicker rv" style={{ "--d": ".22s" } as CSSProperties}>
-            <i className="pt-dot" aria-hidden="true" />C3 Rewind{recipient ? <span className="pt-for"> · Para {name}</span> : null}
+            <i className="pt-dot" aria-hidden="true" />C3 Rewind{recipient ? <span className="pt-for"> · {mit ? "For" : "Para"} {name}</span> : null}
           </p>
           <h1 className="pt-year" aria-label={slide.title}>
             {["20", "26"].map((pair, g) => (
@@ -115,18 +117,18 @@ export function PortadaScene() {
             {parts.map((p, k) => (cls(p) ? <b className={`pt-w pt-w--${cls(p)}`} key={k}>{p}</b> : <Fragment key={k}>{p}</Fragment>))}
           </p>
           <button type="button" className="cta pt-cta rv" style={{ "--d": "1.45s" } as CSSProperties} onClick={next}>
-            Comenzar <Icon name="arrow" />
+            {mit ? "Start" : "Comenzar"} <Icon name="arrow" />
           </button>
         </div>
       </div>
 
-      <section className={`pt-reel${held ? " is-held" : ""}`} aria-label="Fotos de 2026">
+      <section className={`pt-reel${held ? " is-held" : ""}`} aria-label={mit ? "Photos from 2026" : "Fotos de 2026"}>
         <div className="pt-track">
           {FRAMES.map((f, i) => <FilmFrame f={f} i={i} key={f.slot} />)}
           {!staticMode && FRAMES.map((f, i) => <FilmFrame f={f} i={i} key={`d${f.slot}`} dup />)}
         </div>
       </section>
-      <button type="button" className="ibtn pt-ctl" aria-pressed={held} aria-label={held ? "Reanudar fotos" : "Pausar fotos"} onClick={() => setHeld((v) => !v)}>
+      <button type="button" className="ibtn pt-ctl" aria-pressed={held} aria-label={mit ? (held ? "Resume photos" : "Pause photos") : (held ? "Reanudar fotos" : "Pausar fotos")} onClick={() => setHeld((v) => !v)}>
         <Icon name={held ? "play" : "pause"} />
       </button>
     </article>

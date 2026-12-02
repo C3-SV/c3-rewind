@@ -135,6 +135,7 @@
 @media (hover: none) { .cn-sp:hover .cn-cap { transform: none; } }
 
 @container rw (max-aspect-ratio: 1/1) { .is-general .cn-tag { top: 12em; } }
+@container rw (max-aspect-ratio: 1/1) { .sc-conecta.is-mit .cn-tag { display: none; } }
 
 @container rw (min-aspect-ratio: 16/9) {
   .is-general .sc-conecta .cn-head { left: calc(5em + max(0px, (100cqw - 100em) / 2)); }

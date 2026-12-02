@@ -43,7 +43,7 @@ export function CopaColScene() {
 
       <div className="cc-copy">
         <div className="cc-eyebrow rv" style={{ "--d": ".2s" } as CSSProperties}><LineChip line="compite">Compite</LineChip></div>
-        <p className="ev-k k-copa cc-kicker rv" style={{ "--d": ".3s" } as CSSProperties}>Copa Salvadoreña de Programación II <span aria-hidden="true">·</span> Colegios</p>
+        <p className="ev-k k-copa cc-kicker rv" style={{ "--d": ".3s" } as CSSProperties}>Copa Salvadoreña de Programación II <span aria-hidden="true">·</span> {recipient?.id === "mit" ? "Schools" : "Colegios"}</p>
         <CopaTitle title={slide.title} max={13} delay={0.45} acDelay={2.1} />
         {slide.body && <p className="para cc-body rv" style={{ "--d": "1.3s" } as CSSProperties}>{slide.body}</p>}
         <div className="cc-meta">

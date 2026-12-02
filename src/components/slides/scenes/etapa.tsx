@@ -38,14 +38,15 @@ function Symbol() {
 }
 
 export function EtapaScene() {
-  const { slide, jump, active, staticMode } = useScene();
+  const { slide, jump, active, staticMode, recipient } = useScene();
+  const english = recipient?.id === "mit";
   const root = useRef<HTMLElement>(null);
 
   const m = slide.title.match(/^(.*? una)\s+(.*)$/);
-  const titleLines = m ? [m[1], m[2]] : [slide.title];
+  const titleLines = english ? ["C3 entered", "a new chapter."] : m ? [m[1], m[2]] : [slide.title];
   const sentences = (slide.body ?? "").split(/(?<=\.)\s+/);
-  const intro = (slide.body ?? "").split(":")[0].trim().replace(/\.?$/, ".") || "Este año ordenamos todo lo que hacemos en tres líneas.";
-  const outro = sentences.length > 1 ? sentences[sentences.length - 1] : "Este es nuestro 2026, línea por línea.";
+  const intro = english ? "This year we organized our work around three pillars." : (slide.body ?? "").split(":")[0].trim().replace(/\.?$/, ".") || "Este año ordenamos todo lo que hacemos en tres líneas.";
+  const outro = english ? "This is our 2026, pillar by pillar." : sentences.length > 1 ? sentences[sentences.length - 1] : "Este es nuestro 2026, línea por línea.";
 
   /* Flight plans: measure where each symbol node is and where its column's node lands, in px relative to this scene.
      Re-runs on resize so the hand-off between the travelling node and the column node is always exact. */
@@ -88,7 +89,7 @@ export function EtapaScene() {
   }, [active, staticMode]);
 
   return (
-    <article ref={root} className="story-scene sc-etapa" data-slide-id={slide.id} aria-label={slide.title}>
+    <article ref={root} className="story-scene sc-etapa" data-slide-id={slide.id} aria-label={english ? "C3 entered a new chapter" : slide.title}>
       <div className="et-sym" aria-hidden="true"><Symbol /></div>
 
       <header className="et-head">
@@ -100,7 +101,7 @@ export function EtapaScene() {
 
       <div className="et-tail"><p className="et-outro rv" style={{ "--d": "4.5s" } as CSSProperties}><i className="et-outro__tick" aria-hidden="true" />{outro}</p></div>
 
-      <nav className="et-cols" aria-label="Las tres líneas de C3">
+      <nav className="et-cols" aria-label={english ? "C3's three pillars" : "Las tres líneas de C3"}>
         {LINES.map((l, i) => {
           const arrive = l.t0 + DUR;
           return (
@@ -111,8 +112,8 @@ export function EtapaScene() {
                 <i className="et-en" data-en={i}><img src={`/brand/${l.key}.png`} alt="" draggable={false} /></i>
               </span>
               <span className="et-name"><span className="ln"><span style={{ "--d": `${(arrive + 0.05).toFixed(2)}s` } as CSSProperties}>{l.name}</span></span></span>
-              <span className="et-def rv" style={{ "--d": `${(arrive + 0.35).toFixed(2)}s` } as CSSProperties}>{l.def}</span>
-              <span className="et-go rv" style={{ "--d": `${(arrive + 0.65).toFixed(2)}s` } as CSSProperties}>Ver {l.name} <Icon name="arrow" /></span>
+              <span className="et-def rv" style={{ "--d": `${(arrive + 0.35).toFixed(2)}s` } as CSSProperties}>{english ? ["Build technical excellence through challenges and competition.", "Turn knowledge into real projects.", "Connect talent with communities and opportunities."][i] : l.def}</span>
+              <span className="et-go rv" style={{ "--d": `${(arrive + 0.65).toFixed(2)}s` } as CSSProperties}>{english ? "Explore" : "Ver"} {l.name} <Icon name="arrow" /></span>
             </button>
           );
         })}

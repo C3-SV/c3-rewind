@@ -7,6 +7,7 @@ import { Icon, LineChip, monogram } from "../primitives.tsx";
 import { useScene } from "../scene-context.tsx";
 import { ShareArt } from "./share-art.tsx";
 import { splitClosingMessage } from "../../../lib/closing-message.ts";
+import { mitCopy } from "../../../content/2026/mit-copy.ts";
 
 const SAFE_DEST = /^(?:https:\/\/|mailto:)\S+$/;
 const SITE = "https://c3.com.sv";
@@ -62,10 +63,11 @@ function emphasizeYear(title: string): ReactNode[] {
 export function CierreScene() {
   const { slide, edition, recipient, partnerLogo, pdfHref, hidePdf, home, staticMode } = useScene();
   const general2026 = !recipient && edition === "2026";
-  const { body, sign } = splitClosingMessage([recipient?.closingMessage?.trim(), slide.body].filter(Boolean).join(" "));
-  const title = general2026 ? "Gracias por ser parte." : slide.title;
+  const mit = recipient?.id === "mit";
+  const { body, sign } = mit ? { body: mitCopy.closing, sign: "Imagine what we could build together next." } : splitClosingMessage(recipient?.closingMessage?.trim() || slide.body || "");
+  const title = mit ? "Let's build the next chapter together." : general2026 ? "Gracias por ser parte." : slide.title;
   const dest = recipient ? (recipient.contactDestination && SAFE_DEST.test(recipient.contactDestination) ? recipient.contactDestination : null) : SITE;
-  const label = recipient ? "Conversemos" : "Visitar c3.com.sv";
+  const label = mit ? "Let's talk" : recipient ? "Conversemos" : "Visitar c3.com.sv";
   const external = dest?.startsWith("https://");
   const printContact = recipient ? (dest ? dest.replace(/^mailto:/, "") : null) : "c3.com.sv";
 
@@ -77,7 +79,7 @@ export function CierreScene() {
         <span className="cl-glow" aria-hidden="true" />
         <Symbol />
         {recipient && (
-          <span className="cl-partner" role="img" aria-label={`Aliado: ${recipient.commercialName}`} title={recipient.commercialName}>
+          <span className="cl-partner" role="img" aria-label={mit ? recipient.commercialName : `Aliado: ${recipient.commercialName}`} title={recipient.commercialName}>
             <b>{partnerLogo ? <img src={partnerLogo} alt="" /> : monogram(recipient.commercialName)}</b>
             <i>{recipient.commercialName}</i>
           </span>
@@ -102,7 +104,7 @@ export function CierreScene() {
 
       <div className="cl-actions rv" style={{ "--d": "3.35s" } as CSSProperties}>
         <div className="cl-bar">
-          {edition === "2026" && !staticMode && <ShareArt name={recipient?.commercialName} />}
+          {edition === "2026" && !staticMode && <ShareArt name={recipient?.commercialName} mit={mit} />}
           {dest && (
             <a className={recipient ? "cl-go" : "cl-sec cl-site"} href={dest} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
               {recipient ? <span className="cl-go__node" aria-hidden="true" /> : <img className="cl-go__logo" src="/brand/iso-dark.png" alt="" />}
@@ -110,8 +112,8 @@ export function CierreScene() {
               <Icon name={recipient ? "msg" : "arrow"} />
             </a>
           )}
-          <button type="button" className="cl-sec" onClick={home}><Icon name="restart" />Volver al inicio</button>
-          {!hidePdf && <a className="cl-sec" href={pdfHref} download><Icon name="download" />Descargar PDF</a>}
+          <button type="button" className="cl-sec" onClick={home}><Icon name="restart" />{mit ? "Back to start" : "Volver al inicio"}</button>
+          {!hidePdf && <a className="cl-sec" href={pdfHref} download><Icon name="download" />{mit ? "Download PDF" : "Descargar PDF"}</a>}
         </div>
         <div className="cl-social">
           <a href={SITE} target="_blank" rel="noopener noreferrer"><Icon name="globe" />c3.com.sv</a>
@@ -120,7 +122,7 @@ export function CierreScene() {
       </div>
 
       <p className="cl-print">
-        {printContact && <span>{recipient ? "Conversemos" : "Visítanos"}: {printContact}</span>}
+        {printContact && <span>{mit ? "Let's talk" : recipient ? "Conversemos" : "Visítanos"}: {printContact}</span>}
         <span>c3.com.sv · Instagram @c3.elsalvador</span>
       </p>
     </article>

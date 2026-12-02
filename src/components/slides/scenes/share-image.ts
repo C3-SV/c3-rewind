@@ -1,4 +1,4 @@
-export async function createShareImage(name?: string): Promise<Blob> {
+export async function createShareImage(name?: string, mit = false): Promise<Blob> {
   await Promise.all([document.fonts.load('800 100px Montserrat'), document.fonts.load('900 100px Montserrat'), document.fonts.load('500 40px Poppins')]);
   const canvas = document.createElement("canvas");
   canvas.width = 1080; canvas.height = 1350;
@@ -13,7 +13,7 @@ export async function createShareImage(name?: string): Promise<Blob> {
   }
   text(name ? "C3 / REWIND 2026" : "C3 / REWIND", 80, 115, 32, 800);
   if (name) {
-    text("ESTE 2026,", 80, 335, 42, 800, "#33beac");
+    text(mit ? "FOR" : "ESTE 2026,", 80, 335, 42, 800, "#33beac");
     let size = 170;
     let lines: string[] = [];
     do {
@@ -28,9 +28,9 @@ export async function createShareImage(name?: string): Promise<Blob> {
     } while (size > 40);
     lines.forEach((line, index) => text(line, 80, 465 + index * size * 1.05, size, 800));
     const y = Math.max(700, 465 + lines.length * size * 1.05);
-    text("apostó por", 80, y, 92, 800); text("el talento", 80, y + 112, 92, 800);
-    text("salvadoreño.", 80, y + 224, 92, 800, "#33beac");
-    text("Construyendo oportunidades junto a C3.", 80, 1190, 30, 500, "#fff", "Poppins");
+    text(mit ? "Imagine what" : "apostó por", 80, y, 92, 800); text(mit ? "we could build" : "el talento", 80, y + 112, 92, 800);
+    text(mit ? "together." : "salvadoreño.", 80, y + 224, 92, 800, "#33beac");
+    text(mit ? "C3 in El Salvador." : "Construyendo oportunidades junto a C3.", 80, 1190, 30, 500, "#fff", "Poppins");
   } else {
     text("2026.", 70, 420, 290, 900, "#33beac"); text("Un año más", 80, 575, 52, 500, "#fff", "Poppins");
     ["compitiendo.", "creando.", "conectando."].forEach((line, index) => text(line, 70, 735 + index * 135, 106, 800));

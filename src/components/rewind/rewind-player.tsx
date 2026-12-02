@@ -1,12 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Edition, Slide } from "../../content/schema.ts";
 import { OrbitField } from "../motion/orbit-field.tsx";
 import type { RecipientPresentation } from "../slides/scene-context.tsx";
 import { SlideFrame } from "../slides/slide-frame.tsx";
 import { Navigation } from "../ui/navigation.tsx";
 import { usePresentation } from "./use-presentation.ts";
+import { mitPhotos, mitSlides } from "../../content/2026/mit-slides.ts";
 
 type Props = {
   slides: Slide[];
@@ -19,7 +20,9 @@ type Props = {
   pdfHref?: string;
 };
 
-export function RewindPlayer({ slides, edition, photos, imageKitEndpoint, recipient, isDevelopment = false, isReviewPreview = false, pdfHref: pdfHrefProp }: Props) {
+export function RewindPlayer({ slides: sourceSlides, edition, photos, imageKitEndpoint, recipient, isDevelopment = false, isReviewPreview = false, pdfHref: pdfHrefProp }: Props) {
+  const slides = useMemo(() => recipient?.id === "mit" && edition === "2026" ? mitSlides(sourceSlides) : sourceSlides, [sourceSlides, recipient?.id, edition]);
+  const localizedPhotos = useMemo(() => photos && recipient?.id === "mit" && edition === "2026" ? mitPhotos(photos) : photos, [photos, recipient?.id, edition]);
   const stageRef = useRef<HTMLDivElement>(null);
   const wheelTimes = useRef({ event: 0, navigation: 0 });
   const [fullscreen, setFullscreen] = useState(false);
@@ -28,6 +31,13 @@ export function RewindPlayer({ slides, edition, photos, imageKitEndpoint, recipi
   const pdfHref = pdfHrefProp ?? `/${edition}/pdf`;
   const showDraft = isDevelopment || isReviewPreview;
   const { go } = p;
+
+  useEffect(() => {
+    if (recipient?.id !== "mit") return;
+    const previous = document.documentElement.lang;
+    document.documentElement.lang = "en";
+    return () => { document.documentElement.lang = previous; };
+  }, [recipient?.id]);
 
   useEffect(() => {
     const onChange = () => setFullscreen(Boolean(document.fullscreenElement));
@@ -78,7 +88,7 @@ export function RewindPlayer({ slides, edition, photos, imageKitEndpoint, recipi
         className={`experience-stage${p.reducedMotion || p.paused ? " reduce-motion" : ""}`}
         onTouchStart={p.onTouchStart}
         onTouchEnd={(event) => p.onTouchEnd(event, stageRef.current)}
-        aria-roledescription="presentación"
+        aria-roledescription={recipient?.id === "mit" ? "presentation" : "presentación"}
       >
         {slides.map((slide, index) => {
           if (Math.abs(index - p.activeIndex) > 1 && index !== p.transition.leaving) return null;
@@ -91,7 +101,7 @@ export function RewindPlayer({ slides, edition, photos, imageKitEndpoint, recipi
               key={slide.id}
               slide={slide}
               edition={edition}
-              photos={photos}
+              photos={localizedPhotos}
               imageKitEndpoint={imageKitEndpoint}
               recipient={recipient}
               showDraft={showDraft}
@@ -100,7 +110,7 @@ export function RewindPlayer({ slides, edition, photos, imageKitEndpoint, recipi
               active={isActive}
               reducedMotion={p.reducedMotion || p.paused}
               className={cls}
-              label={`${index + 1} de ${slides.length}: ${slide.title}`}
+              label={`${index + 1} ${recipient?.id === "mit" ? "of" : "de"} ${slides.length}: ${slide.title}`}
               hidden={!isActive}
               inert={!isActive}
               actions={stableActions}
@@ -122,6 +132,7 @@ export function RewindPlayer({ slides, edition, photos, imageKitEndpoint, recipi
           originOf={originOf}
           notes={active?.editorialNotes ?? []}
           showNotes={showDraft}
+          english={recipient?.id === "mit"}
         />
         {isDevelopment && <p className="dev-ribbon">VISTA DE DESARROLLO · {recipient ? "EMPRESA" : "GENERAL"}</p>}
         {isReviewPreview && <p className="dev-ribbon review-ribbon" role="status">VISTA PÚBLICA DE REVISIÓN</p>}

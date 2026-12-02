@@ -373,22 +373,10 @@
       "title": "Tu huella en 2026.",
       "layout": "imprint",
       "audience": "private",
-      "status": "pending",
+      "status": "approved",
       "background": "conecta",
-      "body": "[EMPRESA] apoyó [EVENTO] con [TIPO DE APORTE]. Eso hizo posible [QUÉ HABILITÓ].",
-      "blocks": [
-        {
-          "type": "copy",
-          "text": "[CIFRAS DEL EVENTO QUE APOYARON]",
-          "status": "pending"
-        },
-        {
-          "type": "quote",
-          "text": "[CITA BREVE Y AUTORIZADA DE UNA PERSONA PARTICIPANTE]",
-          "person": "[NOMBRE]",
-          "status": "pending"
-        }
-      ],
+      "body": "",
+      "blocks": [],
       "editorialNotes": []
     },
     {

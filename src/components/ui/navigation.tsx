@@ -18,6 +18,7 @@ type Props = {
   originOf: (event: { clientX: number; clientY: number; detail?: number }) => Origin;
   notes: string[];
   showNotes: boolean;
+  english?: boolean;
 };
 
 const SEG_COLORS: Record<string, string[]> = {
@@ -26,16 +27,16 @@ const SEG_COLORS: Record<string, string[]> = {
 };
 
 /** Quiet HUD: logo-home, chapter progress (segments grouped by chapter), counter, prev/next. */
-export function Navigation({ slides, activeIndex, paused, reducedMotion, fullscreen, nudgeNext, onGo, onPause, onFullscreen, originOf, notes, showNotes }: Props) {
+export function Navigation({ slides, activeIndex, paused, reducedMotion, fullscreen, nudgeNext, onGo, onPause, onFullscreen, originOf, notes, showNotes, english = false }: Props) {
   const [notesOpen, setNotesOpen] = useState(false);
   const current = slides[activeIndex];
   const chapters = [...new Set(slides.map((slide) => slide.chapter))];
   const click = (index: number) => (event: React.MouseEvent) => onGo(index, originOf(event));
   return (
     <>
-      <nav className={`rw-hud${activeIndex === 0 ? " off" : ""}`} inert={activeIndex === 0} aria-hidden={activeIndex === 0 || undefined} aria-label="Progreso del recorrido">
-        <button className="rw-home nav-home" onClick={click(0)} aria-label="Volver al inicio"><img src="/brand/iso.png" alt="" /></button>
-        <ol className="rw-chs" aria-label="Progreso por capítulos">
+      <nav className={`rw-hud${activeIndex === 0 ? " off" : ""}`} inert={activeIndex === 0} aria-hidden={activeIndex === 0 || undefined} aria-label={english ? "Presentation progress" : "Progreso del recorrido"}>
+        <button className="rw-home nav-home" onClick={click(0)} aria-label={english ? "Back to start" : "Volver al inicio"}><img src="/brand/iso.png" alt="" /></button>
+        <ol className="rw-chs" aria-label={english ? "Chapter progress" : "Progreso por capítulos"}>
           {chapters.map((chapter) => {
             const idx = slides.flatMap((slide, i) => (slide.chapter === chapter ? [i] : []));
             const first = idx[0] ?? 0;
@@ -45,11 +46,11 @@ export function Navigation({ slides, activeIndex, paused, reducedMotion, fullscr
               <li className={`rw-chap${on ? " on" : ""}`} data-ch={chapter} key={chapter}>
                 <div className="rw-segs">
                   {idx.map((i, j) => (
-                    <button key={slides[i]?.id} className={`rw-seg${i < activeIndex ? " vis" : ""}${i === activeIndex ? " cur" : ""}`} aria-label={`Ir a: ${slides[i]?.title}`} aria-current={i === activeIndex ? "step" : undefined} onClick={click(i)}
+                    <button key={slides[i]?.id} className={`rw-seg${i < activeIndex ? " vis" : ""}${i === activeIndex ? " cur" : ""}`} aria-label={`${english ? "Go to" : "Ir a"}: ${slides[i]?.title}`} aria-current={i === activeIndex ? "step" : undefined} onClick={click(i)}
                       style={SEG_COLORS[chapter] ? ({ "--c": SEG_COLORS[chapter][j % SEG_COLORS[chapter].length] } as React.CSSProperties) : undefined}><i /></button>
                   ))}
                 </div>
-                <button className="rw-chap__n" onClick={click(first)} aria-label={`Ir al capítulo ${label}`}>{label}</button>
+                <button className="rw-chap__n" onClick={click(first)} aria-label={`${english ? "Go to chapter" : "Ir al capítulo"} ${label}`}>{label}</button>
               </li>
             );
           })}
@@ -58,10 +59,10 @@ export function Navigation({ slides, activeIndex, paused, reducedMotion, fullscr
       </nav>
 
       <div className="rw-nav">
-        <button className="rw-nb rw-nb--ghost rw-nb--fullscreen" onClick={onFullscreen} aria-label={fullscreen ? "Salir de pantalla completa" : "Pantalla completa"}><Icon name="full" /></button>
-        <button className="rw-nb rw-nb--ghost" onClick={onPause} aria-pressed={paused || reducedMotion} aria-label={paused || reducedMotion ? "Reanudar animaciones" : "Pausar animaciones"} disabled={reducedMotion}><Icon name={paused || reducedMotion ? "play" : "pause"} /></button>
-        <button className="rw-nb" onClick={click(activeIndex - 1)} aria-label="Slide anterior" disabled={activeIndex === 0}><Icon name="back" /></button>
-        <button className={`rw-nb rw-nb--next${nudgeNext ? " nudge" : ""}`} onClick={click(activeIndex + 1)} aria-label="Siguiente slide" disabled={activeIndex >= slides.length - 1}><Icon name="arrow" /></button>
+        <button className="rw-nb rw-nb--ghost rw-nb--fullscreen" onClick={onFullscreen} aria-label={english ? (fullscreen ? "Exit full screen" : "Full screen") : (fullscreen ? "Salir de pantalla completa" : "Pantalla completa")}><Icon name="full" /></button>
+        <button className="rw-nb rw-nb--ghost" onClick={onPause} aria-pressed={paused || reducedMotion} aria-label={english ? (paused || reducedMotion ? "Resume animations" : "Pause animations") : (paused || reducedMotion ? "Reanudar animaciones" : "Pausar animaciones")} disabled={reducedMotion}><Icon name={paused || reducedMotion ? "play" : "pause"} /></button>
+        <button className="rw-nb" onClick={click(activeIndex - 1)} aria-label={english ? "Previous slide" : "Slide anterior"} disabled={activeIndex === 0}><Icon name="back" /></button>
+        <button className={`rw-nb rw-nb--next${nudgeNext ? " nudge" : ""}`} onClick={click(activeIndex + 1)} aria-label={english ? "Next slide" : "Siguiente slide"} disabled={activeIndex >= slides.length - 1}><Icon name="arrow" /></button>
       </div>
 
       {showNotes && notes.length > 0 && (

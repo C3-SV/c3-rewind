@@ -17,7 +17,8 @@ const delay = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
 const hasPending = (text: string) => /\[[^\]]+\]/.test(text);
 
 export function Htc2Scene() {
-  const { slide, showDraft, photos } = useScene();
+  const { slide, showDraft, photos, recipient } = useScene();
+  const english = recipient?.id === "mit";
   const options = ["htcWin", "htcWin2", "htcWin3", "htcWin4", "htcWin5", "htcWin6", "htcWin7"].filter((slot) => photos[slot] && (showDraft || photos[slot].status === "approved"));
   const car = useCarousel(options, "htcWin");
   const { current, prev } = car;
@@ -56,7 +57,7 @@ export function Htc2Scene() {
       </div>
 
       <div className="h2-cluster">
-        <div className="h2-mosaic" role="img" aria-label="Foto de los ganadores">
+        <div className="h2-mosaic" role="img" aria-label={english ? "Photo of the winners" : "Foto de los ganadores"}>
           {SCATTER.map(([ax, ay, ar], i) => (
             <div className={`h2-tl h2-tl--${i + 1} bite`} key={i} style={{ "--i": i, "--ax": `${ax}em`, "--ay": `${ay}em`, "--ar": `${ar}deg` } as CSSProperties}>
               {prev && <Photo key={`o-${prev}`} slot={prev} tone="htc" clean className="h2-tp" style={{ "--br": "0" } as CSSProperties} />}
@@ -66,7 +67,7 @@ export function Htc2Scene() {
           {showDraft && !realWin && <span className="h2-mlabel"><Icon name="cam" />Foto · ganadores en gran formato</span>}
         </div>
 
-        <CarouselLine className="h2-thumbs" slots={options} car={car} alt={(slot) => photos[slot].alt} label="Elegir foto de ganadores" style={{ "--cs-c": "var(--htc-o)" } as CSSProperties} />
+        <CarouselLine className="h2-thumbs" slots={options} car={car} alt={(slot) => photos[slot].alt} label={english ? "Choose winners photo" : "Elegir foto de ganadores"} style={{ "--cs-c": "var(--htc-o)" } as CSSProperties} />
 
         <Route className="h2-route h2-route--l" vb="0 0 100 56.25" d={D_LAND} start={[95, 43.2]} style={{ "--r0": "0.7s", "--rd": "2.6s", "--g0": "0.6s" } as CSSProperties} />
         <Route className="h2-route h2-route--p" vb="0 0 36.36 26.5" d={D_PORT} start={[34.8, 25.6]} style={{ "--r0": "0.7s", "--rd": "2.6s", "--g0": "0.6s" } as CSSProperties} />
@@ -86,8 +87,8 @@ export function Htc2Scene() {
       </div>
       {projects.length > 0 && (
         <div className="h2-chips rv" style={delay(3.8)}>
-          <h2>Propuestas ganadoras</h2>
-          <ul aria-label="Propuestas ganadoras" role="list">
+          <h2>{english ? "Winning proposals" : "Propuestas ganadoras"}</h2>
+          <ul aria-label={english ? "Winning proposals" : "Propuestas ganadoras"} role="list">
             {projects.map(({ label, title, detail, description }) => (
               <li key={label} tabIndex={description ? 0 : undefined}>
                 <strong>{title}</strong>

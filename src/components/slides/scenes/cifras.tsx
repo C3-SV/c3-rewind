@@ -121,7 +121,7 @@ function Collective() {
 export function CifrasScene() {
   const { slide, recipient, showDraft } = useScene();
   const stats = (slide.blocks.filter((b) => b.type === "stat") as StatBlock[]).filter((b) => visibleStatus(b.status, showDraft));
-  const title = recipient ? "Esto fue posible gracias a ustedes." : slide.title;
+  const title = recipient?.id === "mit" ? "What we built in 2026." : recipient ? "Esto fue posible gracias a ustedes." : slide.title;
   const anyPending = stats.some((s) => s.status === "pending");
   const n = stats.length;
 

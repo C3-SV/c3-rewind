@@ -41,7 +41,7 @@ export function CopaUniScene() {
             <div className="cu-gallery">
               {prev && <Photo key={`o-${prev}`} slot={prev} tone="copa" />}
               <Photo key={`i-${current}`} slot={current} label="Copa universitaria" tone="copa" className={`cu-gallery-main${prev ? " cs-in" : ""}`} />
-              <CarouselLine className="cu-thumbs" slots={options} car={car} alt={(slot) => photos[slot].alt} label="Elegir foto de la Copa" />
+              <CarouselLine className="cu-thumbs" slots={options} car={car} alt={(slot) => photos[slot].alt} label={recipient?.id === "mit" ? "Choose cup photo" : "Elegir foto de la Copa"} />
             </div>
           </div>
           <i className="cu-ring" aria-hidden="true" />
@@ -53,7 +53,7 @@ export function CopaUniScene() {
       {/* copy */}
       <div className="cu-copy">
         <div className="cu-eyebrow rv" style={{ "--d": ".25s" } as CSSProperties}><LineChip line="compite">Compite</LineChip></div>
-        <p className="ev-k k-copa cu-kicker rv" style={{ "--d": ".35s" } as CSSProperties}>Copa II <span aria-hidden="true">·</span> Universidades</p>
+        <p className="ev-k k-copa cu-kicker rv" style={{ "--d": ".35s" } as CSSProperties}>Copa II <span aria-hidden="true">·</span> {recipient?.id === "mit" ? "Universities" : "Universidades"}</p>
         <CopaTitle title={slide.title} max={13} delay={0.55} acDelay={2.2} />
         {slide.body && <p className="para cu-body rv" style={{ "--d": "1.4s" } as CSSProperties}>{slide.body}</p>}
         <FactRow className="cu-facts rv" style={{ "--d": "1.7s", "--mc": "var(--compite-l)" } as CSSProperties} />

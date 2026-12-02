@@ -11,12 +11,15 @@ export const revalidate = 0;
 
 type Params = { edition: string; token: string };
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
+  const { edition, token } = await params;
+  const english = getRecipientForRequest(edition, token)?.id === "mit";
+  const description = english ? "A year of competition, creation and connection." : "Un año de competencia, creación y conexión.";
   return {
     title: "C3 Rewind",
-    description: "Un año de competencia, creación y conexión.",
+    description,
     robots: { index: false, follow: false, noarchive: true },
-    openGraph: { title: "C3 Rewind", description: "Un año de competencia, creación y conexión.", type: "website" },
+    openGraph: { title: "C3 Rewind", description, type: "website" },
   };
 }
 

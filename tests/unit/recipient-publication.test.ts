@@ -12,16 +12,16 @@ const approvedRecipient: RecipientRecord = {
   people: [], testimonials: [], closingMessage: "Sigamos construyendo.", contactDestination: "https://example.com/contact", c3Owner: "C3 owner",
 };
 
-test("private content needs approved event evidence and a contact destination before publication", () => {
-  assert.equal(isRecipientPublishable({ ...approvedRecipient, media: [] }), false);
+test("private content can be published without unavailable artwork or event evidence", () => {
+  assert.equal(isRecipientPublishable({ ...approvedRecipient, logo: null, media: [], supportedEvents: [], enabledByEvent: [] }), true);
   assert.equal(isRecipientPublishable({ ...approvedRecipient, contactDestination: null }), false);
   assert.equal(isRecipientPublishable(approvedRecipient), true);
 });
 
 test("a new access link can only be issued after the private story is editorially approved", () => {
   assert.equal(isRecipientContentApproved({ ...approvedRecipient, tokenHash: null, active: false }), true);
-  assert.equal(isRecipientContentApproved({ ...approvedRecipient, logo: null }), false);
-  assert.equal(isRecipientContentApproved({ ...approvedRecipient, media: [{ file: "draft.webp", alt: "Pendiente", status: "pending" }] }), false);
+  assert.equal(isRecipientContentApproved({ ...approvedRecipient, logo: null }), true);
+  assert.equal(isRecipientContentApproved({ ...approvedRecipient, media: [{ file: "draft.webp", alt: "Pendiente", status: "pending" }] }), true);
 });
 
 test("empty messages and unmatched event claims cannot be published", () => {

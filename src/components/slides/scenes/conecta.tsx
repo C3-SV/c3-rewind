@@ -77,6 +77,8 @@ function Hub({ uid }: { uid: string }) {
 }
 
 function Spot({ s, idx, st, setHot }: { s: Spot; idx: number; st: string | undefined; setHot: (k: string | null) => void }) {
+  const english = useScene().recipient?.id === "mit";
+  const sub = english ? ["Workshop and institutional support", "Digital entrepreneurship", "Software and mechatronics", "Cybersecurity and community", "Awards", "C3 participation"][idx] : s.sub;
   return (
     <figure
       className={`cn-sp cn-sp--${s.shape} cn-sp--${s.g} cn-cap--${s.cap}`}
@@ -84,7 +86,7 @@ function Spot({ s, idx, st, setHot }: { s: Spot; idx: number; st: string | undef
       data-st={st}
       data-row={idx}
       tabIndex={0}
-      aria-label={`${s.plain}${s.subPlain ? `, ${s.subPlain}` : ""}. ${s.g === "t" ? "Taller" : "Ecosistema"}.`}
+      aria-label={`${s.plain}${sub ? `, ${sub}` : ""}. ${english ? (s.g === "t" ? "Workshop" : "Ecosystem") : (s.g === "t" ? "Taller" : "Ecosistema")}.`}
       style={{ "--x": s.x, "--y": s.y, "--w": s.w, "--h": s.h, "--bx": `${s.bx}%`, "--by": `${s.by}%`, "--d": `${s.d}s`, "--bob": `${6.5 + (idx % 3) * 1.3}s` } as CSSProperties}
       onPointerEnter={() => setHot(s.k)}
       onPointerLeave={() => setHot(null)}
@@ -99,26 +101,27 @@ function Spot({ s, idx, st, setHot }: { s: Spot; idx: number; st: string | undef
       </div>
       <figcaption className="cn-cap">
         <b className="cn-nm">{s.name}</b>
-        <span className="cn-sb">{s.sub}</span>
+        <span className="cn-sb">{sub}</span>
       </figcaption>
     </figure>
   );
 }
 
 export function ConectaScene() {
-  const { slide } = useScene();
+  const { slide, recipient } = useScene();
+  const english = recipient?.id === "mit";
   const uid = useId().replace(/[^a-z0-9]/gi, "");
   const [hot, setHot] = useState<string | null>(null);
   const st = (k: string) => (hot === null ? undefined : hot === k ? "on" : "off");
-  const [lead, tail] = slide.body ? slide.body.split(/\s+Porque\s+/i) : ["", ""];
+  const [lead, tail] = english ? ["We shared knowledge and joined the ecosystem.", "Talent grows when communities meet."] : slide.body ? slide.body.split(/\s+Porque\s+/i) : ["", ""];
   const punch = tail ? tail.charAt(0).toUpperCase() + tail.slice(1) : "El talento crece cuando las comunidades se encuentran.";
   const geo = SPOTS.map((s) => ({ s, ...geometry(s) }));
 
   return (
-    <article className="story-scene sc-conecta cn" data-slide-id={slide.id} aria-label={slide.title}>
+    <article className={`story-scene sc-conecta cn${english ? " is-mit" : ""}`} data-slide-id={slide.id} aria-label={slide.title}>
       <header className="cn-head">
         <div className="rv" style={{ "--d": ".2s" } as CSSProperties}><LineChip line="conecta">Conecta</LineChip></div>
-        <h1 className="cn-h"><Lines lines={["Llevamos C3", "a más", "espacios."]} delay={0.35} step={0.16} /></h1>
+        <h1 className="cn-h"><Lines lines={english ? ["We brought C3", "to more", "spaces."] : ["Llevamos C3", "a más", "espacios."]} delay={0.35} step={0.16} /></h1>
         {lead && <p className="cn-lead rv" style={{ "--d": "1.1s" } as CSSProperties}>{lead}</p>}
         <p className="cn-tag rv" style={{ "--d": "1.35s" } as CSSProperties}>{punch}</p>
       </header>
@@ -161,9 +164,9 @@ export function ConectaScene() {
 
         <div className="cn-spots">
           <span className="cn-spine" aria-hidden="true" />
-          <p className="cn-grp cn-grp--t rv" style={{ "--d": ".8s" } as CSSProperties}><i aria-hidden="true" /><Icon name="school" />Talleres</p>
+          <p className="cn-grp cn-grp--t rv" style={{ "--d": ".8s" } as CSSProperties}><i aria-hidden="true" /><Icon name="school" />{english ? "Workshops" : "Talleres"}</p>
           {SPOTS.slice(0, 3).map((s, idx) => <Spot key={s.k} s={s} idx={idx} st={st(s.k)} setHot={setHot} />)}
-          <p className="cn-grp cn-grp--e rv" style={{ "--d": "2.3s" } as CSSProperties}><i aria-hidden="true" /><Icon name="globe" />Ecosistema</p>
+          <p className="cn-grp cn-grp--e rv" style={{ "--d": "2.3s" } as CSSProperties}><i aria-hidden="true" /><Icon name="globe" />{english ? "Ecosystem" : "Ecosistema"}</p>
           {SPOTS.slice(3).map((s, idx) => <Spot key={s.k} s={s} idx={idx + 3} st={st(s.k)} setHot={setHot} />)}
         </div>
       </div>

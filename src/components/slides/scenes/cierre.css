@@ -44,7 +44,7 @@
 .cl-partner { position: absolute; left: 86%; top: 86%; translate: -50% -50%; display: grid; justify-items: center; gap: .55em; }
 .cl-partner b { width: 4.8em; height: 4.8em; border-radius: 50%; display: grid; place-items: center; overflow: hidden; background: #fff; color: var(--navy); font: 800 1.7em var(--font-montserrat, Montserrat), sans-serif; box-shadow: 0 0 0 .38em var(--navy-d), 0 0 0 .5em rgba(255,255,255,.18), 0 0 2em rgba(255,255,255,.2); }
 .cl-partner b img { width: 100%; height: 100%; object-fit: contain; padding: .5em; }
-.cl-partner i { font: 700 max(10px, .78em)/1 var(--font-montserrat, Montserrat), sans-serif; font-style: normal; letter-spacing: .14em; text-transform: uppercase; color: var(--soft); white-space: nowrap; }
+.cl-partner i { width: min(18em, 45vw); font: 700 max(10px, .78em)/1.2 var(--font-montserrat, Montserrat), sans-serif; font-style: normal; letter-spacing: .14em; text-transform: uppercase; color: var(--soft); overflow-wrap: anywhere; }
 .is-active .cl-partner { animation: rw-pop 1.1s var(--spring) 2.4s backwards; }
 
 /* ---------- the three lines, reunited ---------- */
@@ -110,6 +110,7 @@
   .cl-sec { flex: 1 1 0; justify-content: center; padding: 0 .6em; font-size: .8em; }
   .cl-social { gap: 1.2em; margin-top: .3em; }
   .cl-partner { left: 84%; top: 90%; }
+  .cl-partner i { display: none; }
   .cl-ghost { font-size: 31em; top: 12em; }
 }
 

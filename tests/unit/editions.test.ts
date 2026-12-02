@@ -28,7 +28,7 @@ test("private edition inserts its stable Tu huella slide before the team chapter
 
   assert.equal(slides.length, 14);
   assert.equal(slides[9]?.id, "huella");
-  assert.equal(slides[9]?.status, "pending");
+  assert.equal(slides[9]?.status, "approved");
 });
 
 test("disabled slides are omitted without renumbering their stable IDs", () => {

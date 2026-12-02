@@ -49,11 +49,9 @@ export function isRecipientContentApproved<T extends {
   closingMessage: string | null;
   contactDestination: string | null;
 }>(record: T): boolean {
-  return record.status === "published" && Boolean(record.logo?.trim()) &&
-    record.supportedEvents.length > 0 && record.enabledByEvent.length > 0 &&
+  return record.status === "published" &&
     record.supportedEvents.every((id) => id.trim() && record.enabledByEvent.some((event) => event.eventId === id)) &&
     record.enabledByEvent.every((event) => record.supportedEvents.includes(event.eventId) && Boolean(event.description?.trim())) &&
-    record.media.some((asset) => asset.status === "approved") &&
     Boolean(record.welcomeMessage?.trim()) && Boolean(record.closingMessage?.trim()) && Boolean(record.contactDestination?.trim());
 }
 

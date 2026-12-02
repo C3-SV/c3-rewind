@@ -12,5 +12,15 @@ export function recipientFile(): string {
 }
 
 export function readRecipientRecords() {
+  if (process.env.REWIND_RECIPIENTS_JSON !== undefined) {
+    if (process.env.REWIND_RECIPIENTS_FILE) throw new Error("Set only one recipient configuration source.");
+    let records: unknown;
+    try {
+      records = JSON.parse(process.env.REWIND_RECIPIENTS_JSON);
+    } catch {
+      throw new Error("Invalid recipient configuration JSON.");
+    }
+    return RecipientListSchema.parse(records);
+  }
   return RecipientListSchema.parse(process.env.REWIND_RECIPIENTS_FILE ? JSON.parse(readFileSync(/* turbopackIgnore: true */ recipientFile(), "utf8")) : drafts);
 }
