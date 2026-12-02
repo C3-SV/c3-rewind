@@ -43,7 +43,7 @@ export function GraciasScene() {
         </div>
         {photoUrl && thanksPhoto && (
           <figure className="gr-recipient-portrait">
-            <img src={photoUrl} alt={thanksPhoto.alt} />
+            <div className="gr-photo-reveal"><img src={photoUrl} alt={thanksPhoto.alt} /></div>
           </figure>
         )}
         {eventPhotos.length > 0 && (

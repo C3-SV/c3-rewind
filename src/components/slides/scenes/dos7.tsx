@@ -26,7 +26,7 @@ const SOON_ICONS: IconName[] = ["brief", "users"];
 function describe(title: string, body: string, status: string, index: number, soonIndex: number): Initiative {
   const lower = body.trim().toLowerCase();
   const line: LineKey = lower === "compite" ? "compite" : lower === "crea" ? "crea" : "conecta";
-  const soon = status === "pending";
+  const soon = status === "pending" || /^próximamente$/i.test(title.trim());
   let main = title.trim();
   let tag: string | undefined;
   let numeral: string | undefined;
@@ -70,6 +70,9 @@ export function Dos7Scene() {
   const { slide, edition, showDraft, recipient } = useScene();
   const poliedrica = edition === "2026" && recipient?.id === "poliedrica";
   const mit = edition === "2026" && recipient?.id === "mit";
+  const tailored = poliedrica || mit;
+  const invite = mit ? "Shall we build the next experience together?" : "¿Creamos la próxima experiencia juntos?";
+  const message = mit ? "We would love to explore an ambitious initiative with MIT and ESEN, building on our conversation and shared interest." : "Kako y equipo de Poliédrica, gracias por la confianza. Nos entusiasma seguir creando eventos juntos.";
   const m = slide.title.match(/^(\d{4})\s+(.*)$/);
   const year = m?.[1] ?? "2027";
   const rest = m?.[2] ?? slide.title;
@@ -79,10 +82,15 @@ export function Dos7Scene() {
   const prev = String(Number(year) - 1);
 
   let soonCount = 0;
-  const initiatives = (poliedrica || mit ? [] : slide.blocks)
+  const initiatives = slide.blocks
     .flatMap((b, index) => (b.type === "initiative" && visibleStatus(b.status, showDraft) ? [{ b, index }] : []))
-    .map(({ b, index }) => describe(b.title, b.body, b.status, index, b.status === "pending" ? soonCount++ : 0))
-    .sort((a, b) => LINE_ORDER[a.line] - LINE_ORDER[b.line] || Number(a.soon) - Number(b.soon));
+    .map(({ b, index }) => {
+      const initiative = describe(b.title, b.body, b.status, index, soonCount);
+      if (initiative.line === "conecta") soonCount++;
+      return initiative;
+    })
+    .sort((a, b) => LINE_ORDER[a.line] - LINE_ORDER[b.line] || Number(a.soon) - Number(b.soon))
+    .filter((initiative) => !tailored || (initiative.line === "conecta" && initiative.soon));
 
   const heading: ReactNode[] = mit ? ["Imagine what we can", <em key="l" className="d7-em">build together.</em>] : poliedrica ? ["Sigamos construyendo", <em key="l" className="d7-em">juntos.</em>] : first ? [first, <em key="l" className="d7-em">{last}</em>] : [<em key="l" className="d7-em">{last}</em>];
 
@@ -106,31 +114,40 @@ export function Dos7Scene() {
       </h1>
 
       {initiatives.length > 0 ? (
-        <ul className="d7-list" aria-label="Lo que viene en 2027">
+        <div className={`d7-agenda${tailored ? " d7-agenda--tailored" : ""}`}>
+        {tailored && <p className="d7-body rv" style={{ "--d": "3s" } as CSSProperties}>{message}</p>}
+        <ul className="d7-list" aria-label={mit ? "Opportunities for 2027" : "Lo que viene en 2027"}>
           {initiatives.map((it, i) => (
             <li
               key={it.key}
               className={`d7-it d7-it--${it.line}${it.soon ? " d7-it--soon" : ""}`}
               style={{ "--i": i } as CSSProperties}
-              aria-label={it.soon ? `${it.main}. ${it.blurb ?? ""}` : undefined}
             >
               <span className="d7-badge" aria-hidden="true">
                 {it.numeral ? <b className="d7-num">{it.numeral}</b> : <Icon name={it.icon} />}
               </span>
               <div className="d7-txt">
                 <p className="d7-line">{LINE_LABEL[it.line]}</p>
-                <h3 className="d7-name">{it.main}{it.numeral && <span className="sr-only"> {it.numeral}</span>}</h3>
+                <h3 className="d7-name">{mit ? "Coming soon" : it.main}{it.numeral && <span className="sr-only"> {it.numeral}</span>}</h3>
                 {it.tag && <p className="d7-tag">{it.tag}</p>}
-                {it.blurb && <p className="d7-blurb">{it.blurb}</p>}
+                {it.blurb && <p className="d7-blurb">{mit ? "Opportunity for organizations" : it.blurb}</p>}
                 {it.soon && <span className="d7-sil" aria-hidden="true"><i /><i /></span>}
               </div>
             </li>
           ))}
         </ul>
+        </div>
       ) : poliedrica || slide.body ? (
-        <p className="d7-body rv" style={{ "--d": "3s" } as CSSProperties}>{mit ? "We would love to explore an ambitious initiative with MIT and ESEN, building on our conversation and shared interest." : poliedrica ? "Gracias, Kako y equipo de Poliédrica, por la confianza desde el día cero. Nos entusiasma seguir imaginando propuestas, eventos y oportunidades juntos." : slide.body}</p>
+        <p className="d7-body rv" style={{ "--d": "3s" } as CSSProperties}>{tailored ? message : slide.body}</p>
       ) : null}
-      {!recipient && edition === "2026" && <aside className="d7-invite rv" style={{ "--d": `${(4.5 + Math.max(0, initiatives.length - 1) * 0.62).toFixed(2)}s` } as CSSProperties}><strong>¿Creamos la próxima experiencia juntos?</strong><span>Estamos abiertos a nuevas ideas, retos, eventos y colaboraciones.</span></aside>}
+      {edition === "2026" && (
+        <aside className="d7-invite rv" style={{ "--d": `${(4.5 + Math.max(0, initiatives.length - 1) * 0.62).toFixed(2)}s` } as CSSProperties}>
+          <strong>{recipient?.contactDestination
+            ? <a href={recipient.contactDestination}>{invite}</a>
+            : invite}</strong>
+          <span>{mit ? "We’re open to new ideas, challenges, events and collaborations." : "Estamos abiertos a nuevas ideas, retos, eventos y colaboraciones."}</span>
+        </aside>
+      )}
     </article>
   );
 }

@@ -27,19 +27,17 @@ const HALO = 52;
 
 type Kind = "copa" | "copa-col" | "copa-uni" | "htc" | "other";
 const kindOf = (id: string): Kind => (/copa.*col/i.test(id) ? "copa-col" : /copa.*uni/i.test(id) ? "copa-uni" : /copa/i.test(id) ? "copa" : /htc|hackathon|turismo/i.test(id) ? "htc" : "other");
-const EVENT: Record<Kind, { kicker: string; name: string; a: string }> = {
-  copa: { kicker: "Copa II · ESEN", name: "la Copa Salvadoreña de Programación II", a: "copa" },
-  "copa-col": { kicker: "Copa II · Colegios", name: "la Copa Salvadoreña de Programación II para colegios", a: "copa" },
-  "copa-uni": { kicker: "Copa II · Universidades", name: "la Copa Salvadoreña de Programación II para universidades", a: "copa" },
-  htc: { kicker: "HTC Vol. 1 · Key Institute", name: "el Hackathon de Turismo Creativo Vol. 1", a: "htc" },
-  other: { kicker: "Evento 2026", name: "un evento de C3", a: "other" },
+const EVENT: Record<Kind, { name: string; a: string }> = {
+  copa: { name: "Copa Salvadoreña de Programación", a: "copa" },
+  "copa-col": { name: "Copa II · Colegios", a: "copa" },
+  "copa-uni": { name: "Copa II · Universidades", a: "copa" },
+  htc: { name: "Hackathon de Turismo Creativo Vol. 1", a: "htc" },
+  other: { name: "Evento de C3", a: "other" },
 };
 const CONTRIB: Record<string, string> = {
   financial: "aporte económico", venue: "el espacio del evento", prizes: "los premios", mentors: "mentoría",
   judges: "su participación como jurado", other: "su apoyo",
 };
-const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
-
 type EvBlock = { key: string; kind: Kind; contribution: string | null; description: string | null };
 
 export function HuellaScene() {
@@ -132,7 +130,7 @@ export function HuellaScene() {
       </header>
 
       <div className="hu-evs">
-        <span className="hu-trunk" aria-hidden="true" />
+        {(blocks.length > 0 || impact.length > 0 || draftEmpty) && <span className="hu-trunk" aria-hidden="true" />}
         {impact.length > 0 && (
           <section className="hu-ev hu-ev--impact" style={D(2.2)} aria-label="Cifras de los eventos que apoyaste">
             <i className="hu-mk" aria-hidden="true" />
@@ -147,16 +145,11 @@ export function HuellaScene() {
           const quote = last ? quotes[0] : undefined;
           const d0 = 2.5 + i * 0.9;
           return (
-            <section key={b.key} className={`hu-ev hu-ev--${ev.a}`} style={D(d0)} aria-label={ev.kicker}>
+            <section key={b.key} className={`hu-ev hu-ev--${ev.a}`} style={D(d0)} aria-label={ev.name}>
               <i className="hu-mk" aria-hidden="true" />
-              <p className="hu-ek">{ev.kicker}</p>
-              <h2 className="hu-s">
-                {coorganizer ? <>{name} coorganizó <em>{ev.name}</em>.</> : <>{name} apoyó <em>{ev.name}</em>{b.contribution ? <> con <b>{b.contribution}</b></> : null}.</>}
-              </h2>
-              <dl className="hu-dl">
-                {b.description && <Row k="Su participación" icon="spark">{b.description}</Row>}
-                {last && thanks && <Row k="Gracias a" icon="heart">{thanks}</Row>}
-              </dl>
+              <h2 className="hu-s"><em>{ev.name}</em></h2>
+              <p className="hu-description">{b.description ?? (coorganizer ? `Coorganizamos esta edición con ${name}.` : `${name} apoyó el evento${b.contribution ? ` con ${b.contribution}` : ""}.`)}</p>
+              {last && thanks && <dl className="hu-dl"><Row k="Gracias a" icon="heart">{thanks}</Row></dl>}
               {quote && (
                 <blockquote className="hu-q">
                   <Icon name="quote" />

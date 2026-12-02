@@ -41,18 +41,16 @@
 .hu-evs { position: absolute; z-index: 5; left: 52.4em; top: 24.4em; width: 44.6em; height: 27.4em; padding-left: 1.8em; display: flex; flex-direction: column; justify-content: flex-start; gap: 1.9em; }
 .hu-trunk { position: absolute; left: 0; top: .2em; bottom: 0; width: 0; border-left: .08em solid rgba(154,164,224,.55); transform-origin: top; }
 
-.hu-ev { --ec: var(--cl); --ec2: var(--cl); position: relative; }
-.hu-ev--copa { --ec: var(--copa-pl); --ec2: var(--compite-l); }
-.hu-ev--htc { --ec: var(--htc-o); --ec2: #3d6cb0; }
-.hu-ev--impact { --ec: var(--crea); --ec2: var(--crea); }
-.hu-mk { position: absolute; left: -2.25em; top: .25em; width: .9em; height: .9em; border-radius: 50%; background: var(--ec); box-shadow: 0 0 0 .38em var(--navy-d), 0 0 1.4em color-mix(in srgb, var(--ec) 70%, transparent); }
-.hu-mk::after { content: ""; position: absolute; right: -.62em; bottom: -.62em; width: .6em; height: .6em; border-radius: 50%; background: var(--ec2); box-shadow: 0 0 0 .22em var(--navy-d); }
-.hu-ev--impact .hu-mk::after { display: none; }
-.hu-ek { margin-bottom: .55em; font: 700 max(10px, .85em)/1.2 var(--font-montserrat, Montserrat), sans-serif; letter-spacing: .15em; text-transform: uppercase; color: var(--ec); }
+.hu-ev { --ec: var(--cl); position: relative; }
+.hu-ev--copa { --ec: var(--copa-pl); }
+.hu-ev--htc { --ec: var(--htc-o); }
+.hu-ev--impact { --ec: var(--crea); }
+.hu-mk { position: absolute; left: -2.25em; top: .45em; width: .9em; height: .9em; border-radius: 50%; background: var(--ec); box-shadow: 0 0 0 .28em var(--navy-d); }
 .hu-s { font: 700 1.7em/1.26 var(--font-montserrat, Montserrat), sans-serif; letter-spacing: -.018em; max-width: 24em; text-wrap: balance; }
 .hu-s em { font-style: normal; color: var(--ec); }
 .hu-s b { font-weight: 800; }
 .hu--n1 .hu-s { font-size: 2.1em; }
+.hu-description { margin: .5em 0 0; max-width: 42ch; font: 400 max(13px, 1.16em)/1.5 var(--font-poppins, Poppins), sans-serif; color: #e3eaf5; }
 .hu-dl { margin: .9em 0 0; display: flex; flex-direction: column; gap: .5em; max-width: 39em; }
 .hu-row { display: grid; grid-template-columns: 9.6em 1fr; gap: .2em 1.2em; align-items: baseline; }
 .hu-row dt { display: flex; align-items: center; gap: .55em; font: 700 max(10px, .78em)/1.2 var(--font-montserrat, Montserrat), sans-serif; letter-spacing: .13em; text-transform: uppercase; color: var(--ec); white-space: nowrap; }
@@ -78,7 +76,6 @@
 .hu--dense .hu-q { margin-top: .6em; }
 .hu--dense .hu-q p { font-size: 1.02em; line-height: 1.38; }
 .hu--dense .hu-impact b { font-size: 2.3em; }
-.hu--dense .hu-ek { margin-bottom: .35em; }
 
 /* ---- motion ---- */
 .is-active .hu-photo { animation: hu-iris 1.7s var(--ease) .35s backwards; }
@@ -102,15 +99,14 @@
 
 /* ---- portrait: system on top, thread below ---- */
 @container rw (max-aspect-ratio: 1/1) {
-  .hu-sys { --S: 30em; left: 50%; translate: -50% 0; top: 5.4em; }
+  .hu-sys { --S: min(26em, 36cqh); left: 50%; translate: -50% 0; top: 5.4em; }
   .hu-svg--front .hu-thread { display: none; }
-  .hu-head { left: 2.2em; top: 37.4em; width: 32em; }
+  .hu-head { left: 2.2em; top: calc(min(26em, 36cqh) + 6.3em); width: 32em; }
   .hu-h { margin-top: .4em; font-size: 3.1em; line-height: 1.02; }
-  .hu-evs { left: 2.2em; top: 49.2em; width: 32em; height: auto; bottom: 7em; padding-left: 1.7em; gap: 1.2em; }
+  .hu-evs { left: 2.2em; right: 2.2em; top: calc(min(26em, 36cqh) + 18em); width: auto; height: auto; bottom: 7em; padding-left: 1.7em; gap: 1.35em; }
   .hu-trunk { top: .1em; }
   .hu-mk { left: -2.05em; width: .85em; height: .85em; }
   .hu-s, .hu--n1 .hu-s { font-size: 1.4em; max-width: none; }
-  .hu-ek { font-size: .9em; margin-bottom: .4em; }
   .hu-dl { margin-top: .7em; max-width: none; }
   .hu-row { grid-template-columns: 1fr; gap: .1em; }
   .hu-row dd { font-size: 1.12em; }
@@ -119,12 +115,11 @@
   .hu-impact { gap: 1.6em; }
   .hu-impact b, .hu--dense .hu-impact b { font-size: 2.3em; }
   .hu-thanks { font-size: 1.7em; }
-  .hu--dense .hu-sys { --S: 24em; top: 5em; }
-  .hu--dense .hu-head { top: 31em; }
+  .hu--dense .hu-sys { --S: min(20em, 30cqh); top: 5em; }
+  .hu--dense .hu-head { top: calc(min(20em, 30cqh) + 6em); }
   .hu--dense .hu-h { font-size: 2.6em; }
-  .hu--dense .hu-evs { top: 40.4em; gap: .9em; }
-  .hu--dense .hu-s { font-size: 1.18em; }
-  .hu--dense .hu-ek { margin-bottom: .2em; }
+  .hu--dense .hu-evs { top: calc(min(20em, 30cqh) + 15.8em); gap: 1.25em; }
+  .hu--dense .hu-s { font-size: 1.3em; }
   .hu--dense .hu-dl { margin-top: .35em; }
   .hu--dense .hu-row { grid-template-columns: 7em 1fr; gap: .8em; }
   .hu--dense .hu-row dd, .hu--dense .hu-q p { font-size: .98em; }
