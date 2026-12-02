@@ -171,7 +171,7 @@ test("general stage fills wide screens and offers downloadable artwork on demand
   await page.getByRole("button", { name: "Arte para compartir" }).click();
   await expect(page.getByAltText(/C3 Rewind 2026/)).toBeVisible();
   const download = page.waitForEvent("download");
-  await page.getByRole("link", { name: "Descargar arte" }).click();
+  await page.getByRole("link", { name: "Descargar imagen" }).click();
   expect((await download).suggestedFilename()).toBe("c3-rewind-2026.png");
 });
 

@@ -11,5 +11,5 @@ test("closing actions stay in one row and artwork can be downloaded", async ({ p
   expect(boxes.every(b => b !== null)).toBeTruthy();
   expect(Math.max(...boxes.map(b => b!.y)) - Math.min(...boxes.map(b => b!.y))).toBeLessThan(5);
   await share.click();
-  await expect(bar.getByRole('link', { name: 'Descargar arte' })).toHaveAttribute('download', 'c3-rewind-2026.png');
+  await expect(bar.getByRole('link', { name: 'Descargar imagen' })).toHaveAttribute('download', 'c3-rewind-2026.png');
 });
