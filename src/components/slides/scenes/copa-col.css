@@ -94,3 +94,13 @@
 }
 
 @container rw (min-aspect-ratio: 1/1) { .cc-foot { padding-top: 3.2em; } }
+
+@container rw (min-aspect-ratio: 1/1) {
+  .sc-copa-col .cc-meta { display: grid; grid-template-columns: 10em minmax(0, 1fr); gap: 1.4em; align-items: start; margin-top: 1.4em; width: 100%; }
+  .sc-copa-col .cc-facts { margin-top: .1em; }
+  .sc-copa-col .ck-podium { margin-top: 0; }
+  .sc-copa-col .ck-podium h2 { font-size: 1.3em; }
+  .sc-copa-col .ck-podium li { font-size: 1.1em; }
+  .sc-copa-col .cc-foot { padding-top: 4.2em; }
+}
+@container rw (max-aspect-ratio: 1/1) { .sc-copa-col .cc-meta { display: contents; } }

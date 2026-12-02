@@ -11,7 +11,6 @@
 .cu-sbl { height: .86em; font: 900 9.6em/1 var(--font-montserrat, Montserrat), sans-serif; letter-spacing: -.05em; color: var(--compite-l); opacity: .055; }
 .cu-d { flex: none; width: 1.6em; aspect-ratio: 1; border-radius: 50%; border: .12em solid rgba(255,255,255,.08); }
 .cu-d.is-s { background: var(--dc); border-color: var(--dc); opacity: .16; }
-.cu-sbnote { position: absolute; left: 9em; bottom: 1.6em; font: 500 max(10px, .72em) var(--font-poppins, Poppins), sans-serif; color: var(--soft); opacity: .6; }
 
 /* ---- protagonist photo: bleeds off the left edge, notched by two nodes ---- */
 .cu-frame { grid-area: photo; position: relative; z-index: 1; }
@@ -63,7 +62,6 @@
   .cu-sb { -webkit-mask: linear-gradient(180deg, #000 0, #000 7%, transparent 11%); mask: linear-gradient(180deg, #000 0, #000 7%, transparent 11%); }
   .cu-sbl { font-size: 5em; height: .84em; opacity: .055; }
   .cu-copy::before { display: none; }
-  .cu-sbnote { display: none; }
   .cu-copy { display: contents; }
   .cu-eyebrow { order: 1; margin-bottom: .6em; }
   .cu-kicker { order: 2; margin-bottom: 1em; }

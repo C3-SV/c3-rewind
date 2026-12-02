@@ -32,7 +32,6 @@ export function CopaUniScene() {
             ))}
           </div>
         ))}
-        {showDraft && <span className="cu-sbnote">Marcador: lenguaje gráfico, no son resultados</span>}
       </div>
 
       {/* protagonist photo */}
