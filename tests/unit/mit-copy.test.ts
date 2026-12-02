@@ -25,7 +25,9 @@ test("MIT translations preserve slide identity and leave the general edition unc
 
 test("MIT share art invites collaboration rather than claiming sponsorship", async () => {
   const words: string[] = [];
-  const ctx = { fillStyle: "", font: "", strokeStyle: "", lineWidth: 0, fillRect() {}, beginPath() {}, arc() {}, stroke() {}, fillText(value: string) { words.push(value); }, measureText(value: string) { return { width: value.length * 20 }; } };
+  const gradient = { addColorStop() {} };
+  const base: Record<string, unknown> = { fillText(value: string) { words.push(value); }, measureText(value: string) { return { width: value.length * 20 }; }, createLinearGradient: () => gradient, createRadialGradient: () => gradient };
+  const ctx = new Proxy(base, { get: (target, key: string) => (key in target ? target[key] : () => {}), set: () => true });
   const canvas = { width: 0, height: 0, getContext: () => ctx, toBlob: (callback: (blob: Blob) => void) => callback(new Blob(["png"])) };
   const original = globalThis.document;
   Object.defineProperty(globalThis, "document", { configurable: true, value: { fonts: { load: async () => [] }, createElement: () => canvas } });
