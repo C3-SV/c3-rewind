@@ -3,7 +3,7 @@
 import "./cierre.css";
 import type { CSSProperties, ReactNode } from "react";
 import { OC, polar } from "../../motion/orbit-geometry.ts";
-import { Icon, LineChip, monogram } from "../primitives.tsx";
+import { Icon, LineChip } from "../primitives.tsx";
 import { useScene } from "../scene-context.tsx";
 import { ShareArt } from "./share-art.tsx";
 import { splitClosingMessage } from "../../../lib/closing-message.ts";
@@ -52,6 +52,9 @@ function Symbol() {
   );
 }
 
+/** "ESEN — Escuela Superior…" → the short brand on top, the long name quietly underneath. */
+const brandName = (full: string) => { const [main, ...rest] = full.split(/\s+—\s+/); return { main, sub: rest.join(" — ") }; };
+
 function emphasizeYear(title: string): ReactNode[] {
   const words = title.split(" ");
   const first = words.shift() ?? "";
@@ -75,14 +78,17 @@ export function CierreScene() {
     <article className="story-scene sc-cierre" data-slide-id={slide.id} aria-label={title}>
       {!general2026 && <div className="cl-ghost" aria-hidden="true">2027</div>}
 
-      <div className="cl-sym">
-        <span className="cl-glow" aria-hidden="true" />
-        <Symbol />
+      <div className="cl-brand">
+        <div className="cl-sym">
+          <span className="cl-glow" aria-hidden="true" />
+          <Symbol />
+        </div>
         {recipient && (
-          <span className="cl-partner" role="img" aria-label={mit ? recipient.commercialName : `Aliado: ${recipient.commercialName}`} title={recipient.commercialName}>
-            <b>{partnerLogo ? <img src={partnerLogo} alt="" /> : monogram(recipient.commercialName)}</b>
-            <i>{recipient.commercialName}</i>
-          </span>
+          <p className="cl-x rv-r" style={{ "--d": "2.3s" } as CSSProperties} aria-label={`C3 × ${recipient.commercialName}`}>
+            <span className="cl-x__sign" aria-hidden="true">×</span>
+            <strong aria-hidden="true">{brandName(recipient.commercialName).main}</strong>
+            {brandName(recipient.commercialName).sub && <small aria-hidden="true">{brandName(recipient.commercialName).sub}</small>}
+          </p>
         )}
       </div>
 

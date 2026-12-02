@@ -29,9 +29,9 @@
 .sc-portada .pt-co { display: inline-flex; align-items: center; height: 4em; }
 .sc-portada .pt-co--logo { background: #fff; border-radius: 1.2em; padding: .5em 1.3em; }
 .sc-portada .pt-co--logo img { height: 100%; width: auto; max-width: 11em; object-fit: contain; }
-.sc-portada .pt-co--mono { gap: .9em; }
-.sc-portada .pt-co--mono i { width: 4em; height: 4em; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--navy); font: 800 1.45em/1 var(--font-montserrat, Montserrat), sans-serif; font-style: normal; letter-spacing: -.02em; box-shadow: 0 0 0 .22em var(--navy), 0 0 0 .3em rgba(255,255,255,.4); }
-.sc-portada .pt-co--mono b { font: 700 1.05em/1.2 var(--font-montserrat, Montserrat), sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #fff; max-width: 9em; }
+.sc-portada .pt-co--name { flex-direction: column; align-items: flex-start; justify-content: center; height: auto; gap: .15em; }
+.sc-portada .pt-co--name b { font: 800 3.9em/1 var(--font-montserrat, Montserrat), sans-serif; letter-spacing: -.035em; color: #fff; max-width: 11em; overflow-wrap: anywhere; }
+.sc-portada .pt-co--name small { font: 600 .95em/1.25 var(--font-poppins, Poppins), sans-serif; color: var(--soft); max-width: 24em; }
 
 .sc-portada .pt-hero { align-self: center; display: flex; flex-direction: column; align-items: flex-start; padding-bottom: 1em; }
 .sc-portada .pt-kicker { display: inline-flex; align-items: center; gap: .9em; color: var(--crea-t); margin: 0 0 .5em .35em; }
@@ -80,8 +80,7 @@
   .sc-portada .pt-x { font-size: 1.4em; }
   .sc-portada .pt-co { height: 3.2em; }
   .sc-portada .pt-co--logo { padding: .4em 1em; }
-  .sc-portada .pt-co--mono i { width: 3.2em; height: 3.2em; font-size: 1.2em; }
-  .sc-portada .pt-co--mono b { font-size: .85em; max-width: 7em; }
+  .sc-portada .pt-co--name b { font-size: 2.6em; max-width: 8em; }
   .sc-portada .pt-hero { align-self: center; padding-bottom: .5em; }
   .sc-portada .pt-kicker { font-size: .95em; }
   .sc-portada .pt-year { flex-direction: column; font-size: min(20.5em, 27.5cqh); line-height: .84; margin-left: -.04em; }

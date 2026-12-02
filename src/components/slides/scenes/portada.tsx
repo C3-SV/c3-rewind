@@ -2,7 +2,7 @@
 
 import "./portada.css";
 import { Fragment, useState, type CSSProperties } from "react";
-import { Icon, Photo, monogram, type Tone } from "../primitives.tsx";
+import { Icon, Photo, type Tone } from "../primitives.tsx";
 import { useScene } from "../scene-context.tsx";
 import { mitCopy } from "../../../content/2026/mit-copy.ts";
 
@@ -95,13 +95,13 @@ export function PortadaScene() {
             <span className="pt-x" aria-hidden="true">×</span>
             {partnerLogo
               ? <span className="pt-co pt-co--logo"><img src={partnerLogo} alt={name} /></span>
-              : <span className="pt-co pt-co--mono"><i aria-hidden="true">{monogram(name)}</i><b>{name}</b></span>}
+              : <span className="pt-co pt-co--name"><b>{name.split(/\s+—\s+/)[0]}</b>{/\s—\s/.test(name) && <small>{name.split(/\s+—\s+/).slice(1).join(" — ")}</small>}</span>}
           </header>
         )}
 
         <div className="pt-hero">
           <p className="kicker pt-kicker rv" style={{ "--d": ".22s" } as CSSProperties}>
-            <i className="pt-dot" aria-hidden="true" />C3 Rewind{recipient ? <span className="pt-for"> · {mit ? "For" : "Para"} {name}</span> : null}
+            <i className="pt-dot" aria-hidden="true" />C3 Rewind{recipient ? <span className="pt-for"> · {mit ? "For" : "Para"} {name.split(/\s+—\s+/)[0]}</span> : null}
           </p>
           <h1 className="pt-year" aria-label={slide.title}>
             {["20", "26"].map((pair, g) => (
