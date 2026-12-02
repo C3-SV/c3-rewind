@@ -28,11 +28,11 @@ const FRAMES: Frame[] = [
   { slot: "htc3", label: "HTC · presentaciones", tone: "crea", w: 11, h: 12, y: 0.5, shape: "arch" },
   { slot: "copa3", label: "Copa · colegios", tone: "copa", w: 17, h: 10.5, y: 2, shape: "round" },
   { slot: "htc5", label: "HTC · reconocimientos", tone: "htc", w: 15, h: 10, y: 2, shape: "round" },
-  { slot: "portadaExtra1", label: "Ceremonia de la Copa universitaria", tone: "navy", w: 16, h: 10.5, y: 1.5, shape: "round" },
-  { slot: "portadaExtra2", label: "Mesa de honor de la Copa universitaria", tone: "navy", w: 16, h: 10.5, y: 1.5, shape: "round" },
-  { slot: "portadaExtra3", label: "Jurado del hackathon", tone: "navy", w: 16, h: 10.5, y: 1.5, shape: "round" },
-  { slot: "portadaExtra4", label: "Mención de honor del hackathon", tone: "navy", w: 16, h: 10.5, y: 1.5, shape: "round" },
-  { slot: "portadaExtra5", label: "Presentación de equipo en el hackathon", tone: "navy", w: 16, h: 10.5, y: 1.5, shape: "round" },
+  { slot: "portadaExtra1", label: "Ceremonia de la Copa universitaria", tone: "compite", w: 17, h: 10.6, y: 1.2, shape: "round", bite: { line: "compite", x: 94, y: 9, size: 3.4 } },
+  { slot: "portadaExtra2", label: "Mesa de honor de la Copa universitaria", tone: "copa", w: 11, h: 12.2, y: 0.3, shape: "arch" },
+  { slot: "portadaExtra3", label: "Jurado del hackathon", tone: "conecta", w: 16.4, h: 10.4, y: 2.6, shape: "round", bite: { line: "conecta", x: 6, y: 92, size: 3.2 } },
+  { slot: "portadaExtra4", label: "Mención de honor del hackathon", tone: "crea", w: 10.8, h: 10.8, y: 1.4, shape: "circle", bite: { line: "crea", x: 84, y: 16, size: 3 } },
+  { slot: "portadaExtra5", label: "Presentación de equipo en el hackathon", tone: "htc", w: 11.6, h: 12.2, y: 0.4, shape: "arch-down" },
 ];
 
 const RADIUS: Record<Frame["shape"], string | undefined> = {
