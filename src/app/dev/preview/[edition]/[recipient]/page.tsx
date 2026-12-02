@@ -25,7 +25,7 @@ export default async function DevelopmentPreview({ params, searchParams }: { par
   if (exportMode && (!isEditionPublishable(edition, view) || (company && !isRecipientContentApproved(company)))) notFound();
   const content = presentationContent(edition, view, !exportMode);
 
-  if (query.live === "1" && !exportMode) return <RewindPlayer slides={content.slides} edition={year} photos={content.photos} recipient={company ? recipientPresentation(company) : undefined} isDevelopment isReviewPreview />;
+  if (query.live === "1" && !exportMode) return <RewindPlayer slides={content.slides} edition={year} photos={content.photos} recipient={company ? recipientPresentation(company) : undefined} isDevelopment isReviewPreview pdfHref={`/dev/preview/${year}/${id}/pdf`} />;
 
   return (
     <StaticDeck

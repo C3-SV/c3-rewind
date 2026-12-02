@@ -33,15 +33,13 @@
   .sc-gracias .gr-photo { left: 76%; top: 80%; translate: -50% -50%; width: 44cqw; }
 }
 
-/* Keep the visual in its own column, clear of the copy and navigation. */
+/* ===== recipient version: the thank-you stage (frame + orbit + "bites"), warm and a little playful ===== */
 .sc-gracias.is-company {
   display: grid;
-  align-content: center;
-  justify-items: start;
-  padding: 6em max(5em, calc((100cqw - 90em) / 2));
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   align-items: center;
-  gap: 5em;
+  gap: 3em;
+  padding: 6em max(5em, calc((100cqw - 90em) / 2));
 }
 .gr-recipient-copy { min-width: 0; max-width: 60em; }
 .gr-recipient-title {
@@ -57,73 +55,72 @@
   color: #dfe7f3;
   font: 400 clamp(14px, 1.65em, 24px)/1.48 var(--font-poppins, Poppins), sans-serif;
 }
-.gr-recipient-logo { display: block; margin-top: 1.3em; width: 8em; height: 3.6em; padding: .45em; background: white; border-radius: .45em; object-fit: contain; }
-.gr-recipient-portrait { position: relative; isolation: isolate; width: 100%; margin: 0; }
-.gr-recipient-portrait::before, .gr-event-orbit::before {
-  content: "";
-  position: absolute;
-  inset: -2.2em -1.65em;
-  background: radial-gradient(circle, var(--conecta-l) 0 .09em, transparent .12em) 0 0 / 1em 1em;
-  mask-image: radial-gradient(ellipse, #000 52%, transparent 84%);
-  opacity: .68;
-  pointer-events: none;
-  z-index: -1;
-}
-.gr-recipient-portrait img { display: block; width: 100%; max-height: 50cqh; border-radius: .8em; object-fit: contain; }
-.is-active .gr-recipient-portrait::before, .is-active .gr-event-orbit::before { animation: gr-dots-arrive 1.15s var(--out) .18s backwards; }
-.is-active .gr-photo-reveal { animation: gr-photo-arrive 1.4s var(--out) .55s backwards; }
-.is-active .gr-recipient-portrait img { animation: gr-photo-drift 7s ease-in-out 1.7s infinite alternate; }
-@keyframes gr-photo-arrive {
-  from { opacity: .18; clip-path: circle(3% at 66% 52%); transform: scale(.92); }
-  to { opacity: 1; clip-path: circle(85% at 66% 52%); }
-}
-@keyframes gr-dots-arrive { from { opacity: 0; transform: translateY(1.2em) scale(.88); } }
-@keyframes gr-photo-drift { to { transform: translateY(-.65em) scale(1.025); } }
+.gr-sign { display: flex; align-items: center; flex-wrap: wrap; gap: .6em 1em; margin-top: 1.5em; font: 600 1.2em/1.2 var(--font-poppins, Poppins), sans-serif; color: var(--crea-t); }
+.gr-sign .ic { width: 1.35em; height: 1.35em; color: var(--crea); }
+.is-active .gr-sign .ic { animation: gr-beat 2.4s ease-in-out 1.8s infinite; transform-origin: center; }
+.gr-recipient-logo { display: block; margin-left: .4em; width: 7em; height: 3.2em; padding: .4em; background: white; border-radius: .45em; object-fit: contain; }
+@keyframes gr-beat { 0%, 100% { transform: scale(1); } 12% { transform: scale(1.28); } 24% { transform: scale(1); } 36% { transform: scale(1.18); } 50% { transform: scale(1); } }
 
-.gr-event-orbit {
-  --ring: 19em;
-  --thumb: 9.4em;
-  position: relative;
-  isolation: isolate;
-  justify-self: center;
-  width: calc(var(--ring) + var(--thumb));
-  aspect-ratio: 1;
+.gr-stage { --px: 0; --py: 0; position: relative; isolation: isolate; justify-self: center; width: min(100%, 46em); aspect-ratio: 1; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.gr-stage > * { position: absolute; transition: translate .55s var(--out); }
+
+/* depth: layers drift against the pointer at different rates */
+.gr-dots { inset: -6%; z-index: -3; translate: calc(var(--px) * 1.4em) calc(var(--py) * 1.4em);
+  background: radial-gradient(circle, var(--conecta-l) 0 .09em, transparent .12em) 0 0 / 1em 1em;
+  mask-image: radial-gradient(circle, #000 38%, transparent 72%); opacity: .55; }
+.gr-ring { border-radius: 50%; z-index: -2; translate: calc(var(--px) * 1.1em) calc(var(--py) * 1.1em); }
+.gr-ring--a { inset: 3%; border: 1px solid rgba(154, 164, 224, .42); }
+.gr-ring--b { inset: 14%; border: 1px dashed rgba(255, 255, 255, .24); }
+.gr-orbit { border-radius: 50%; z-index: -1; translate: calc(var(--px) * 1.1em) calc(var(--py) * 1.1em); }
+.gr-orbit i { position: absolute; top: 0; left: 50%; width: 1.9em; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: var(--crea); box-shadow: 0 0 0 .4em var(--navy-d); }
+.gr-orbit--1 { inset: 3%; rotate: 20deg; }
+.gr-orbit--2 { inset: 14%; rotate: 200deg; } .gr-orbit--2 i { background: var(--compite-l); width: 1.4em; }
+.gr-orbit--3 { inset: -3%; rotate: 110deg; } .gr-orbit--3 i { background: var(--conecta-l); width: 1.1em; }
+
+.gr-frame { left: 21%; top: 8%; width: 58%; aspect-ratio: 4 / 5; margin: 0; z-index: 1; rotate: -2.5deg; translate: calc(var(--px) * -1em) calc(var(--py) * -1em); }
+.gr-frame__plate { inset: 0; z-index: -1; border-radius: 50em 50em 1.2em 1.2em; background: linear-gradient(160deg, var(--conecta) 0%, var(--compite) 100%); rotate: 7deg; translate: 1.6em .8em; opacity: .95; }
+.gr-frame__in { position: absolute; inset: 0; overflow: hidden; border-radius: 50em 50em 1.2em 1.2em; background: var(--navy); box-shadow: 0 2em 4.5em rgba(4, 10, 24, .5), 0 0 0 .28em rgba(255, 255, 255, .16); }
+.gr-frame__in img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; opacity: 0; transition: opacity 1.2s ease; }
+.gr-frame__in img.is-on, .gr-frame__in img:only-child { opacity: 1; }
+.gr-frame__in img.is-on { animation: gr-ken 5.2s ease-out both; }
+
+/* the "bites": C3 and the partner seated on the frame, like the isotipo's nodes */
+.gr-node { z-index: 3; width: 20%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; display: grid; place-items: center; box-shadow: 0 0 0 .5em var(--navy-d), 0 0 0 .6em rgba(255, 255, 255, .22), 0 1.2em 2.8em rgba(5, 12, 28, .45); }
+.gr-node--c3 { left: 66%; top: 5%; background: #101830; translate: calc(var(--px) * 1.6em) calc(var(--py) * 1.6em); }
+.gr-node--c3 img { width: 100%; height: 100%; }
+.gr-node--co { left: 11%; top: 66%; background: #fff; color: var(--navy); translate: calc(var(--px) * 1.6em) calc(var(--py) * 1.6em); }
+.gr-node--co img { width: 76%; height: 76%; object-fit: contain; }
+.gr-node--co b { font: 800 2.4em/1 var(--font-montserrat, Montserrat), sans-serif; letter-spacing: -.03em; }
+
+/* tap burst */
+.gr-spark { z-index: 9; width: .9em; height: .9em; margin: -.45em 0 0 -.45em; border-radius: 50%; pointer-events: none; animation: gr-spark 1.15s var(--out) forwards; }
+.gr-spark--0 { background: var(--crea); } .gr-spark--1 { background: var(--compite-l); } .gr-spark--2 { background: var(--conecta-l); } .gr-spark--3 { background: #fff; }
+@keyframes gr-spark { from { opacity: 1; transform: rotate(var(--a)) translateX(0) scale(1); } to { opacity: 0; transform: rotate(var(--a)) translateX(7em) scale(.2); } }
+@keyframes gr-ken { from { transform: scale(1.1); } to { transform: scale(1); } }
+@keyframes gr-float { from { transform: translateY(.4em); } to { transform: translateY(-.5em); } }
+
+/* motion (resolves to the final frame when static / reduced) */
+.is-active .gr-photo-reveal { animation: gr-photo-arrive 1.4s var(--out) .55s backwards; }
+.is-active .gr-frame { animation: gr-float 7s ease-in-out 1.8s infinite alternate; }
+.is-active .gr-frame__plate { animation: gr-plate 1.2s var(--out) .45s backwards; }
+.is-active .gr-dots { animation: gr-dots-arrive 1.15s var(--out) .18s backwards; }
+.is-active .gr-ring--a, .is-active .gr-ring--b { animation: gr-ring-in 1.2s var(--out) .3s backwards; }
+.is-active .gr-orbit { animation: rw-spin 46s linear infinite; }
+.is-active .gr-orbit--2 { animation-duration: 62s; animation-direction: reverse; }
+.is-active .gr-orbit--3 { animation-duration: 80s; }
+.is-paused .gr-orbit, .is-paused .gr-frame { animation-play-state: paused; }
+@keyframes gr-photo-arrive {
+  from { opacity: .18; clip-path: circle(3% at 50% 60%); transform: scale(.92); }
+  to { opacity: 1; clip-path: circle(90% at 50% 60%); }
 }
-.gr-event-track {
-  position: absolute;
-  inset: calc(var(--thumb) / 2);
-  border: 1px solid rgba(201, 217, 245, .26);
-  border-radius: 50%;
-}
-.gr-event-position {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: var(--thumb);
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  transform: rotate(var(--angle)) translateX(calc(var(--ring) / 2)) rotate(calc(-1 * var(--angle)));
-}
-.gr-event-position img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border: .18em solid #b1c6e8;
-  border-radius: 50%;
-  box-shadow: 0 .6em 1.6em rgba(4, 10, 24, .35);
-}
-.is-active .gr-event-track, .is-active .gr-event-position img { animation: rw-spin 32s linear infinite; }
-.is-active .gr-event-position img { animation-direction: reverse; }
+@keyframes gr-plate { from { opacity: 0; translate: -.8em 0; } }
+@keyframes gr-ring-in { from { opacity: 0; scale: .8; } }
+@keyframes gr-dots-arrive { from { opacity: 0; scale: .88; } }
 
 @container rw (max-aspect-ratio: 1/1) {
-  .sc-gracias.is-company {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.8em;
-    padding: 7em 2.7em 7.2em;
-  }
+  .sc-gracias.is-company { grid-template-columns: minmax(0, 1fr); gap: 1.4em; padding: 6.4em 2.7em 7em; }
   .gr-recipient-title { font-size: clamp(32px, 5.1em, 60px); }
-  .gr-recipient-message { font-size: clamp(14px, 1.36em, 19px); }
-  .gr-recipient-portrait img { max-height: min(29cqh, 45cqw); object-position: left center; }
-  .gr-event-orbit { --ring: min(10em, 17cqh); --thumb: min(5.6em, 10cqh); }
+  .gr-recipient-message { font-size: clamp(14px, 1.3em, 19px); }
+  .gr-sign { margin-top: 1em; font-size: 1em; }
+  .gr-stage { width: min(100%, 36cqh, 34em); }
 }

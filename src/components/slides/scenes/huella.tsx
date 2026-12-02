@@ -1,7 +1,8 @@
 "use client";
 
-import { useId, type CSSProperties, type ReactNode } from "react";
-import { Icon, Lines, LineChip, Pending, Photo, monogram } from "../primitives.tsx";
+import { useId, useMemo, useState, type CSSProperties, type ReactNode } from "react";
+import { Icon, Lines, LineChip, Pending, monogram } from "../primitives.tsx";
+import { pickMoments } from "./moments.ts";
 import { useScene } from "../scene-context.tsx";
 import "./huella.css";
 
@@ -42,6 +43,7 @@ type EvBlock = { key: string; kind: Kind; contribution: string | null; descripti
 
 export function HuellaScene() {
   const { slide, recipient, partnerLogo, pdfHref, showDraft } = useScene();
+  const [shift, setShift] = useState(0);
   const mit = recipient?.id === "mit";
   const team = recipient?.id === "equipo-c3";
   const coorganizer = recipient?.id === "poliedrica";
@@ -65,8 +67,13 @@ export function HuellaScene() {
   const quotes = (recipient?.testimonials ?? []).filter((t) => t.permission && t.text.trim());
   const people = (recipient?.people ?? []).filter((p) => p.name.trim());
   const thanks = people.slice(0, 4).map((p) => p.name).join(", ");
-  const heroMedia = approvedMedia[0];
-  const satellites = approvedMedia.slice(1, 3);
+  // collage: the recipient's own approved photos first, then moments from the events they supported (never the team photo)
+  const moments = useMemo(() => {
+    const own = approvedMedia.map((m) => ({ src: mediaUrl(m.file), es: m.alt, en: m.alt }));
+    return [...own, ...pickMoments(recipient, 3)].slice(0, 3);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [recipient, pdfHref]);
+  const lead = moments[(moments.length - (shift % moments.length)) % moments.length];
 
   const dense = blocks.length > 1 || (blocks.length === 1 && impact.length > 0 && quotes.length > 0);
   const nBlocks = Math.max(1, blocks.length);
@@ -90,30 +97,20 @@ export function HuellaScene() {
           </g>
         </svg>
 
-        <div className="hu-photo" style={D(0.35)}>
-          {heroMedia ? (
-            <div className="ph ph--c ph--clean" data-tone="conecta"><img src={mediaUrl(heroMedia.file)} alt={heroMedia.alt} /></div>
-          ) : (
-            <Photo slot="comunidad" label={mit ? "C3 community" : "Comunidad C3"} tone="conecta" circle />
-          )}
+        <div className="hu-coll">
+          {moments.map((m, i) => (
+            <button type="button" key={m.src} className="hu-cp" data-s={(i + shift) % 3} style={D(0.45 + i * 0.25)} onClick={() => setShift((n) => n + 1)} aria-label={mit ? `Show ${m.en} up front` : `Ver al frente: ${m.es}`}>
+              <img src={m.src} alt="" loading={i ? "lazy" : undefined} />
+            </button>
+          ))}
         </div>
 
         <svg className="hu-svg hu-svg--front" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
-          <circle className="hu-r hu-r--in draw" pathLength={1} style={D(0.9)} cx="200" cy="200" r="86" />
           <path className="hu-link draw" pathLength={1} style={D(1.5)} d={arc(ORB, -NODE_DEG, NODE_DEG)} />
           <circle className="hu-spark" cx={M.x} cy={M.y} r="7" />
           <circle className="hu-spark-p" cx={M.x} cy={M.y} r="7" />
           <path className="hu-thread draw" pathLength={1} style={D(2.0)} d={`M${M.x} ${M.y}H${M.x + 104}`} />
         </svg>
-
-        {satellites.map((m, i) => {
-          const p = pt(176, i === 0 ? 205 : 150);
-          return (
-            <div key={m.file} className="hu-sat rv-s" style={{ left: `${(p.x / 400) * 100}%`, top: `${(p.y / 400) * 100}%`, ...D(2.4 + i * 0.3) }}>
-              <div className="ph ph--c ph--clean" data-tone="conecta"><img src={mediaUrl(m.file)} alt={m.alt} loading="lazy" /></div>
-            </div>
-          );
-        })}
 
         {/* the pair: C3 isotipo + empresa, seated on the aperture nodes */}
         <div className="hu-pair hu-pair--c3 rv-s" style={{ left: `${(A.x / 400) * 100}%`, top: `${(A.y / 400) * 100}%`, ...D(1.0) }}>
@@ -122,6 +119,11 @@ export function HuellaScene() {
         <div className="hu-pair hu-pair--co rv-s" style={{ left: `${(B.x / 400) * 100}%`, top: `${(B.y / 400) * 100}%`, ...D(1.25) }}>
           {partnerLogo ? <img src={partnerLogo} alt={name} /> : <b aria-label={name}>{mono}</b>}
         </div>
+        {lead && (
+          <button type="button" className="hu-cap rv" style={D(1.8)} onClick={() => setShift((n) => n + 1)}>
+            <span key={lead.src}>{mit ? lead.en : lead.es}</span><Icon name="restart" />
+          </button>
+        )}
       </div>
 
       <header className="hu-head">
@@ -172,6 +174,10 @@ export function HuellaScene() {
               <Row k="Gracias a" icon="heart"><Pending>nombres</Pending></Row>
             </dl>
           </section>
+        )}
+
+        {!dense && blocks.length > 0 && (
+          <p className="hu-ev hu-warm" style={D(2.5 + nBlocks * 0.9 + 0.4)}><Icon name="heart" />{`Gracias, ${name}. Esto no se construye solo.`}</p>
         )}
 
         {!draftEmpty && blocks.length === 0 && (
