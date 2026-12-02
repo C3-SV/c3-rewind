@@ -9,8 +9,8 @@ export function ShareArt({ name, mit = false }: { name?: string; mit?: boolean }
   const [error, setError] = useState(false);
 
   const caption = mit
-    ? "Imagine what we could build together. #C3Rewind2026 c3.com.sv"
-    : name ? "Este 2026 apostamos por el talento salvadoreño junto a C3. #C3Rewind2026 c3.com.sv" : "Este 2026 C3 compitió, creó y conectó. Vamos por más. #C3Rewind2026 c3.com.sv";
+    ? "Imagine what we could build together. #C3Rewind2026 rewind.c3.com.sv"
+    : name ? "Este 2026 apostamos por el talento salvadoreño junto a C3. #C3Rewind2026 rewind.c3.com.sv" : "Este 2026 C3 compitió, creó y conectó. Vamos por más. #C3Rewind2026 rewind.c3.com.sv";
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
