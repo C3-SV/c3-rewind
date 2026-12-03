@@ -42,6 +42,7 @@
 
 /* "C3 × brand": the isotipo keeps its own animation, sitting a little left of centre; the brand name arrives beside it */
 .cl-brand { display: flex; align-items: center; justify-content: center; gap: 3.4em; padding-right: 10em; }
+.is-general .cl-brand { padding-right: 0; }
 .sc-cierre.cl--co { --sym: 19.8em; }
 .cl-x { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .3em; max-width: 38em; text-align: left; }
 .cl-x__sign { font: 600 3em/1 var(--font-montserrat, Montserrat), sans-serif; color: var(--crea-t); }
@@ -127,8 +128,35 @@
 .cl-actions > .share-art { margin: 0 0 .6em; }
 
 .cl-bar > .share-art { margin: 0; }
+
+/* Qudox's longer invitation needs room for the action bar at every aspect ratio. */
+.sc-cierre.cl--qudox {
+  --sym: min(14em, 22cqh);
+  padding: max(4em, 7cqh) 2em 0;
+}
+.cl--qudox .cl-brand { gap: 2em; padding-right: 0; }
+.cl--qudox .cl-chips { margin-top: min(1.3em, 2cqh); }
+.cl--qudox .cl-h { max-width: 22em; font-size: min(3.4em, 5cqh); line-height: 1.08; text-wrap: balance; }
+.cl--qudox .cl-h .ln.cl-ln { padding: .08em .04em; }
+.cl--qudox .cl-msg { max-width: 54em; font-size: min(1.22em, 2cqh); margin-top: .55em; }
+.cl--qudox .cl-actions { margin-top: .8em; }
+@container rw (max-aspect-ratio: 1/1) {
+  .sc-cierre.cl--qudox { --sym: min(11em, 17cqh); padding-top: max(5.5em, 8cqh); }
+  .cl--qudox .cl-h { max-width: 12em; font-size: min(2.5em, 4.2cqh); }
+  .cl--qudox .cl-msg { max-width: 28em; font-size: max(13px, min(1.05em, 2cqh)); padding: 0 1em; }
+  .cl--qudox .cl-social { display: none; }
+  .cl--qudox .cl-actions { width: 100%; padding: 0 1.5em; }
+  .cl--qudox .cl-bar { max-width: 100%; flex-wrap: wrap; justify-content: center; border-radius: 1.5em; }
+  .cl--qudox .cl-bar .cl-go, .cl--qudox .cl-bar .cl-sec { font-size: max(10px, .65em); padding: 0 .8em; letter-spacing: .04em; }
+}
 @container rw (max-aspect-ratio: 3/5) {
   .cl-bar { flex-wrap: nowrap; }
   .cl-bar > .share-art { flex: 1 1 auto; min-width: 0; }
   .cl-bar .cl-go, .cl-bar .cl-sec { width: auto; padding: 0 .55em; font-size: max(9px, .65em); letter-spacing: 0; }
+  .sc-cierre.cl--qudox { --sym: min(8em, 13cqh); padding-top: 5em; }
+  .cl--qudox .cl-brand { gap: 0; }
+  .cl--qudox .cl-chips { margin-top: .5em; }
+  .cl--qudox .cl-h { font-size: min(2.15em, 3.6cqh); }
+  .cl--qudox .cl-msg { font-size: 13px; line-height: 1.35; margin-top: .35em; }
+  .cl--qudox .cl-actions { margin-top: .5em; }
 }

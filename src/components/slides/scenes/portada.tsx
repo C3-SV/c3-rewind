@@ -4,7 +4,6 @@ import "./portada.css";
 import { Fragment, useState, type CSSProperties } from "react";
 import { Icon, Photo, type Tone } from "../primitives.tsx";
 import { useScene } from "../scene-context.tsx";
-import { mitCopy } from "../../../content/2026/mit-copy.ts";
 
 /** One frame of the film band. w/h in em (landscape), y = vertical offset in the band, shape = crop, bite = node seated in the frame. */
 type Frame = {
@@ -74,7 +73,7 @@ export function PortadaScene() {
   const name = recipient?.commercialName ?? "";
   const mit = recipient?.id === "mit";
   const body = slide.body ?? "Un año de competencia, creación y conexión.";
-  const sub = mit ? mitCopy.cover : recipient ? "El año que nos ayudaron a construir." : body;
+  const sub = mit ? "A year of competition, creation and connection." : recipient?.id === "qudox" ? body : recipient ? "El año que nos ayudaron a construir." : body;
   const parts = sub.split(/(competencia|creación|conexión)/i);
   const cls = (w: string) => ({ competencia: "compite", creación: "crea", conexión: "conecta" } as Record<string, string>)[w.toLowerCase()];
 

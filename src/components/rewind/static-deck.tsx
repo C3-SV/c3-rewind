@@ -13,7 +13,7 @@ export function StaticDeck({ slides: sourceSlides, edition, photos, imageKitEndp
   pdfHref: string;
   isDevelopment?: boolean;
 }) {
-  const slides = recipient?.id === "mit" && edition === "2026" ? mitSlides(sourceSlides) : sourceSlides;
+  const slides = recipient?.id === "mit" && edition === "2026" ? mitSlides(sourceSlides) : recipient?.id === "qudox" && edition === "2026" ? sourceSlides.filter((slide) => slide.id !== "huella") : sourceSlides;
   const localizedPhotos = photos && recipient?.id === "mit" && edition === "2026" ? mitPhotos(photos) : photos;
   return (
     <main className="rewind-app static-deck is-static" aria-label={`C3 Rewind ${edition} · documento estático`}>

@@ -21,7 +21,11 @@ type Props = {
 };
 
 export function RewindPlayer({ slides: sourceSlides, edition, photos, imageKitEndpoint, recipient, isDevelopment = false, isReviewPreview = false, pdfHref: pdfHrefProp }: Props) {
-  const slides = useMemo(() => recipient?.id === "mit" && edition === "2026" ? mitSlides(sourceSlides) : sourceSlides, [sourceSlides, recipient?.id, edition]);
+  const slides = useMemo(() => {
+    if (recipient?.id === "mit" && edition === "2026") return mitSlides(sourceSlides);
+    if (recipient?.id === "qudox" && edition === "2026") return sourceSlides.filter((slide) => slide.id !== "huella");
+    return sourceSlides;
+  }, [sourceSlides, recipient?.id, edition]);
   const localizedPhotos = useMemo(() => photos && recipient?.id === "mit" && edition === "2026" ? mitPhotos(photos) : photos, [photos, recipient?.id, edition]);
   const stageRef = useRef<HTMLDivElement>(null);
   const wheelTimes = useRef({ event: 0, navigation: 0 });

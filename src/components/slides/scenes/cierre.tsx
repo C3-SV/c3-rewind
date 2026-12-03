@@ -81,7 +81,7 @@ export function CierreScene() {
   const printContact = recipient ? (dest ? dest.replace(/^mailto:/, "") : null) : "c3.com.sv";
 
   return (
-    <article className={`story-scene sc-cierre${recipient ? " cl--co" : ""}`} data-slide-id={slide.id} aria-label={title}>
+    <article className={`story-scene sc-cierre${recipient ? " cl--co" : ""}${recipient?.id === "qudox" ? " cl--qudox" : ""}`} data-slide-id={slide.id} aria-label={title}>
       {!general2026 && <div className="cl-ghost" aria-hidden="true">2027</div>}
 
       <div className="cl-brand">
