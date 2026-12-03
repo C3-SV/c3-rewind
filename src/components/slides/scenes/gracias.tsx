@@ -35,7 +35,7 @@ export function GraciasScene() {
   if (recipient) {
     const { commercialName: name, thanksPhoto, welcomeMessage } = recipient;
     const mit = recipient.id === "mit";
-    const greeting = mit ? "Hello," : "Gracias,";
+    const greeting = mit ? "Hello," : recipient.id === "qudox" ? "Hola," : "Gracias,";
     const word = (m: (typeof memories)[number]) => (mit ? m.en : m.es);
 
     const move = (e: PointerEvent<HTMLDivElement>) => {

@@ -142,6 +142,11 @@ export async function createShareImage(name?: string, mit = false): Promise<Blob
       lines.forEach((line, i) => text(line, 80, last - (lines.length - 1 - i) * size * 1.05, size, 800));
       text("FOR", 80, last - (lines.length - 1) * size * 1.05 - size - 14, 36, 800, CREA);
       footer(ctx);
+    } else if (name === "Qudox") {
+      text("Imaginemos lo que", 80, 1062, 62, 800); text("podemos crear juntos.", 80, 1138, 62, 800, CREA);
+      text("C3 en El Salvador.", 80, 1208, 30, 500, "#fff", "Poppins");
+      text(name, 80, 960, 130, 800);
+      footer(ctx);
     } else {
       text("Apostamos por el talento", 80, 1062, 62, 800); text("salvadoreño.", 80, 1138, 62, 800, CREA);
       text("Este 2026 construimos oportunidades junto a C3.", 80, 1208, 30, 500, "#fff", "Poppins");

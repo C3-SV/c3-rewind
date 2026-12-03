@@ -30,6 +30,13 @@ function Words({ text }: { text: string }) {
 
 export function VocesScene() {
   const { recipient, slide } = useScene();
+  if (recipient?.id === "qudox") return (
+    <article className="story-scene sc-voces" data-slide-id={slide.id} aria-label="Lo que estamos construyendo">
+      <div className="vo-bg" aria-hidden="true"><Photo slot="grupo" label="Equipo C3" clean /><div className="vo-veil" /></div>
+      <h1 className="vo-h"><Lines lines={["Lo que construimos", <em key="next" className="vo-em">es solo el comienzo.</em>]} delay={0.25} step={0.2} /></h1>
+      <div className="vo-stage"><div className="voice vo-c--crea on"><div className="vo-body"><p className="vo-q vo-q--m">C3 reúne a jóvenes para competir, crear y conectar en El Salvador. Imaginemos lo que podemos construir junto a Qudox.</p></div></div></div>
+    </article>
+  );
   if (recipient?.id === "mit") return (
     <article className="story-scene sc-voces" data-slide-id={slide.id} aria-label="What we are building">
       <div className="vo-bg" aria-hidden="true"><Photo slot="grupo" label="C3 team" clean /><div className="vo-veil" /></div>

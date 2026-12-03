@@ -70,9 +70,10 @@ export function Dos7Scene() {
   const { slide, edition, showDraft, recipient } = useScene();
   const poliedrica = edition === "2026" && recipient?.id === "poliedrica";
   const mit = edition === "2026" && recipient?.id === "mit";
-  const tailored = poliedrica || mit;
+  const qudox = edition === "2026" && recipient?.id === "qudox";
+  const tailored = poliedrica || mit || qudox;
   const invite = mit ? "Open to new ideas and collaborations." : "¿Creamos la próxima experiencia juntos?";
-  const message = mit ? "A new Creative Tourism Hackathon, the third Salvadoran Programming Cup and two new opportunities for organizations to work with young talent." : "Kako y equipo de Poliédrica, gracias por la confianza. Nos entusiasma seguir creando eventos juntos.";
+  const message = mit ? "A new Creative Tourism Hackathon, the third Salvadoran Programming Cup and two new opportunities for organizations to work with young talent." : qudox ? "Nos encantaría explorar junto a Qudox nuevas oportunidades para impulsar el talento y crear experiencias de impacto." : "Kako y equipo de Poliédrica, gracias por la confianza. Nos entusiasma seguir creando eventos juntos.";
   const m = slide.title.match(/^(\d{4})\s+(.*)$/);
   const year = m?.[1] ?? "2027";
   const rest = m?.[2] ?? slide.title;
@@ -92,7 +93,7 @@ export function Dos7Scene() {
     .sort((a, b) => LINE_ORDER[a.line] - LINE_ORDER[b.line] || Number(a.soon) - Number(b.soon))
     .filter((initiative) => !tailored || (initiative.line === "conecta" && initiative.soon));
 
-  const heading: ReactNode[] = mit ? ["2027 takes", <em key="l" className="d7-em">shape.</em>] : poliedrica ? ["Sigamos construyendo", <em key="l" className="d7-em">juntos.</em>] : first ? [first, <em key="l" className="d7-em">{last}</em>] : [<em key="l" className="d7-em">{last}</em>];
+  const heading: ReactNode[] = mit ? ["2027 takes", <em key="l" className="d7-em">shape.</em>] : qudox ? ["Imaginemos lo que", <em key="l" className="d7-em">podemos crear.</em>] : poliedrica ? ["Sigamos construyendo", <em key="l" className="d7-em">juntos.</em>] : first ? [first, <em key="l" className="d7-em">{last}</em>] : [<em key="l" className="d7-em">{last}</em>];
 
   return (
     <article className="story-scene sc-dos7" data-slide-id={slide.id} aria-label={poliedrica ? "Sigamos construyendo juntos" : slide.title}>

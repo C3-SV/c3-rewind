@@ -46,12 +46,13 @@ export function HuellaScene() {
   const [shift, setShift] = useState(0);
   const mit = recipient?.id === "mit";
   const team = recipient?.id === "equipo-c3";
+  const introduction = recipient?.id === "qudox";
   const coorganizer = recipient?.id === "poliedrica";
   const uid = useId().replace(/[^a-z0-9]/gi, "");
   const name = recipient?.commercialName?.trim() || "Tu empresa";
 
   /* events: only those the recipient supports. enabledByEvent carries the contribution. */
-  const ids = mit || team ? [] : Array.from(new Set([...(recipient?.supportedEvents ?? []), ...(recipient?.enabledByEvent ?? []).map((e) => e.eventId)]));
+  const ids = mit || team || introduction ? [] : Array.from(new Set([...(recipient?.supportedEvents ?? []), ...(recipient?.enabledByEvent ?? []).map((e) => e.eventId)]));
   const blocks: EvBlock[] = ids.map((id) => {
     const e = recipient?.enabledByEvent.find((x) => x.eventId === id);
     return { key: id, kind: kindOf(id), contribution: e && e.contribution !== "other" ? CONTRIB[e.contribution] ?? null : null, description: e?.description?.trim() || null };
@@ -180,7 +181,7 @@ export function HuellaScene() {
         )}
 
         {!draftEmpty && blocks.length === 0 && (
-          <p className="hu-thanks">{mit ? "We believe in talent. We want to drive it and help shape Latin America's new technical generation." : team ? "Gracias, equipo, por construir este año juntos." : `Gracias, ${name}, por ser parte de este año.`}</p>
+          <p className="hu-thanks">{mit ? "We believe in talent. We want to drive it and help shape Latin America's new technical generation." : introduction ? "Imaginemos lo que C3 y Qudox podemos construir juntos." : team ? "Gracias, equipo, por construir este año juntos." : `Gracias, ${name}, por ser parte de este año.`}</p>
         )}
       </div>
     </article>

@@ -74,7 +74,7 @@ export function CierreScene() {
   const general2026 = !recipient && edition === "2026";
   const mit = recipient?.id === "mit";
   const { body, sign } = mit ? { body: mitCopy.closing, sign: "We would love to hear from you." } : splitClosingMessage(recipient?.closingMessage?.trim() || slide.body || "");
-  const title = mit ? "Let's build the next chapter together." : general2026 ? "Gracias por ser parte." : slide.title;
+  const title = mit ? "Let's build the next chapter together." : recipient?.id === "qudox" ? "Imaginemos lo que podemos construir juntos." : general2026 ? "Gracias por ser parte." : slide.title;
   const dest = recipient ? (recipient.contactDestination && SAFE_DEST.test(recipient.contactDestination) ? recipient.contactDestination : null) : SITE;
   const label = mit ? "Let's talk" : recipient ? "Conversemos" : "Visitar c3.com.sv";
   const external = dest?.startsWith("https://");
